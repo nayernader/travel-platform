@@ -1,5 +1,5 @@
 /** Types for the hotel module (Member 4 dashboard, shared with Member 5's guest pages).
- *  Field names come from Swagger (GET /api/reference/cities and /countries). */
+ *  Field names come from Swagger (GET /api/reference/cities, /countries, and /hotels/:id). */
 
 export interface Country {
   _id: string; // ISO code, e.g. "EG"
@@ -11,6 +11,29 @@ export interface City {
   _id: string; // e.g. "cairo"
   name: string;
   countryCode: string; // e.g. "EG"
+}
+
+export interface HotelCancellationTier {
+  daysBefore: number;
+  refundPercent: number;
+}
+
+export interface Hotel {
+  _id: string;
+  name: string;
+  address: string;
+  city: string; // reference-data id, e.g. "cairo"
+  country: string; // reference-data id, e.g. "EG"
+  description?: string;
+  photos: string[];
+  starClass?: number;
+  amenities: string[];
+  checkInTime: string; // e.g. "14:00"
+  checkOutTime: string; // e.g. "12:00"
+  cancellationPolicy: HotelCancellationTier[];
+  ratingAverage: number;
+  ratingCount: number;
+  isActive: boolean;
 }
 
 /** The reference endpoints return a plain array; accept a { items } page too, like AirportSelect does. */

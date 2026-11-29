@@ -172,6 +172,7 @@ export class UsersService {
       preferredCurrency: user.preferredCurrency,
       role: user.role,
       status: user.status,
+      providerId: user.providerId ? user.providerId.toString() : undefined,
       mustChangePassword: user.mustChangePassword,
       createdAt: (user as UserDocument & { createdAt?: Date }).createdAt,
       emailVerified: user.emailVerified,
