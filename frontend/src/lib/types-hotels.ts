@@ -61,3 +61,11 @@ export interface Room {
   availableRanges: DateRange[];
   blockedRanges: DateRange[];
 }
+
+/** HTL-08: GET /hotels/:hotelId/availability?from=&to= (one row per room). */
+export interface RoomStatus {
+  roomId: string;
+  roomNumber: string;
+  status: "AVAILABLE" | "BOOKED" | "BLOCKED";
+  reservations: { reference: string; status: string }[];
+}
