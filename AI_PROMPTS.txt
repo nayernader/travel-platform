@@ -1237,3 +1237,25 @@ built src/app/dashboard/hotel/profile/page.tsx and
 src/app/dashboard/hotel/policies/page.tsx using the UI kit and FormErrors,
 and verified with npm run lint and npm run build.
 ================================================
+
+================================================
+Date: 2026-11-30
+Student: Gaby Ramy
+Branch: feature/FE-HTL-03-05-06-rooms
+Related Requirement: HTL-03, HTL-05, HTL-06, GEN-02, GEN-03, GEN-04, GEN-05, GEN-16
+Tool: Claude
+Prompt:
+Asked Claude to build the hotel moderator rooms pages (/dashboard/hotel/rooms,
+/dashboard/hotel/rooms/new and /dashboard/hotel/rooms/[id]) to list all rooms
+of the hotel with pagination, add a new room (unique roomNumber, type, beds,
+maxOccupancy >= 1, pricePerNight > 0), edit beds/occupancy/price/type, and
+deactivate or delete rooms with ConfirmDialog danger and backend conflict
+error handling. Also asked for the GET /hotels/:hotelId/rooms endpoint in
+RoomsController to list both active and inactive rooms of the hotel.
+
+How the output was used:
+Added Room and DateRange interfaces to types-hotels.ts, added
+GET /hotels/:hotelId/rooms to backend RoomsController/RoomsService, built
+the rooms list, add room and edit room pages using the UI kit, and tested
+adding, editing, duplicate room number error, deactivating and deleting rooms.
+================================================
