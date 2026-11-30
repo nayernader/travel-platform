@@ -1196,3 +1196,23 @@ How the output was used:
 Added the SeatStep component and the inline seat step on the booking page,
 and removed the unused router variable.
 ================================================
+
+================================================
+Date: 2026-11-29
+Student: Gaby Ramy
+Branch: feature/FE-HTL-01-hotel-layout-city-country-select
+Related Requirement: HTL-01 (frontend), HTL-22 (menu entry)
+Tool: Claude
+Prompt:
+Asked Claude to build the hotel dashboard layout for the hotel moderator with
+5 menu items (Reservations, Rooms, Room status, Hotel profile, Policies),
+guarded so only hotel moderators can open it. Also asked for reusable
+CitySelect and CountrySelect components using the reference data, plus the
+hotel TypeScript types.
+
+How the output was used:
+Added the hotel layout (RequireAuth + DashboardShell), the CitySelect and
+CountrySelect components, types-hotels.ts and a simplified hotel dashboard
+page. Checked with npm run lint and npm run build, and opened
+/dashboard/hotel logged in as a hotel moderator.
+================================================
