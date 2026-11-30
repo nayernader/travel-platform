@@ -1216,3 +1216,24 @@ CountrySelect components, types-hotels.ts and a simplified hotel dashboard
 page. Checked with npm run lint and npm run build, and opened
 /dashboard/hotel logged in as a hotel moderator.
 ================================================
+
+================================================
+Date: 2026-11-29
+Student: Gaby Ramy
+Branch: feature/FE-HTL-01-09-10-hotel-profile-policies
+Related Requirement: HTL-01, HTL-09, HTL-10, GEN-02, GEN-08, GEN-16
+Tool: Claude
+Prompt:
+Asked Claude to build the hotel moderator profile page (/dashboard/hotel/profile)
+with hotel name, address, CountrySelect, CitySelect, star class (1-5),
+amenities, description and photo upload (up to 5 JPG/PNG photos via
+POST /hotels/:id/photos), plus the hotel policies page (/dashboard/hotel/policies)
+for standard check-in/check-out times (HH:mm) and cancellation tiers
+(daysBefore, refundPercent) calling PUT /hotels/:id/policies.
+
+How the output was used:
+Added Hotel and HotelCancellationTier interfaces to types-hotels.ts,
+built src/app/dashboard/hotel/profile/page.tsx and
+src/app/dashboard/hotel/policies/page.tsx using the UI kit and FormErrors,
+and verified with npm run lint and npm run build.
+================================================
