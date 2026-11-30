@@ -43,3 +43,21 @@ export function listOf<T>(data: ListOrPage<T> | undefined): T[] {
   if (!data) return [];
   return Array.isArray(data) ? data : (data.items ?? []);
 }
+
+export interface DateRange {
+  start: string; // ISO date, end is exclusive (the check-out day)
+  end: string;
+}
+
+export interface Room {
+  _id: string;
+  hotel: string;
+  roomNumber: string;
+  type: string;
+  beds: number;
+  maxOccupancy: number;
+  pricePerNight: number;
+  isActive: boolean;
+  availableRanges: DateRange[];
+  blockedRanges: DateRange[];
+}
