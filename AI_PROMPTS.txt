@@ -1259,3 +1259,24 @@ GET /hotels/:hotelId/rooms to backend RoomsController/RoomsService, built
 the rooms list, add room and edit room pages using the UI kit, and tested
 adding, editing, duplicate room number error, deactivating and deleting rooms.
 ================================================
+
+================================================
+Date: 2026-11-30
+Student: Gaby Ramy
+Branch: feature/FE-HTL-04-08-room-calendar
+Related Requirement: HTL-04, HTL-05 (availability), HTL-06 (blocks), HTL-08, GEN-02, GEN-04, GEN-16
+Tool: Claude
+Prompt:
+Asked Claude to build the hotel moderator room status and availability calendar
+page (/dashboard/hotel/calendar) calling GET /hotels/:hotelId/availability?from=&to=
+to show each room's status (Available, Booked with reservation reference, or
+Blocked) with Badge tones (success, warning, neutral), plus a room picker to
+add, edit and replace non-overlapping bookable date ranges
+(POST/PATCH /hotels/:hotelId/rooms/:roomId/availability) and block date ranges.
+
+How the output was used:
+Added RoomStatus interface to types-hotels.ts, built
+src/app/dashboard/hotel/calendar/page.tsx with StatusView, AvailableRanges
+and BlockedRanges components, verified with npm run lint and npm run build,
+and tested adding ranges, blocking dates and viewing room status in the browser.
+================================================
