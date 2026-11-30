@@ -69,3 +69,13 @@ export interface RoomStatus {
   status: "AVAILABLE" | "BOOKED" | "BLOCKED";
   reservations: { reference: string; status: string }[];
 }
+
+/** HTL-22: one row of GET /hotels/:id/reservations. */
+export interface HotelReservation {
+  reference: string;
+  guest?: { _id?: string; name: string; email?: string } | null;
+  checkIn: string;
+  checkOut: string;
+  status: "PENDING_PAYMENT" | "CONFIRMED" | "COMPLETED" | "EXPIRED" | "CANCELLED";
+  rooms: number; // number of rooms in the reservation
+}

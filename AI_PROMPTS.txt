@@ -1280,3 +1280,25 @@ src/app/dashboard/hotel/calendar/page.tsx with StatusView, AvailableRanges
 and BlockedRanges components, verified with npm run lint and npm run build,
 and tested adding ranges, blocking dates and viewing room status in the browser.
 ================================================
+
+================================================
+Date: 2026-11-30
+Student: Gaby Ramy
+Branch: feature/FE-HTL-22-reservations
+Related Requirement: HTL-22, HTL-01 (admin CreateHotelForm), GEN-02, GEN-04, GEN-05, GEN-16
+Tool: Claude
+Prompt:
+Asked Claude to build the hotel moderator reservations page (/dashboard/hotel)
+calling GET /hotels/:id/reservations?page= to display a paginated table of
+reservations (reference, guest name/email, check-in, check-out, number of
+rooms, and StatusBadge) with an EmptyState when there are no reservations yet,
+plus the shared CreateHotelForm component (src/components/hotels/create-hotel-form.tsx)
+calling POST /hotels for Member 8's /admin/providers page.
+
+How the output was used:
+Added HotelReservation interface to types-hotels.ts, replaced the ComingSoon
+placeholder in src/app/dashboard/hotel/page.tsx with the Reservations table,
+added src/components/hotels/create-hotel-form.tsx using CountrySelect and
+CitySelect, verified with npm run lint and npm run build, and tested
+/dashboard/hotel in the browser.
+================================================
