@@ -209,4 +209,40 @@ export interface HotelReviewsResponse {
   totalPages: number;
 }
 
+/* ---------- Hotel booking & hold (HTL-16, HTL-18) ---------- */
+
+export interface RoomGuestsPayload {
+  roomId: string;
+  adults: number;
+  childAges: number[];
+}
+
+export interface CreateHotelBookingPayload {
+  hotelId: string;
+  checkIn: string;
+  checkOut: string;
+  rooms: RoomGuestsPayload[];
+}
+
+export interface HotelBookingRoomLine {
+  room: string;
+  pricePerNight: number;
+  adults: number;
+  childAges: number[];
+}
+
+export interface HotelBookingHoldResponse {
+  _id: string;
+  user: string;
+  hotel: string;
+  rooms: HotelBookingRoomLine[];
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  totalPrice: number;
+  status: "PENDING_PAYMENT" | "CONFIRMED" | "COMPLETED" | "EXPIRED" | "CANCELLED";
+  holdExpiresAt: string;
+}
+
+
 
