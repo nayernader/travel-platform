@@ -66,7 +66,7 @@ export function HotelCard({
   return (
     <Card className="p-0 overflow-hidden">
       <div className="flex flex-col sm:flex-row">
-        <div className="relative h-48 w-full shrink-0 overflow-hidden bg-stone-100 sm:h-auto sm:min-h-[200px] sm:w-56">
+        <div className="relative h-48 w-full shrink-0 overflow-hidden bg-stone-100 sm:h-auto sm:min-h-50 sm:w-56">
           {!hasError ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
