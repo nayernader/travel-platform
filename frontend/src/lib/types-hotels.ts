@@ -1,6 +1,8 @@
 /** Types for the hotel module (Member 4 dashboard, shared with Member 5's guest pages).
  *  Field names come from Swagger (GET /api/reference/cities, /countries, and /hotels/:id). */
 
+import type { BookingStatus } from "./types";
+
 export interface Country {
   _id: string; // ISO code, e.g. "EG"
   name: string;
@@ -240,9 +242,63 @@ export interface HotelBookingHoldResponse {
   checkOut: string;
   nights: number;
   totalPrice: number;
-  status: "PENDING_PAYMENT" | "CONFIRMED" | "COMPLETED" | "EXPIRED" | "CANCELLED";
+  status: BookingStatus;
   holdExpiresAt: string;
 }
+
+/* ---------- My hotel reservations, cancel, review (HTL-17, HTL-20, HTL-21, HTL-23) ---------- */
+
+export type HotelBookingGroup = "upcoming" | "past" | "cancelled";
+
+export const HOTEL_BOOKING_GROUPS = [
+  { key: "upcoming", label: "Upcoming" },
+  { key: "past", label: "Past" },
+  { key: "cancelled", label: "Cancelled" },
+] as const;
+
+export interface HotelBookingSummaryHotel {
+  _id: string;
+  name: string;
+  city: string;
+  country: string;
+  address?: string;
+  checkInTime?: string;
+  checkOutTime?: string;
+}
+
+export interface HotelBookingDetail {
+  _id: string;
+  user: string;
+  hotel: HotelBookingSummaryHotel;
+  rooms: HotelBookingRoomLine[];
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  totalPrice: number;
+  currency?: string;
+  status: BookingStatus;
+  reference?: string;
+  holdExpiresAt?: string;
+  cancelledBy?: string;
+  refundPercent?: number;
+  cancelledAt?: string;
+  createdAt: string;
+}
+
+export interface HotelCancelPreview {
+  booking: HotelBookingDetail;
+  daysBeforeCheckIn: number;
+  refundPercent: number;
+  refundAmount: number;
+}
+
+export interface HotelCancelResult {
+  id: string;
+  status: BookingStatus;
+  refundPercent: number;
+  refundAmount: number;
+}
+
 
 
 

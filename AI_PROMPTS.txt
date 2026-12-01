@@ -1371,3 +1371,27 @@ What I did myself:
 
 No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared with the AI.
 ================================================
+
+
+================================================
+Date: 2026-12-01
+Member: Member 5
+Branch: feature/FE-HTL-17-20-21-23-my-reservations
+Related Requirement: HTL-17, HTL-20, HTL-21, HTL-23, GEN-02, GEN-03, GEN-04, GEN-05, GEN-13, GEN-14, GEN-16, GEN-17
+Tool: Antigravity (AI assistant)
+
+What I asked:
+- Implement the fourth branch for Member 5 (feature/FE-HTL-17-20-21-23-my-reservations), building My Hotel Reservations (/bookings/hotels) grouped as Upcoming, Past and Cancelled with pagination, and the reservation details page (/bookings/hotels/[id]) with confirmation banner and reference (HTL-17), cancel before check-in with refund preview and ConfirmDialog (HTL-21) plus TODO comment for RefundStatus (PAY-03, Member 6), and review submission/edit/delete for Completed stays (HTL-23).
+
+What the AI produced:
+- Added HotelBookingGroup, HOTEL_BOOKING_GROUPS, HotelBookingSummaryHotel, HotelBookingDetail, HotelCancelPreview, and HotelCancelResult to src/lib/types-hotels.ts.
+- Replaced the ComingSoon placeholder in src/app/bookings/hotels/page.tsx with the paginated My Hotel Reservations list grouped by Upcoming, Past, and Cancelled in the URL, showing reference, hotel, dates, rooms, guests, totalPrice, and StatusBadge.
+- Built CancelHotelBooking in src/components/hotels/cancel-hotel-booking.tsx calling GET /hotel-bookings/:id/cancel-preview and POST /hotel-bookings/:id/cancel behind ConfirmDialog danger.
+- Built BookingReviewBox in src/components/hotels/booking-review-box.tsx supporting create (POST /hotel-bookings/:id/review), edit (PATCH /reviews/:id), and delete (DELETE /reviews/:id with ConfirmDialog danger) for Completed stays.
+- Built src/app/bookings/hotels/[id]/page.tsx showing full reservation details, HTL-17 confirmation banner, pending payment / expired / cancelled alerts, TODO comment for RefundStatus (Member 6), CancelHotelBooking, and BookingReviewBox.
+
+What I did myself:
+- Verified all requirements (HTL-17, HTL-20, HTL-21, HTL-23), confirmed npm run lint and npm run build pass with zero errors, and ensured nothing is pushed to remote.
+
+No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared with the AI.
+================================================
