@@ -165,3 +165,48 @@ export function toHotelApiParams(q: HotelQuery): Record<string, string | number>
   return p;
 }
 
+/* ---------- Hotel details, rooms and reviews (HTL-02, HTL-15, HTL-24) ---------- */
+
+/** HTL-15: GET /hotels/:id/rooms/available */
+export interface AvailableRoom {
+  roomId: string;
+  roomNumber: string;
+  type: string;
+  beds: number;
+  maxOccupancy: number;
+  pricePerNight: number;
+  nights: number;
+  totalStayPrice: number;
+}
+
+/** HTL-24 / HTL-26: review reply from the hotel moderator */
+export interface HotelReviewReply {
+  text: string;
+  by?: string;
+  repliedAt: string;
+}
+
+/** HTL-24: review item */
+export interface HotelReview {
+  _id: string;
+  user: { _id: string; name: string };
+  hotel: string;
+  booking: string;
+  rating: number;
+  comment?: string;
+  reply?: HotelReviewReply;
+  createdAt: string;
+}
+
+/** HTL-24: GET /hotels/:id/reviews response */
+export interface HotelReviewsResponse {
+  ratingAverage: number;
+  ratingCount: number;
+  items: HotelReview[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+

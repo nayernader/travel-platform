@@ -45,6 +45,16 @@ export function HotelCard({
     }
   }
 
+  const cleanAddress =
+    hotel.address && hotel.address.trim().toLowerCase() !== "string"
+      ? hotel.address
+      : "";
+  const locationDesc = [cleanAddress, hotel.city, hotel.country].filter(Boolean).join(", ");
+
+  const cleanAmenities = (hotel.amenities ?? []).filter(
+    (a) => a && typeof a === "string" && a.trim().toLowerCase() !== "string"
+  );
+
   const params = new URLSearchParams();
   if (query.checkIn) params.set("checkIn", query.checkIn);
   if (query.checkOut) params.set("checkOut", query.checkOut);
@@ -91,7 +101,7 @@ export function HotelCard({
             </div>
 
             <p className="text-sm text-slate-600">
-              {hotel.address}, {hotel.city}, {hotel.country}
+              {locationDesc}
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -111,16 +121,16 @@ export function HotelCard({
               </span>
             </div>
 
-            {hotel.amenities && hotel.amenities.length > 0 && (
+            {cleanAmenities.length > 0 && (
               <div className="flex flex-wrap gap-1.5 pt-2">
-                {hotel.amenities.slice(0, 4).map((a) => (
+                {cleanAmenities.slice(0, 4).map((a) => (
                   <Badge key={a} tone="neutral">
                     {a}
                   </Badge>
                 ))}
-                {hotel.amenities.length > 4 && (
+                {cleanAmenities.length > 4 && (
                   <span className="self-center text-xs text-slate-500">
-                    +{hotel.amenities.length - 4} more
+                    +{cleanAmenities.length - 4} more
                   </span>
                 )}
               </div>
