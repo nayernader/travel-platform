@@ -79,3 +79,89 @@ export interface HotelReservation {
   status: "PENDING_PAYMENT" | "CONFIRMED" | "COMPLETED" | "EXPIRED" | "CANCELLED";
   rooms: number; // number of rooms in the reservation
 }
+
+/* ---------- Hotel search (HTL-11, HTL-12) ---------- */
+
+export interface HotelSearchResultItem {
+  hotel: Hotel;
+  fromPrice: number;
+  nights: number;
+  freeRooms: number;
+}
+
+export interface HotelSearchResponse {
+  items: HotelSearchResultItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+  message?: string;
+}
+
+/** The URL is the single source of truth (GEN-14). */
+export interface HotelQuery {
+  city: string;
+  country: string;
+  checkIn: string;
+  checkOut: string;
+  guests: number;
+  rooms: number;
+  min: string;
+  max: string;
+  minRating: string;
+  sort: "price" | "rating";
+  page: number;
+}
+
+export function parseHotelQuery(p: URLSearchParams): HotelQuery {
+  const n = (k: string, d: number) => {
+    const v = Number(p.get(k));
+    return Number.isFinite(v) && p.get(k) !== null ? v : d;
+  };
+  return {
+    city: p.get("city") ?? "",
+    country: p.get("country") ?? "",
+    checkIn: p.get("checkIn") ?? "",
+    checkOut: p.get("checkOut") ?? "",
+    // the home booking bar sends ?guests=2
+    guests: n("guests", 2),
+    // HTL-11 default 1 room
+    rooms: n("rooms", 1),
+    min: p.get("min") ?? p.get("minPrice") ?? "",
+    max: p.get("max") ?? p.get("maxPrice") ?? "",
+    minRating: p.get("minRating") ?? "",
+    sort: (p.get("sort") ?? p.get("sortBy")) === "rating" ? "rating" : "price",
+    page: n("page", 1),
+  };
+}
+
+export function toHotelSearchString(q: Partial<HotelQuery>): string {
+  const s = new URLSearchParams();
+  Object.entries(q).forEach(([k, v]) => {
+    if (v !== "" && v !== undefined && v !== null && !(k === "page" && v === 1)) {
+      s.set(k, String(v));
+    }
+  });
+  return s.toString();
+}
+
+/** Maps the URL query to backend SearchHotelsDto. */
+export function toHotelApiParams(q: HotelQuery): Record<string, string | number> {
+  const p: Record<string, string | number> = {
+    checkIn: q.checkIn,
+    checkOut: q.checkOut,
+    guests: q.guests,
+    rooms: q.rooms,
+    sortBy: q.sort,
+    page: q.page,
+  };
+  if (q.city) {
+    p.city = q.city;
+  } else if (q.country) {
+    p.country = q.country;
+  }
+  if (q.min) p.minPrice = Number(q.min);
+  if (q.max) p.maxPrice = Number(q.max);
+  if (q.minRating) p.minRating = Number(q.minRating);
+  return p;
+}
+

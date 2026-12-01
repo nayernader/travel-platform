@@ -1302,3 +1302,26 @@ added src/components/hotels/create-hotel-form.tsx using CountrySelect and
 CitySelect, verified with npm run lint and npm run build, and tested
 /dashboard/hotel in the browser.
 ================================================
+
+
+================================================
+Date: 2026-12-01
+Member: Member 5
+Branch: feature/FE-HTL-11-12-hotel-search
+Related Requirement: HTL-11, HTL-12, GEN-02, GEN-04, GEN-05, GEN-14, GEN-16, GEN-17
+Tool: Antigravity (AI assistant)
+
+What I asked:
+- Implement the first branch for Member 5 (feature/FE-HTL-11-12-hotel-search), building the hotel search page (/hotels) with CitySelect and CountrySelect, date validation, guests and rooms inputs, price and rating filters, sorting by price and rating, paginated hotel cards with photo, name, stars, rating, free rooms, and cheapest price per night.
+
+What the AI produced:
+- Added HotelSearchResultItem, HotelSearchResponse, HotelQuery, parseHotelQuery, toHotelSearchString, and toHotelApiParams to src/lib/types-hotels.ts.
+- Built HotelCard in src/components/hotels/hotel-card.tsx with photo, stars, rating average, free rooms, and qualifying price per night.
+- Built HotelSearchForm in src/components/hotels/hotel-search-form.tsx using CitySelect and CountrySelect, check-in and check-out validation, guests (default 2, min 1, max 20), rooms (default 1, min 1, max 5), min/max price per night, and minimum rating (1-5).
+- Implemented HotelsPage in src/app/hotels/page.tsx with Suspense, query state in URL (GEN-14), PageHeader with sort dropdown, LoadingState, EmptyState, FormErrors, and Pagination.
+
+What I did myself:
+- Verified all requirements (HTL-11, HTL-12), confirmed npm run lint and npm run build pass with zero errors, and ensured .env.local is not staged.
+
+No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared with the AI.
+================================================
