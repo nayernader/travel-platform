@@ -1325,3 +1325,27 @@ What I did myself:
 
 No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared with the AI.
 ================================================
+
+
+================================================
+Date: 2026-12-01
+Member: Member 5
+Branch: feature/FE-HTL-02-15-24-hotel-page
+Related Requirement: HTL-02, HTL-15, HTL-24, GEN-02, GEN-04, GEN-05, GEN-14, GEN-16, GEN-17, ACC-10
+Tool: Antigravity (AI assistant)
+
+What I asked:
+- Implement the second branch for Member 5 (feature/FE-HTL-02-15-24-hotel-page), building the hotel details page (/hotels/[id]) showing profile, photos gallery, description, amenities, check-in and check-out times, cancellation policy tiers, available rooms picker for the searched dates with checkboxes to select multiple rooms, total stay calculation, and paginated guest reviews (newest first) with moderator reply blocks and shared component placeholder comments for FavouriteButton and ReportButton.
+
+What the AI produced:
+- Added AvailableRoom, HotelReview, HotelReviewReply, and HotelReviewsResponse interfaces to src/lib/types-hotels.ts.
+- Built HotelPhotos component in src/components/hotels/hotel-photos.tsx supporting multi-photo preview with fallback to city photo and TODO comment for FavouriteButton (BON-02, Member 1).
+- Built HotelRoomsPicker component in src/components/hotels/hotel-rooms-picker.tsx calling GET /hotels/:id/rooms/available, handling date adjustment, displaying rooms with beds, max guests, nightly and total stay prices, checkboxes to select rooms, total capacity check, and ACC-10 login redirect when booking.
+- Built HotelReviews component in src/components/hotels/hotel-reviews.tsx calling GET /hotels/:id/reviews, displaying rating average, review count, newest-first review list with hotel replies, TODO comment for ReportButton (GEN-09, Member 8), and Pagination.
+- Built the hotel details page in src/app/hotels/[id]/page.tsx assembling profile, policies, rooms picker, and reviews wrapped in Suspense.
+
+What I did myself:
+- Verified all requirements (HTL-02, HTL-15, HTL-24), confirmed npm run lint and npm run build pass with zero errors, and ensured nothing is pushed to remote.
+
+No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared with the AI.
+================================================
