@@ -190,11 +190,13 @@ export function HotelRoomsPicker({
                       </h4>
                       <p className="text-xs text-slate-500">Room {room.roomNumber}</p>
                     </div>
-                    <Checkbox
-                      checked={isSelected}
-                      onChange={() => toggleRoom(room.roomId)}
-                      label=""
-                    />
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <Checkbox
+                        checked={isSelected}
+                        onChange={() => toggleRoom(room.roomId)}
+                        label=""
+                      />
+                    </div>
                   </div>
 
                   <div className="mt-3 flex flex-wrap gap-2 text-xs">

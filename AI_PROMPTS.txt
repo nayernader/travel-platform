@@ -1349,3 +1349,25 @@ What I did myself:
 
 No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared with the AI.
 ================================================
+
+
+================================================
+Date: 2026-12-01
+Member: Member 5
+Branch: feature/FE-HTL-16-18-booking-form
+Related Requirement: HTL-16, HTL-18, GEN-02, GEN-04, GEN-13, GEN-14, GEN-16, GEN-17, ACC-10
+Tool: Antigravity (AI assistant)
+
+What I asked:
+- Implement the third branch for Member 5 (feature/FE-HTL-16-18-booking-form), building the hotel booking form page (/hotels/book) with guest assignments per selected room (adults and children with ages 0-17), stay summary, price calculation (nights x price per night), hold creation (POST /hotel-bookings) routing to checkout (/checkout/hotel/<id>), and hold refusal handling with a back-to-hotel button.
+
+What the AI produced:
+- Added RoomGuestsPayload, CreateHotelBookingPayload, HotelBookingRoomLine, and HotelBookingHoldResponse interfaces to src/lib/types-hotels.ts.
+- Built BookingRoomGuests component in src/components/hotels/booking-room-guests.tsx allowing travellers to assign adults (0-10) and children with individual ages (0-17), validating max occupancy and non-empty guest assignment per room.
+- Built HotelBookPage in src/app/hotels/book/page.tsx with RequireAuth, calculating nights and total price across all selected rooms, validating at least 1 adult overall, creating the 10-minute hold via POST /hotel-bookings, navigating to /checkout/hotel/<id>, and providing a back button when a hold is refused.
+
+What I did myself:
+- Verified all requirements (HTL-16, HTL-18), confirmed npm run lint and npm run build pass with zero errors, and ensured nothing is pushed to remote.
+
+No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared with the AI.
+================================================
