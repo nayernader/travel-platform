@@ -1,8 +1,9 @@
 "use client";
 
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FormErrors } from "@/components/form-errors";
+import PaymentForm from "@/components/payments/payment-form";
 import { RequireAuth } from "@/components/require-auth";
 import {
   Alert,
@@ -63,7 +64,7 @@ function useCountdown(until?: string) {
 
 function Checkout() {
   const { type, id } = useParams<{ type: "flight" | "hotel"; id: string }>();
-  const router = useRouter();
+  
   const bookingPath = type === "flight" ? "flight-bookings" : "hotel-bookings";
   const policies = useApi<Policies>(`/bookings/${type}/${id}/policies`);
   const booking = useApi<Booking>(`/${bookingPath}/${id}`);
@@ -147,13 +148,8 @@ function Checkout() {
       {data.accepted && (
         <Card>
           <CardTitle>Payment</CardTitle>
-          {/* PAY-01: Stripe Elements card form goes here (next branch). */}
-          <Button
-            className="mt-4"
-            onClick={() => router.push(`/bookings/${type}s/${id}`)}
-          >
-            Stripe form goes here
-          </Button>
+         
+        <PaymentForm type={type} id={id} />
         </Card>
       )}
     </div>
