@@ -12,6 +12,7 @@ import { api, errorMessages } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import type { Itinerary } from "@/lib/types-itineraries";
 import { useApi } from "@/lib/use-api";
+import { DaysSection } from "@/components/itineraries/days-section";
 
 /** ITN-01 and ITN-03: open one itinerary, edit it or delete it. */
 function ItineraryDetails() {
@@ -24,6 +25,7 @@ function ItineraryDetails() {
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteErrors, setDeleteErrors] = useState<string[]>([]);
+  const [notice, setNotice] = useState("");
 
   if (loading) return <LoadingState />;
   if (errors || !data)
@@ -87,8 +89,12 @@ function ItineraryDetails() {
           {data.visibility === "PUBLIC" ? "Public" : "Private"}
         </Badge>
         {saved && <Alert tone="success">Itinerary updated.</Alert>}
+        {notice && <Alert tone="success">{notice}</Alert>}
         <FormErrors messages={deleteErrors} />
-        {/* TODO (branch 2): days and city groups */}
+        <DaysSection
+  itinerary={data}
+  onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
+/>
       </div>
       <ConfirmDialog
         open={confirming}

@@ -1413,3 +1413,22 @@ What I did myself:
 
 
 ================================================
+
+Member: Philopateer George Refaat
+Branch: feature/FE-ITN-05-09-days
+Related Requirement: ITN-05, ITN-07, ITN-08, ITN-09, GEN-02, GEN-03, GEN-04, GEN-16, GEN-17
+Tool: Claude (AI assistant)
+
+What I asked:
+- Design and build itinerary days: add, edit, delete, move, and grouping by city.
+
+What the AI produced:
+- A screen mockup for the days section.
+- src/components/itineraries/day-form.tsx, days-section.tsx and use-city-names.ts.
+- Day and city group types, and changes to src/app/itineraries/[id]/page.tsx.
+
+What I did myself:
+- Reviewed the design, added the files and tested them in the browser.
+
+
+================================================
