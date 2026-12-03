@@ -16,6 +16,7 @@ import { DaysSection } from "@/components/itineraries/days-section";
 import { VisibilityToggle } from "@/components/itineraries/visibility-toggle";
 import { HotelSuggestions } from "@/components/itineraries/hotel-suggestions";
 import { FlightSuggestions } from "@/components/itineraries/flight-suggestions";
+import { LinkedBookings } from "@/components/itineraries/linked-bookings";
 
 /** ITN-01 and ITN-03: open one itinerary, edit it or delete it. ITN-28: download it as PDF. */
 function ItineraryDetails() {
@@ -100,6 +101,11 @@ function ItineraryDetails() {
           itinerary={data}
           onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
         />
+         <LinkedBookings
+          itinerary={data}
+          onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
+        />
+
         <HotelSuggestions itinerary={data} />
         <FlightSuggestions itinerary={data} />
       </div>

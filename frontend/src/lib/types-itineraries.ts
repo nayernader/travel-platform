@@ -76,6 +76,14 @@ export interface CityGroup {
   endDate: string;
 }
 
+export type BookingType = "flight" | "hotel";
+
+/** ITN-27: a booking linked to the whole itinerary. booking is the booking id. */
+export interface AttachedBooking {
+  type: BookingType;
+  booking: string;
+}
+
 /** GET /api/itineraries/:id */
 export interface Itinerary {
   _id: string;
@@ -86,6 +94,7 @@ export interface Itinerary {
   originalAuthor?: string; // user id, set on clones (ITN-21)
   days: Day[];
   groups: CityGroup[];
+  attachedBookings?: AttachedBooking[];
 }
 
 /** One row of GET /api/itineraries/public/search */
