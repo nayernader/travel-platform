@@ -14,6 +14,8 @@ import type { Itinerary } from "@/lib/types-itineraries";
 import { useApi } from "@/lib/use-api";
 import { DaysSection } from "@/components/itineraries/days-section";
 import { VisibilityToggle } from "@/components/itineraries/visibility-toggle";
+import { HotelSuggestions } from "@/components/itineraries/hotel-suggestions";
+import { FlightSuggestions } from "@/components/itineraries/flight-suggestions";
 
 /** ITN-01 and ITN-03: open one itinerary, edit it or delete it. */
 function ItineraryDetails() {
@@ -94,9 +96,12 @@ function ItineraryDetails() {
         {notice && <Alert tone="success">{notice}</Alert>}
         <FormErrors messages={deleteErrors} />
         <DaysSection
-  itinerary={data}
-  onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
-/>
+      itinerary={data}
+      onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
+        />
+      <HotelSuggestions itinerary={data} />
+      <FlightSuggestions itinerary={data} />
+
       </div>
       <ConfirmDialog
         open={confirming}
