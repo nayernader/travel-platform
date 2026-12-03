@@ -26,6 +26,34 @@ export interface Activity {
   costCurrency: string;
   images: ActivityImage[];
 }
+export type BudgetCategory = "food" | "accommodation" | "transport" | "activities";
+
+export interface BudgetEntry {
+  _id: string;
+  category: BudgetCategory;
+  amount: number;
+  currency: string;
+  note?: string;
+}
+
+export interface TransportCost {
+  _id: string;
+  mode: string;
+  fromCity: string;
+  toCity: string;
+  amount: number;
+  currency: string;
+}
+
+/** GET /api/itineraries/:id/budget-summary (ITN-14, ITN-18) */
+export interface BudgetSummaryData {
+  currency: string;
+  rateDate: string | null;
+  total: number;
+  byCategory: Record<string, number>;
+  byDay: { dayId: string; dayNumber: number; city: string; total: number }[];
+  byGroup: { fromDay: number; subtotal: number }[];
+}
 
 export interface Day {
   _id: string;
@@ -34,6 +62,8 @@ export interface Day {
   city: string; // city id, e.g. "cairo"
   notes?: string;
   activities: Activity[];
+  budgetEntries: BudgetEntry[];
+  transports: TransportCost[];
 }
 
 /** Consecutive days in the same city (ITN-09). */
