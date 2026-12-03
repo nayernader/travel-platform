@@ -6,13 +6,14 @@ import { FormErrors } from "@/components/form-errors";
 import { ItineraryForm, type ItineraryValues } from "@/components/itineraries/itinerary-form";
 import { useCountryNames } from "@/components/itineraries/use-country-names";
 import { RequireAuth } from "@/components/require-auth";
-import { Alert, Badge, Button, ButtonLink, Card, ConfirmDialog, LoadingState, PageContainer, PageHeader }
+import { Alert, Button, ButtonLink, Card, ConfirmDialog, LoadingState, PageContainer, PageHeader }
   from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import type { Itinerary } from "@/lib/types-itineraries";
 import { useApi } from "@/lib/use-api";
 import { DaysSection } from "@/components/itineraries/days-section";
+import { VisibilityToggle } from "@/components/itineraries/visibility-toggle";
 
 /** ITN-01 and ITN-03: open one itinerary, edit it or delete it. */
 function ItineraryDetails() {
@@ -85,9 +86,10 @@ function ItineraryDetails() {
         }
       />
       <div className="space-y-4">
-        <Badge tone={data.visibility === "PUBLIC" ? "brand" : "neutral"}>
-          {data.visibility === "PUBLIC" ? "Public" : "Private"}
-        </Badge>
+      <VisibilityToggle
+        itinerary={data}
+        onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
+      />
         {saved && <Alert tone="success">Itinerary updated.</Alert>}
         {notice && <Alert tone="success">{notice}</Alert>}
         <FormErrors messages={deleteErrors} />

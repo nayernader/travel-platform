@@ -1471,3 +1471,20 @@ What I did myself:
 
 
 ================================================
+Member: Philopateer George Refaat
+Branch: feature/FE-ITN-20-21-explore
+Related Requirement: ITN-20, ITN-21, ACC-10, GEN-02, GEN-04, GEN-05, GEN-16, GEN-17
+Tool: Claude (AI assistant)
+
+What I asked:
+- Design and build itinerary visibility, public search, the public view and cloning.
+
+What the AI produced:
+- A screen mockup for the three screens.
+- src/components/itineraries/visibility-toggle.tsx, src/app/explore/page.tsx and explore/[id]/page.tsx.
+- Public itinerary types and a change to src/app/itineraries/[id]/page.tsx.
+
+What I did myself:
+- Reviewed the design, added the files and tested them in the browser.
+
+================================================
