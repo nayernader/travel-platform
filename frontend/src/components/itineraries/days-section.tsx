@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/format";
 import type { Day, Itinerary } from "@/lib/types-itineraries";
 import { DayForm, type DayValues } from "./day-form";
 import { useCityNames } from "./use-city-names";
+import { DayActivities } from "./day-activities";
 
 interface Props {
   itinerary: Itinerary;
@@ -106,6 +107,7 @@ export function DaysSection({ itinerary, onChanged }: Props) {
                     {day.notes || "No notes"}
                   </p>
                 )}
+                  <DayActivities itineraryId={itinerary._id} day={day} onChanged={onChanged} />
               </Card>
             ))}
         </section>
