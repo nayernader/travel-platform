@@ -6,7 +6,7 @@ import { FormErrors } from "@/components/form-errors";
 import { ItineraryForm, type ItineraryValues } from "@/components/itineraries/itinerary-form";
 import { useCountryNames } from "@/components/itineraries/use-country-names";
 import { RequireAuth } from "@/components/require-auth";
-import { Alert, Button, ButtonLink, Card, ConfirmDialog, LoadingState, PageContainer, PageHeader }
+import { Alert, Button, ButtonLink, buttonClasses, Card, ConfirmDialog, LoadingState, PageContainer, PageHeader }
   from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
 import { formatDate } from "@/lib/format";
@@ -17,7 +17,7 @@ import { VisibilityToggle } from "@/components/itineraries/visibility-toggle";
 import { HotelSuggestions } from "@/components/itineraries/hotel-suggestions";
 import { FlightSuggestions } from "@/components/itineraries/flight-suggestions";
 
-/** ITN-01 and ITN-03: open one itinerary, edit it or delete it. */
+/** ITN-01 and ITN-03: open one itinerary, edit it or delete it. ITN-28: download it as PDF. */
 function ItineraryDetails() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -82,26 +82,26 @@ function ItineraryDetails() {
         description={`${namesOf(data.countries)} · starts ${formatDate(data.startDate)}`}
         actions={
           <>
+            <a href={`/api/itineraries/${id}/pdf`} className={buttonClasses("outline")}>Download PDF</a>
             <Button variant="outline" onClick={() => { setSaved(false); setEditing(true); }}>Edit</Button>
             <Button variant="danger" onClick={() => setConfirming(true)}>Delete</Button>
           </>
         }
       />
       <div className="space-y-4">
-      <VisibilityToggle
-        itinerary={data}
-        onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
-      />
+        <VisibilityToggle
+          itinerary={data}
+          onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
+        />
         {saved && <Alert tone="success">Itinerary updated.</Alert>}
         {notice && <Alert tone="success">{notice}</Alert>}
         <FormErrors messages={deleteErrors} />
         <DaysSection
-      itinerary={data}
-      onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
+          itinerary={data}
+          onChanged={(message) => { setSaved(false); setNotice(message); reload(); }}
         />
-      <HotelSuggestions itinerary={data} />
-      <FlightSuggestions itinerary={data} />
-
+        <HotelSuggestions itinerary={data} />
+        <FlightSuggestions itinerary={data} />
       </div>
       <ConfirmDialog
         open={confirming}
