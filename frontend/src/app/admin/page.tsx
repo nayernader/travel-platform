@@ -43,10 +43,10 @@ export default function AdminOverviewPage() {
       <PageHeader title="Overview" description="Platform at a glance. Click a number to open the list." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Count path="/admin/reports" label="Open reports" href="/admin/reports" hint="Waiting for a decision" />
-        <Count path="/admin/accounts" query={{ role: "user" }} label="Travellers" href="/admin/accounts" hint="Registered traveller accounts" />
-        <Count path="/admin/accounts" query={{ status: "suspended" }} label="Suspended accounts" href="/admin/accounts" hint="Cannot log in" />
-        <Count path="/admin/bookings" query={{ status: "CONFIRMED" }} label="Confirmed bookings" href="/admin/bookings" hint="Flights and hotels" />
-        <Count path="/admin/bookings" query={{ status: "PENDING_PAYMENT" }} label="Pending payment" href="/admin/bookings" hint="Holds waiting for payment" />
+        <Count path="/admin/accounts" query={{ role: "user" }} label="Travellers" href="/admin/accounts?role=user" hint="Registered traveller accounts" />
+        <Count path="/admin/accounts" query={{ status: "suspended" }} label="Suspended accounts" href="/admin/accounts?status=suspended" hint="Cannot log in" />
+        <Count path="/admin/bookings" query={{ status: "CONFIRMED" }} label="Confirmed bookings" href="/admin/bookings?status=CONFIRMED" hint="Flights and hotels" />
+        <Count path="/admin/bookings" query={{ status: "PENDING_PAYMENT" }} label="Pending payment" href="/admin/bookings?status=PENDING_PAYMENT" hint="Holds waiting for payment" />
         <Count path="/admin/accounts" query={{ role: "airline_moderator" }} label="Airline moderators" href="/admin/moderators" hint="Linked to one airline each" />
       </div>
 

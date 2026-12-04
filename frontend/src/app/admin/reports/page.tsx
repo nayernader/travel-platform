@@ -71,7 +71,11 @@ export default function AdminReportsPage() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [actionErrors, setActionErrors] = useState<string[]>([]);
+  const [directRound, setDirectRound] = useState(0);
   const { data, errors, loading, reload } = useApi<Page<AdminReport>>("/admin/reports", { page });
+
+  // An action can close several reports at once: if this page is now empty, step back
+  if (data && !data.items.length && page > 1) setPage(page - 1);
 
   async function run() {
     if (!pending) return;
@@ -88,9 +92,8 @@ export default function AdminReportsPage() {
       }
       setNotice(pending.reportId ? ACTION_TEXT[pending.action].done : `The ${pending.type} was ${pending.action === "hide" ? "hidden" : "deleted"}.`);
       setOpen(null);
-      // The report leaves the open list: step back if it was the last one on this page
-      if (data && data.items.length === 1 && page > 1) setPage(page - 1);
-      else reload();
+      if (!pending.reportId) setDirectRound((n) => n + 1); // clears the looked-up content
+      reload();
     } catch (err) {
       setActionErrors(errorMessages(err));
     } finally {
@@ -144,7 +147,7 @@ export default function AdminReportsPage() {
       </div>
       {data && <Pagination page={data.page} total={data.total} onPageChange={setPage} />}
 
-      <DirectModeration onAsk={setPending} />
+      <DirectModeration key={directRound} onAsk={setPending} />
 
       <ConfirmDialog open={!!pending} danger={pending?.action !== "dismiss"} loading={busy} onConfirm={run} onCancel={() => setPending(null)}
         title={text?.title ?? ""} message={text?.message} confirmLabel={text?.label} />

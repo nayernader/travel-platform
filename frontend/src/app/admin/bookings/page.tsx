@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { FormErrors } from "@/components/form-errors";
 import { Badge, Button, Card, EmptyState, Input, LoadingState, PageHeader, Pagination, Select, StatusBadge } from "@/components/ui";
 import { formatDate, formatMoney } from "@/lib/format";
@@ -27,8 +28,18 @@ const EMPTY: Filters = { type: "", status: "", from: "", to: "" };
 
 /** ACC-17: read-only list of all flight and hotel bookings, filter by type, status and travel dates. */
 export default function AdminBookingsPage() {
-  const [form, setForm] = useState<Filters>(EMPTY);
-  const [filters, setFilters] = useState<Filters>(EMPTY);
+  return (
+    <Suspense fallback={<LoadingState />}>
+      <BookingsContent />
+    </Suspense>
+  );
+}
+
+function BookingsContent() {
+  // ?status= opens the list already filtered (links from the admin overview)
+  const initial: Filters = { ...EMPTY, status: useSearchParams().get("status") ?? "" };
+  const [form, setForm] = useState<Filters>(initial);
+  const [filters, setFilters] = useState<Filters>(initial);
   const [dateError, setDateError] = useState<string>();
   const [page, setPage] = useState(1);
   const { data, errors, loading } = useApi<Page<AdminBooking>>("/admin/bookings", { ...filters, page });
