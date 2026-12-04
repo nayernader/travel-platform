@@ -1526,3 +1526,21 @@ What I did myself:
 - Chose the theme, added the code and tested the download in the browser.
 
 ================================================
+
+Member: Philopateer George Refaat
+Branch: feature/FE-ITN-27-bookings
+Related Requirement: ITN-27, GEN-02, GEN-04, GEN-05
+Tool: Claude (AI assistant)
+
+What I asked:
+- Design and build linking my flight and hotel bookings to an itinerary.
+
+What the AI produced:
+- A screen mockup for the My bookings section.
+- src/components/itineraries/linked-bookings.tsx.
+- Changes to src/app/itineraries/[id]/page.tsx and src/lib/types-itineraries.ts, tested with sample data.
+
+What I did myself:
+- Reviewed the design, added the files and tested them in the browser.
+
+================================================
