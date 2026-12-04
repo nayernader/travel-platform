@@ -20,6 +20,12 @@ function BlogContent() {
   const q = params.get("q")?.trim() || null;
   const page = Math.max(1, Number(params.get("page")) || 1);
   const [keyword, setKeyword] = useState(q ?? "");
+  // Keep the box in step with the URL (browser back and forward)
+  const [shownQ, setShownQ] = useState(q);
+  if (q !== shownQ) {
+    setShownQ(q);
+    setKeyword(q ?? "");
+  }
 
   const path = q ? "/posts/search" : tag ? `/tags/${encodeURIComponent(tag)}/posts` : "/posts";
   const { data, errors, loading } = useApi<Page<PostSummary>>(path, { q, page });
