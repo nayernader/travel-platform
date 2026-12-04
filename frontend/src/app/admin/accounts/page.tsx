@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { AccountStatusBadge, RoleBadge } from "@/components/admin/account-badges";
 import { AccountStatusButton } from "@/components/admin/account-status-button";
 import { FormErrors } from "@/components/form-errors";
@@ -20,8 +21,19 @@ const EMPTY: Filters = { search: "", role: "", status: "" };
 
 /** ACC-14: all accounts, search by name or email, filter by role and status. ACC-16: suspend and reactivate. */
 export default function AdminAccountsPage() {
-  const [form, setForm] = useState<Filters>(EMPTY);
-  const [filters, setFilters] = useState<Filters>(EMPTY);
+  return (
+    <Suspense fallback={<LoadingState />}>
+      <AccountsContent />
+    </Suspense>
+  );
+}
+
+function AccountsContent() {
+  // ?role= and ?status= open the list already filtered (links from the admin overview)
+  const params = useSearchParams();
+  const initial: Filters = { search: "", role: params.get("role") ?? "", status: params.get("status") ?? "" };
+  const [form, setForm] = useState<Filters>(initial);
+  const [filters, setFilters] = useState<Filters>(initial);
   const [page, setPage] = useState(1);
   const [notice, setNotice] = useState<string | null>(null);
   const [actionErrors, setActionErrors] = useState<string[]>([]);
@@ -42,11 +54,11 @@ export default function AdminAccountsPage() {
         <form className="grid gap-4 sm:grid-cols-4 sm:items-end" onSubmit={(e) => { e.preventDefault(); apply(form); }}>
           <Input className="sm:col-span-2" label="Search" placeholder="Name or email" value={form.search}
             onChange={(e) => setForm({ ...form, search: e.target.value })} />
-          <Select label="Role" value={form.role} onChange={(e) => { const f = { ...form, role: e.target.value }; setForm(f); apply(f); }}>
+          <Select label="Role" value={form.role} onChange={(e) => { setForm({ ...form, role: e.target.value }); apply({ ...filters, role: e.target.value }); }}>
             <option value="">All roles</option>
             {Object.entries(ROLE_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </Select>
-          <Select label="Status" value={form.status} onChange={(e) => { const f = { ...form, status: e.target.value }; setForm(f); apply(f); }}>
+          <Select label="Status" value={form.status} onChange={(e) => { setForm({ ...form, status: e.target.value }); apply({ ...filters, status: e.target.value }); }}>
             <option value="">All statuses</option>
             {Object.entries(STATUS_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </Select>
