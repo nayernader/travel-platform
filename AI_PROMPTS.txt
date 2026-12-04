@@ -1432,3 +1432,23 @@ What I did myself:
 
 
 ================================================
+
+Member: Philopateer George Refaat
+
+Branch: feature/FE-ITN-10-12-activities
+Related Requirement: ITN-10, ITN-12, GEN-02, GEN-03, GEN-04, GEN-08, GEN-16, GEN-17
+Tool: Claude (AI assistant)
+
+What I asked:
+- Design and build activities inside itinerary days, with photos.
+
+What the AI produced:
+- A screen mockup for the activities section.
+- src/components/itineraries/activity-form.tsx, activity-images.tsx and day-activities.tsx.
+- Activity types and a change to days-section.tsx.
+
+What I did myself:
+- Reviewed the design, added the files and tested them in the browser.
+
+
+================================================

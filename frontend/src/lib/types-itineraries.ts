@@ -12,12 +12,28 @@ export interface ItinerarySummary {
   visibility: Visibility;
 }
 
+export interface ActivityImage {
+  _id: string;
+  url: string;
+}
+
+export interface Activity {
+  _id: string;
+  name: string;
+  description?: string;
+  time?: string | null; // HH:mm
+  cost?: number | null;
+  costCurrency: string;
+  images: ActivityImage[];
+}
+
 export interface Day {
   _id: string;
   dayNumber: number;
   date: string; // YYYY-MM-DD, calculated by the backend
   city: string; // city id, e.g. "cairo"
   notes?: string;
+  activities: Activity[];
 }
 
 /** Consecutive days in the same city (ITN-09). */
