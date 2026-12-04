@@ -12,11 +12,31 @@ export interface ItinerarySummary {
   visibility: Visibility;
 }
 
-/** GET /api/itineraries/:id. Days are typed in the next branch. */
+export interface Day {
+  _id: string;
+  dayNumber: number;
+  date: string; // YYYY-MM-DD, calculated by the backend
+  city: string; // city id, e.g. "cairo"
+  notes?: string;
+}
+
+/** Consecutive days in the same city (ITN-09). */
+export interface CityGroup {
+  city: string;
+  fromDay: number;
+  toDay: number;
+  dayCount: number;
+  startDate: string;
+  endDate: string;
+}
+
+/** GET /api/itineraries/:id */
 export interface Itinerary {
   _id: string;
   title: string;
   countries: string[];
   startDate: string;
   visibility: Visibility;
+  days: Day[];
+  groups: CityGroup[];
 }
