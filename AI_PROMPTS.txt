@@ -1488,3 +1488,22 @@ What I did myself:
 - Reviewed the design, added the files and tested them in the browser.
 
 ================================================
+
+Member: Philopateer George Refaat
+Branch: feature/FE-ITN-25-26-suggestions
+Related Requirement: ITN-25, ITN-26, GEN-02, GEN-04, GEN-05, GEN-16, GEN-17
+Tool: Claude (AI assistant)
+
+What I asked:
+- Design and build hotel and flight suggestions inside an itinerary, with an airport list that only shows while typing.
+
+What the AI produced:
+- A screen mockup for the two search sections.
+- src/components/itineraries/hotel-suggestions.tsx, flight-suggestions.tsx and airport-search.tsx.
+- A change to src/app/itineraries/[id]/page.tsx.
+
+What I did myself:
+- Reviewed the design, added the files and tested them in the browser.
+
+
+================================================
