@@ -83,6 +83,28 @@ export interface Itinerary {
   countries: string[];
   startDate: string;
   visibility: Visibility;
+  originalAuthor?: string; // user id, set on clones (ITN-21)
   days: Day[];
   groups: CityGroup[];
+}
+
+/** One row of GET /api/itineraries/public/search */
+export interface PublicItinerarySummary {
+  _id: string;
+  title: string;
+  countries: string[];
+  cities: string[];
+  days: number;
+  author: { _id: string; name: string };
+}
+/** GET /api/itineraries/public/:id */
+export interface PublicItinerary {
+  _id: string;
+  title: string;
+  countries: string[];
+  startDate: string;
+  days: Day[];
+  groups: CityGroup[];
+  author: { _id: string; name: string };
+  originalAuthor: { _id: string; name: string } | null;
 }
