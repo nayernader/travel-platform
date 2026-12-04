@@ -30,7 +30,7 @@ export function ProviderPicker({ type, value, onChange, error }: {
 
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <Input label={`Find ${type}`} placeholder="Type a name" value={search} onChange={(e) => setSearch(e.target.value)} />
+      <Input label={`Find ${type}`} placeholder="Type a name" value={search} onChange={(e) => { setSearch(e.target.value); onChange(""); }} />
       <Select label={label} required value={value} error={error} disabled={loading}
         hint={data && data.total > data.items.length ? `Showing ${data.items.length} of ${data.total}: type to narrow down.` : undefined}
         onChange={(e) => onChange(e.target.value)}>

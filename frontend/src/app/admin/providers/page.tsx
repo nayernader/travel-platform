@@ -126,7 +126,7 @@ export default function AdminProvidersPage() {
       {errors && (
         <>
           <FormErrors messages={errors} />
-          <ByIdForm type={type} onAsk={setPending} />
+          <ByIdForm key={type} type={type} onAsk={setPending} />
         </>
       )}
       {data && !data.items.length && (
