@@ -1,0 +1,115 @@
+"use client";
+
+import { useParams, useRouter } from "next/navigation";
+import { useState } from "react";
+import { FormErrors } from "@/components/form-errors";
+import { ItineraryForm, type ItineraryValues } from "@/components/itineraries/itinerary-form";
+import { useCountryNames } from "@/components/itineraries/use-country-names";
+import { RequireAuth } from "@/components/require-auth";
+import { Alert, Badge, Button, ButtonLink, Card, ConfirmDialog, LoadingState, PageContainer, PageHeader }
+  from "@/components/ui";
+import { api, errorMessages } from "@/lib/api";
+import { formatDate } from "@/lib/format";
+import type { Itinerary } from "@/lib/types-itineraries";
+import { useApi } from "@/lib/use-api";
+
+/** ITN-01 and ITN-03: open one itinerary, edit it or delete it. */
+function ItineraryDetails() {
+  const { id } = useParams<{ id: string }>();
+  const router = useRouter();
+  const { data, errors, loading, reload } = useApi<Itinerary>(`/itineraries/${id}`);
+  const { namesOf } = useCountryNames();
+  const [editing, setEditing] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteErrors, setDeleteErrors] = useState<string[]>([]);
+
+  if (loading) return <LoadingState />;
+  if (errors || !data)
+    return (
+      <div className="space-y-4">
+        <FormErrors messages={errors ?? []} />
+        <ButtonLink href="/itineraries" variant="outline">Back to my itineraries</ButtonLink>
+      </div>
+    );
+
+  async function save(values: ItineraryValues) {
+    await api.patch(`/itineraries/${id}`, values);
+    setEditing(false);
+    setSaved(true);
+    reload();
+  }
+
+  async function remove() {
+    setDeleting(true);
+    setDeleteErrors([]);
+    try {
+      await api.delete(`/itineraries/${id}`);
+      router.push("/itineraries");
+    } catch (err) {
+      setDeleteErrors(errorMessages(err));
+    } finally {
+      setDeleting(false);
+      setConfirming(false);
+    }
+  }
+
+  if (editing)
+    return (
+      <>
+        <PageHeader title="Edit itinerary" />
+        <Card>
+          <ItineraryForm
+            initial={{ title: data.title, countries: data.countries, startDate: data.startDate.slice(0, 10) }}
+            submitLabel="Save changes"
+            onSubmit={save}
+            onCancel={() => setEditing(false)}
+          />
+        </Card>
+      </>
+    );
+
+  return (
+    <>
+      <PageHeader
+        title={data.title}
+        description={`${namesOf(data.countries)} · starts ${formatDate(data.startDate)}`}
+        actions={
+          <>
+            <Button variant="outline" onClick={() => { setSaved(false); setEditing(true); }}>Edit</Button>
+            <Button variant="danger" onClick={() => setConfirming(true)}>Delete</Button>
+          </>
+        }
+      />
+      <div className="space-y-4">
+        <Badge tone={data.visibility === "PUBLIC" ? "brand" : "neutral"}>
+          {data.visibility === "PUBLIC" ? "Public" : "Private"}
+        </Badge>
+        {saved && <Alert tone="success">Itinerary updated.</Alert>}
+        <FormErrors messages={deleteErrors} />
+        {/* TODO (branch 2): days and city groups */}
+      </div>
+      <ConfirmDialog
+        open={confirming}
+        title="Delete this itinerary?"
+        message="Its days, activities and budgets are removed."
+        confirmLabel="Delete"
+        danger
+        loading={deleting}
+        onConfirm={remove}
+        onCancel={() => setConfirming(false)}
+      />
+    </>
+  );
+}
+
+export default function ItineraryPage() {
+  return (
+    <RequireAuth roles={["user"]}>
+      <PageContainer size="md">
+        <ItineraryDetails />
+      </PageContainer>
+    </RequireAuth>
+  );
+}
