@@ -4,11 +4,17 @@ import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
 import { Button, Card, CardTitle, ConfirmDialog, EmptyState } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
-import { formatDate } from "@/lib/format";
-import type { Day, Itinerary } from "@/lib/types-itineraries";
+import { formatDate, formatMoney } from "@/lib/format";
+import type { BudgetSummaryData, Day, Itinerary } from "@/lib/types-itineraries";
 import { DayForm, type DayValues } from "./day-form";
 import { useCityNames } from "./use-city-names";
 import { DayActivities } from "./day-activities";
+import { useApi } from "@/lib/use-api";
+import { BudgetSummary } from "./budget-summary";
+import { DayBudgets } from "./day-budgets";
+import { DayTransports } from "./day-transports";
+
+
 
 interface Props {
   itinerary: Itinerary;
@@ -24,6 +30,8 @@ export function DaysSection({ itinerary, onChanged }: Props) {
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   const base = `/itineraries/${itinerary._id}/days`;
+  const { data: summary, errors: summaryErrors } =
+  useApi<BudgetSummaryData>(`/itineraries/${itinerary._id}/budget-summary`);
 
   async function add(values: DayValues) {
     await api.post(base, values);
@@ -57,6 +65,8 @@ export function DaysSection({ itinerary, onChanged }: Props) {
   return (
     <div className="space-y-6">
       <FormErrors messages={errors} />
+      <FormErrors messages={summaryErrors ?? []} />
+      {summary && <BudgetSummary summary={summary} cityName={cityName} />}
       {!itinerary.days.length && (
         <EmptyState title="No days yet" description="Add your first day below and choose its city." />
       )}
@@ -68,7 +78,10 @@ export function DaysSection({ itinerary, onChanged }: Props) {
             <span className="ml-2 font-sans text-sm text-slate-600">
               {group.dayCount} {group.dayCount === 1 ? "day" : "days"} · {formatDate(group.startDate)}
               {group.dayCount > 1 && ` to ${formatDate(group.endDate)}`}
+              {summary && ` · subtotal ${formatMoney(
+                summary.byGroup.find((g) => g.fromDay === group.fromDay)?.subtotal ?? 0, summary.currency)}`}
             </span>
+
           </h2>
           {itinerary.days
             .filter((d) => d.dayNumber >= group.fromDay && d.dayNumber <= group.toDay)
@@ -108,8 +121,11 @@ export function DaysSection({ itinerary, onChanged }: Props) {
                   </p>
                 )}
                   <DayActivities itineraryId={itinerary._id} day={day} onChanged={onChanged} />
-              </Card>
-            ))}
+                  <DayBudgets itineraryId={itinerary._id} day={day} onChanged={onChanged} />
+                  <DayTransports itineraryId={itinerary._id} day={day} days={itinerary.days} onChanged={onChanged} />
+                </Card>
+                  
+           ))}
         </section>
       ))}
 

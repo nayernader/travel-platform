@@ -1452,3 +1452,22 @@ What I did myself:
 
 
 ================================================
+
+Member: Philopateer George Refaat
+Branch: feature/FE-ITN-14-18-budgets
+Related Requirement: ITN-09, ITN-14, ITN-16, ITN-18, GEN-02, GEN-03, GEN-04, GEN-16, GEN-17
+Tool: Claude (AI assistant)
+
+What I asked:
+- Design and build budgets: budget entries, transport costs and the converted summary.
+
+What the AI produced:
+- A screen mockup for the budget sections.
+- src/components/itineraries/budget-summary.tsx, budget-entry-form.tsx, day-budgets.tsx, transport-form.tsx and day-transports.tsx.
+- Budget types and changes to days-section.tsx.
+
+What I did myself:
+- Reviewed the design, added the files and tested them in the browser.
+
+
+================================================
