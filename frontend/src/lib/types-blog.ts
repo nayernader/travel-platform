@@ -34,3 +34,30 @@ export interface BlogComment {
   createdAt: string;
   updatedAt?: string;
 }
+
+/** One row of GET /posts/mine: my posts including drafts (BLG-03). hidden = hidden by an admin (GEN-10). */
+export interface MyPostRow {
+  _id: string;
+  title: string;
+  status: PostStatus;
+  createdAt: string;
+  hidden: boolean;
+  tags: string[];
+  likeCount: number;
+  commentCount: number;
+}
+
+/** GET /posts/mine/:id, POST /posts, PATCH /posts/:id and the image routes return the whole post. */
+export interface OwnPost {
+  _id: string;
+  title: string;
+  body: string;
+  tags: string[];
+  images: string[];
+  status: PostStatus;
+  hidden: boolean;
+  likes: string[];
+  commentCount: number;
+  createdAt: string;
+  updatedAt?: string;
+}
