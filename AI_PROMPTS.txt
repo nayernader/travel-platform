@@ -1561,6 +1561,8 @@ What the AI produced:
 - Pages under src/app/blog, src/app/authors/[id] and src/app/admin (except audit log and analytics).
 - Components in src/components/blog, src/components/admin and src/components/report-button.tsx.
 - Types in src/lib/types-blog.ts and src/lib/types-admin.ts, matching the backend responses.
+- After a code review: fixes for the provider picker, reports paging, filters and the blog search box,
+  and GET /api/admin/providers?type=airline|hotel in backend/src/admin (the list the guide asks for).
 
 What I did myself:
 - Reviewed the code, ran npm run lint and npm run build, and tested the pages in the browser.
