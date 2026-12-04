@@ -1507,3 +1507,22 @@ What I did myself:
 
 
 ================================================
+
+
+Member: Philopateer George Refaat
+Branch: feature/FE-ITN-28-pdf
+Related Requirement: ITN-28
+Tool: Claude (AI assistant)
+
+What I asked:
+- Add an itinerary PDF download button and restyle the PDF to match the website theme.
+
+What the AI produced:
+- PDF theme mockups.
+- A Download PDF button in src/app/itineraries/[id]/page.tsx.
+- A new layout in backend/src/itineraries/itinerary-pdf.service.ts, type checked and run with sample data.
+
+What I did myself:
+- Chose the theme, added the code and tested the download in the browser.
+
+================================================
