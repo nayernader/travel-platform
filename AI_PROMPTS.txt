@@ -1544,3 +1544,27 @@ What I did myself:
 - Reviewed the design, added the files and tested them in the browser.
 
 ================================================
+
+Member: fady (Member 8)
+Branches: feature/FE-BLG-02-09-blog-browse, feature/FE-BLG-01-04-10-post-editor,
+          feature/FE-BLG-05-07-12-post-page, feature/FE-ACC-14-16-admin-accounts,
+          feature/FE-ACC-13-15-moderators-providers, feature/FE-ACC-17-GEN-10-bookings-reports
+Related Requirement: BLG-01 to BLG-10, BLG-12, ACC-13 to ACC-17, GEN-09, GEN-10 (+ GEN-02, GEN-03, GEN-04, GEN-05, GEN-16)
+Tool: Claude Code (AI assistant)
+
+What I asked:
+- Build all the Member 8 frontend pages from my guide (blog, post editor, post page, author page,
+  ReportButton, admin accounts, moderators, providers, bookings, reports, overview) without
+  going outside my own files.
+
+What the AI produced:
+- Pages under src/app/blog, src/app/authors/[id] and src/app/admin (except audit log and analytics).
+- Components in src/components/blog, src/components/admin and src/components/report-button.tsx.
+- Types in src/lib/types-blog.ts and src/lib/types-admin.ts, matching the backend responses.
+- After a code review: fixes for the provider picker, reports paging, filters and the blog search box,
+  and GET /api/admin/providers?type=airline|hotel in backend/src/admin (the list the guide asks for).
+
+What I did myself:
+- Reviewed the code, ran npm run lint and npm run build, and tested the pages in the browser.
+
+================================================
