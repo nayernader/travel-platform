@@ -5,15 +5,17 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { FormErrors } from "@/components/form-errors";
 import { AuthShell } from "@/components/auth-shell";
-import { Button, Input, LoadingState } from "@/components/ui";
+import { Alert, Button, Input, LoadingState } from "@/components/ui";
 import { useAuth } from "@/context/auth-context";
 import { errorMessages } from "@/lib/api";
 import { homeFor, safeNext } from "@/lib/roles";
 
 function LoginForm() {
-  const { login } = useAuth();
+  const { login, sessionExpired } = useAuth();
   const router = useRouter();
-  const next = safeNext(useSearchParams().get("next"));
+  const params = useSearchParams();
+  const next = safeNext(params.get("next"));
+  const deactivated = params.get("deactivated") === "1";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
@@ -36,6 +38,9 @@ function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
+      {/* ACC-06 and ACC-12 */}
+      {sessionExpired && <Alert tone="warning">Your session expired after 30 minutes without activity. Please log in again.</Alert>}
+      {deactivated && <Alert tone="info">Your account has been deactivated. You have been logged out.</Alert>}
       <FormErrors messages={errors} />
       <Input label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
       <Input label="Password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
