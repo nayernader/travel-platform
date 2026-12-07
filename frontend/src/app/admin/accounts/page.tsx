@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { AccountStatusBadge, RoleBadge } from "@/components/admin/account-badges";
 import { AccountStatusButton } from "@/components/admin/account-status-button";
+import { ResetPasswordButton } from "@/components/admin/reset-password-button";
 import { FormErrors } from "@/components/form-errors";
 import { Alert, Button, Card, EmptyState, Input, LoadingState, PageHeader, Pagination, Select } from "@/components/ui";
 import { formatDate } from "@/lib/format";
@@ -107,7 +108,8 @@ function AccountsContent() {
                       <AccountStatusButton account={a}
                         onError={(m) => { setNotice(null); setActionErrors(m); }}
                         onDone={(_, message) => { setActionErrors([]); setNotice(message); reload(); }} />
-                      {/* TODO: ResetPasswordButton from Member 1 (ACC-07a): <ResetPasswordButton userId={a._id} /> for non-admin accounts */}
+                      {/* ACC-07a (Member 1) */}
+                      <ResetPasswordButton account={a} onError={(m) => { setNotice(null); setActionErrors(m); }} />
                     </div>
                   </td>
                 </tr>
