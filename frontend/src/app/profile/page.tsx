@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
+import { DeactivateAccount } from "@/components/account/deactivate-account";
 import { RequireAuth } from "@/components/require-auth";
 import { Alert, Badge, Button, Card, Input, PageContainer, PageHeader, Select } from "@/components/ui";
 import { useAuth } from "@/context/auth-context";
@@ -63,6 +64,8 @@ function ProfileForm({ user }: { user: User }) {
           </div>
         </form>
       </Card>
+      {/* ACC-12 (admins cannot deactivate themselves) */}
+      {user.role !== "admin" && <DeactivateAccount />}
     </PageContainer>
   );
 }

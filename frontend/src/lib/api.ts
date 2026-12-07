@@ -29,6 +29,9 @@ interface RequestOptions {
   query?: Query;
 }
 
+/** Sent on window when the login can no longer be refreshed. AuthProvider listens for it (ACC-06). */
+export const SESSION_EXPIRED = "auth:session-expired";
+
 // These must never trigger the automatic refresh (it would loop or hide a wrong password)
 const NO_REFRESH = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/logout"];
 
@@ -57,6 +60,8 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   if (res.status === 401 && !NO_REFRESH.includes(path)) {
     const refreshed = await fetch("/api/auth/refresh", { method: "POST", credentials: "include" });
     if (refreshed.ok) res = await send(path, options);
+    // ACC-06: still 401 = the session is over (30 minutes without activity, or logged out elsewhere)
+    else if (typeof window !== "undefined") window.dispatchEvent(new Event(SESSION_EXPIRED));
   }
 
   const text = await res.text();
