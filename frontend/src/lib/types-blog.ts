@@ -1,5 +1,7 @@
 /** Types for the blog module (Member 8). Field names match the backend responses (Swagger). */
 
+import type { Page } from "./types";
+
 export type PostStatus = "DRAFT" | "PUBLISHED";
 
 /** BLG-08: at most 5 tags per post, each at most 30 characters (the backend checks it too). */
@@ -60,4 +62,26 @@ export interface OwnPost {
   commentCount: number;
   createdAt: string;
   updatedAt?: string;
+}
+
+/** GET /posts/:id: the public post page (BLG-02). */
+export interface PostDetail extends PostSummary {
+  body: string;
+  images: string[];
+  comments: Page<BlogComment>;
+}
+
+/** POST and DELETE /posts/:id/like (BLG-06). */
+export interface LikeResult {
+  liked: boolean;
+  likeCount: number;
+}
+
+/** GET /authors/:id: the public author page (BLG-12). */
+export interface AuthorPage {
+  id: string;
+  name: string;
+  joinedAt: string;
+  posts: Page<{ _id: string; title: string; tags: string[]; createdAt: string; likeCount: number; commentCount: number }>;
+  itineraries: Page<{ _id: string; title: string; countries?: string[]; startDate?: string }>;
 }
