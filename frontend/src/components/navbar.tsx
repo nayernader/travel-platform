@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/context/auth-context";
 import type { Role } from "@/lib/types";
 import { Logo } from "./logo";
+import { NotificationsBell } from "./notifications-bell";
 
 interface NavLink {
   href: string;
@@ -90,14 +91,18 @@ export function Navbar() {
               <Link key={l.href} href={l.href} className={linkClass(l.href)}>{l.label}</Link>
             ))}
           </div>
-          <div className="hidden items-center gap-2 lg:flex">{account}</div>
+          <div className="flex items-center gap-1">
+            {/* GEN-01: unread notifications (only when logged in) */}
+            <NotificationsBell transparent={transparent} />
+            <div className="hidden items-center gap-2 lg:flex">{account}</div>
 
-          <button className={`rounded-lg p-2 lg:hidden ${transparent ? "text-white" : "text-slate-800"}`} aria-label="Menu"
-            aria-expanded={open} onClick={() => setOpen(!open)}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
+            <button className={`rounded-lg p-2 lg:hidden ${transparent ? "text-white" : "text-slate-800"}`} aria-label="Menu"
+              aria-expanded={open} onClick={() => setOpen(!open)}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
         </nav>
         {open && (
           <div className="border-t border-stone-200 bg-cream px-4 py-3 lg:hidden">
