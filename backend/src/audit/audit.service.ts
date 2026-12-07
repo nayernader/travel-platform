@@ -30,7 +30,12 @@ export class AuditService {
     if (filter.actorId) query.actorId = filter.actorId;
 
     const [items, total] = await Promise.all([
-      this.model.find(query).sort({ createdAt: -1 }).skip(getSkip(page)).limit(PAGE_SIZE),
+      this.model
+        .find(query)
+        .sort({ createdAt: -1 })
+        .skip(getSkip(page))
+        .limit(PAGE_SIZE)
+        .populate('actorId', 'name email'), // GEN-07 viewer shows who did it
       this.model.countDocuments(query),
     ]);
     return buildPage(items, total, page);
