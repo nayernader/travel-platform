@@ -8,9 +8,12 @@ import { BookingStatus } from '../common/enums/booking-status.enum';
 import { NotificationType } from '../common/enums/notification-type.enum';
 import { Role } from '../common/enums/role.enum';
 import { UserStatus } from '../common/enums/user-status.enum';
+import { buildPage, getSkip, PAGE_SIZE } from '../common/utils/pagination';
 import { NotificationsService } from '../notifications/notifications.service';
 import type { UserDocument } from '../users/schemas/user.schema';
 import { CreateModeratorDto } from './dto/moderators.dto';
+import { ListProvidersDto } from './dto/providers.dto';
+import { escapeRegex } from './admin-accounts.service';
 import { MailService } from '../mail/mail.service';
 
 export type ProviderType = 'airline' | 'hotel';
@@ -27,6 +30,27 @@ export class AdminProvidersService {
   // Team contracts: 'Airline' and 'Hotel' are read by model name
   private providerModel(type: ProviderType) {
     return this.connection.model(type === 'airline' ? 'Airline' : 'Hotel');
+  }
+
+  /** Admin list of airlines or hotels, deactivated ones included, so they can be picked and (de)activated. */
+  async listProviders(dto: ListProvidersDto) {
+    const filter: Record<string, unknown> = {};
+    if (dto.search?.trim()) {
+      const rx = new RegExp(escapeRegex(dto.search.trim()), 'i');
+      filter.$or = dto.type === 'airline' ? [{ name: rx }, { code: rx }] : [{ name: rx }];
+    }
+    const model = this.providerModel(dto.type);
+    const page = dto.page ?? 1;
+    const [items, total] = await Promise.all([
+      model
+        .find(filter)
+        .select(dto.type === 'airline' ? 'name code isActive' : 'name city country isActive')
+        .sort({ name: 1 })
+        .skip(getSkip(page))
+        .limit(PAGE_SIZE),
+      model.countDocuments(filter),
+    ]);
+    return buildPage(items, total, page);
   }
 
   /** ACC-13: a moderator is linked to exactly ONE provider and must change the temporary password at first login. */
