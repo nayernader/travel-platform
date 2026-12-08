@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
 import { DeactivateAccount } from "@/components/account/deactivate-account";
+import { VerifyEmailBanner } from "@/components/account/verify-email-banner";
 import { RequireAuth } from "@/components/require-auth";
 import { Alert, Badge, Button, Card, Input, PageContainer, PageHeader, Select } from "@/components/ui";
 import { useAuth } from "@/context/auth-context";
@@ -44,7 +45,22 @@ function ProfileForm({ user }: { user: User }) {
 
   return (
     <PageContainer size="sm">
-      <PageHeader title="My profile" description={user.email} actions={<Badge tone="brand">{user.role}</Badge>} />
+      <PageHeader
+        title="My profile"
+        description={user.email}
+        actions={
+          <div className="flex items-center gap-2">
+            {user.emailVerified !== undefined && (
+              <Badge tone={user.emailVerified ? "success" : "warning"}>
+                {user.emailVerified ? "Email verified" : "Email unverified"}
+              </Badge>
+            )}
+            <Badge tone="brand">{user.role}</Badge>
+          </div>
+        }
+      />
+      {/* ACC-02: resend verification email when the account is not verified yet */}
+      {user.emailVerified === false && <VerifyEmailBanner className="mb-6" />}
       <Card>
         <form onSubmit={onSubmit} className="space-y-4">
           <FormErrors messages={errors} />

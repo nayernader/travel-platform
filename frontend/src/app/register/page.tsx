@@ -28,7 +28,7 @@ export default function RegisterPage() {
     setBusy(true);
     try {
       await api.post("/auth/register", form);
-      router.push("/login");
+      router.push(`/login?registered=1&email=${encodeURIComponent(form.email)}`);
     } catch (err) {
       setErrors(errorMessages(err)); // e.g. 409 email already registered
     } finally {

@@ -8,6 +8,7 @@ import { api, errorMessages } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 import type { BookingRequest, BookingSummary as Summary, FlightDetails, HoldResponse, PassengerKind } from "@/lib/types-flights";
 import { FormErrors } from "@/components/form-errors";
+import { VerifyEmailBanner } from "@/components/account/verify-email-banner";
 import { RequireAuth } from "@/components/require-auth";
 import { BookingSummary } from "@/components/flights/booking-summary";
 import { SeatStep } from "@/components/flights/seat-step";
@@ -202,6 +203,8 @@ function BookContent() {
         actions={<ButtonLink href={backHref} variant="outline">Back to flight</ButtonLink>}      />
 
       <div className="space-y-5">
+        {/* ACC-02: booking requires a verified email */}
+        <VerifyEmailBanner />
         {notBookable && (
           <Alert tone="warning">Flight {notBookable.flightNumber} is {notBookable.status.toLowerCase()} and cannot be booked.</Alert>
         )}
