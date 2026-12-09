@@ -110,6 +110,7 @@ function HotelDetailsContent() {
           photos={hotel.photos ?? []}
           hotelName={hotel.name}
           city={hotel.city}
+          hotelId={hotel._id}
         />
 
         {/* Hotel info & Overview */}

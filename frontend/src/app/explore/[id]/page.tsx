@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
+import { FavouriteButton } from "@/components/favourite-button";
 import { FormErrors } from "@/components/form-errors";
 import { useCityNames } from "@/components/itineraries/use-city-names";
 import { useCountryNames } from "@/components/itineraries/use-country-names";
@@ -77,7 +78,8 @@ export default function PublicItineraryPage() {
           <p>By {authorLink(data.author)}</p>
           {data.originalAuthor && <p>Originally by {authorLink(data.originalAuthor)}</p>}
         </div>
-        {/* TODO: FavouriteButton from Member 1 (BON-02) */}
+        {/* BON-02 (Member 1) */}
+        <FavouriteButton type="itinerary" id={id} />
         {/* TODO: ReportButton from Member 8 (GEN-09) */}
         <FormErrors messages={cloneErrors} />
         {!data.days.length && <EmptyState title="No days in this trip yet" />}
