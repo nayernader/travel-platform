@@ -13,6 +13,8 @@ export interface User {
   role: Role;
   status: UserStatus;
   mustChangePassword: boolean;
+  /** ACC-02: booking and payment endpoints require a verified email */
+  emailVerified?: boolean;
   /** Moderators only: the id of their ONE airline or hotel */
   providerId?: string;
   createdAt?: string;

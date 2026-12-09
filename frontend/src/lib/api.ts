@@ -33,7 +33,16 @@ interface RequestOptions {
 export const SESSION_EXPIRED = "auth:session-expired";
 
 // These must never trigger the automatic refresh (it would loop or hide a wrong password)
-const NO_REFRESH = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/logout"];
+const NO_REFRESH = [
+  "/auth/login",
+  "/auth/register",
+  "/auth/refresh",
+  "/auth/logout",
+  "/auth/forgot-password",
+  "/auth/reset-password",
+  "/auth/verify-email",
+  "/auth/resend-verification",
+];
 
 function buildUrl(path: string, query?: Query) {
   const params = new URLSearchParams();

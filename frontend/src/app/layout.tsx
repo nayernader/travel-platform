@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/footer";
+import { VerifyEmailBar } from "@/components/account/verify-email-banner";
 import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { Navbar } from "@/components/navbar";
 import { LoadingState } from "@/components/ui";
@@ -41,6 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               anything reading it (navbar, tab bar, useParams/useSearchParams in pages) streams in here. */}
           <Suspense fallback={<div className="h-16" />}>
             <Navbar />
+          </Suspense>
+          <Suspense fallback={null}>
+            <VerifyEmailBar />
           </Suspense>
           <main className="flex-1 pb-16 lg:pb-0">
             <Suspense fallback={<LoadingState />}>{children}</Suspense>

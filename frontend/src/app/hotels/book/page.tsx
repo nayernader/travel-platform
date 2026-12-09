@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormErrors } from "@/components/form-errors";
+import { VerifyEmailBanner } from "@/components/account/verify-email-banner";
 import { BookingRoomGuests, type RoomGuestConfig } from "@/components/hotels/booking-room-guests";
 import { RequireAuth } from "@/components/require-auth";
 import {
@@ -184,6 +185,9 @@ function HotelBookContent() {
           </ButtonLink>
         }
       />
+
+      {/* ACC-02: booking requires a verified email */}
+      <VerifyEmailBanner className="mb-6" />
 
       {backendErrors.length > 0 && (
         <div className="mb-6 space-y-3">
