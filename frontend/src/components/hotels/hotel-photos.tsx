@@ -1,16 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { FavouriteButton } from "@/components/favourite-button";
 import { MEDIA } from "@/lib/media";
 
 export function HotelPhotos({
   photos,
   hotelName,
   city,
+  hotelId,
 }: {
   photos: string[];
   hotelName: string;
   city: string;
+  /** Shows the BON-02 heart on the photo when given */
+  hotelId?: string;
 }) {
   const citySlug = city?.toLowerCase().replace(/\s+/g, "_");
   const fallback = citySlug ? MEDIA.city(citySlug) : MEDIA.stay;
@@ -55,10 +59,12 @@ export function HotelPhotos({
           </div>
         )}
 
-        {/* Favorite button placeholder: Member 1 BON-02 */}
-        <div className="absolute right-4 top-4">
-          {/* TODO: FavouriteButton (BON-02) from Member 1 */}
-        </div>
+        {/* BON-02: save this hotel (Member 1) */}
+        {hotelId && (
+          <div className="absolute right-4 top-4">
+            <FavouriteButton type="hotel" id={hotelId} variant="overlay" />
+          </div>
+        )}
       </div>
 
       {initialPhotos.length > 1 && (
