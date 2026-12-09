@@ -22,6 +22,8 @@ export const TYPE_LABEL: Record<PassengerKind, string> = {
   INFANT: "Infant (under 2)",
 };
 
+const MAX_EXTRA_BAGS = 10; // backend PassengerDto limit
+
 export function emptyPassenger(type: PassengerKind): PassengerForm {
   return { type, fullName: "", dateOfBirth: "", passportNumber: "", extraBags: "", extraBagWeightKg: "" };
 }
@@ -49,6 +51,21 @@ function typeForAge(age: number): PassengerKind {
   return "ADULT";
 }
 
+/** YYYY-MM-DD of the departure day shifted by whole years and days (UTC). */
+function shift(departureIso: string, years: number, days = 0): string {
+  const d = new Date(departureIso);
+  return new Date(Date.UTC(d.getUTCFullYear() - years, d.getUTCMonth(), d.getUTCDate() + days))
+    .toISOString()
+    .slice(0, 10);
+}
+
+/** Allowed date-of-birth range for a passenger type on the outbound departure date. */
+function dobRange(type: PassengerKind, departureIso: string): { min?: string; max: string } {
+  if (type === "ADULT") return { max: shift(departureIso, 12) };
+  if (type === "CHILD") return { min: shift(departureIso, 12, 1), max: shift(departureIso, 2) };
+  return { min: shift(departureIso, 2, 1), max: shift(departureIso, 0) };
+}
+
 /** FLT-12(b) + FLT-19 checks, same limits as the backend DTO. */
 export function validatePassenger(p: PassengerForm, departureIso: string, maxBagWeightKg: number | null): PassengerErrors {
   const e: PassengerErrors = {};
@@ -66,7 +83,7 @@ export function validatePassenger(p: PassengerForm, departureIso: string, maxBag
 
   if (p.type !== "INFANT" && p.extraBags !== "") {
     const bags = Number(p.extraBags);
-    if (!Number.isInteger(bags) || bags < 0 || bags > 10) e.extraBags = "Enter a whole number from 0 to 10";
+    if (!Number.isInteger(bags) || bags < 0 || bags > MAX_EXTRA_BAGS) e.extraBags = "Enter a whole number from 0 to 10";
     else if (bags > 0) {
       const w = Number(p.extraBagWeightKg);
       if (p.extraBagWeightKg === "" || !Number.isFinite(w) || w <= 0) {
@@ -84,16 +101,37 @@ export function PassengerFields({
   value,
   errors,
   maxBagWeightKg,
+  departureIso,
   onChange,
 }: {
   index: number;
   value: PassengerForm;
   errors: PassengerErrors;
   maxBagWeightKg: number | null;
+  /** Outbound departure time: sets the allowed date-of-birth range */
+  departureIso: string;
   onChange: (next: PassengerForm) => void;
 }) {
   const set = (patch: Partial<PassengerForm>) => onChange({ ...value, ...patch });
-  const today = new Date().toISOString().slice(0, 10);
+
+  const range = dobRange(value.type, departureIso);
+  const nameOk = value.fullName.trim().length >= 2;
+  const dobOk = value.dateOfBirth !== "";
+  const hasBags = Number(value.extraBags) > 0;
+
+  function setBags(raw: string) {
+    if (raw === "") return set({ extraBags: "", extraBagWeightKg: "" });
+    const n = Math.min(MAX_EXTRA_BAGS, Math.max(0, Math.floor(Number(raw)) || 0));
+    set(n === 0 ? { extraBags: "0", extraBagWeightKg: "" } : { extraBags: String(n) });
+  }
+
+  function setWeight(raw: string) {
+    if (raw === "") return set({ extraBagWeightKg: "" });
+    let w = Math.max(0, Number(raw) || 0);
+    if (maxBagWeightKg !== null) w = Math.min(w, maxBagWeightKg);
+    set({ extraBagWeightKg: String(w) });
+  }
+
   return (
     <Card>
       <h3 className="font-display text-lg font-semibold text-slate-900">
@@ -104,22 +142,29 @@ export function PassengerFields({
           label="Full name"
           value={value.fullName}
           error={errors.fullName}
-          onChange={(e) => set({ fullName: e.target.value })}
+          maxLength={100}
+          onChange={(e) => set({ fullName: e.target.value.replace(/[^\p{L}\s'.-]/gu, "") })}
           autoComplete="off"
         />
         <Input
           label="Date of birth"
           type="date"
-          max={today}
+          min={range.min}
+          max={range.max}
           value={value.dateOfBirth}
           error={errors.dateOfBirth}
+          disabled={!nameOk}
+          hint={!nameOk ? "Enter the full name first" : "Must match the passenger type on the flight date"}
           onChange={(e) => set({ dateOfBirth: e.target.value })}
         />
         <Input
           label="Passport / ID number"
           value={value.passportNumber}
           error={errors.passportNumber}
-          onChange={(e) => set({ passportNumber: e.target.value })}
+          maxLength={20}
+          disabled={!dobOk}
+          hint={!dobOk ? "Enter the date of birth first" : "5 to 20 letters or digits"}
+          onChange={(e) => set({ passportNumber: e.target.value.replace(/[^A-Za-z0-9]/g, "").toUpperCase() })}
           autoComplete="off"
         />
       </div>
@@ -131,21 +176,33 @@ export function PassengerFields({
           <Input
             label="Extra bags (optional)"
             type="number"
+            inputMode="numeric"
             min={0}
-            max={10}
+            max={MAX_EXTRA_BAGS}
+            step={1}
             value={value.extraBags}
             error={errors.extraBags}
-            hint="Beyond the free allowance. The fee is shown in the summary."
-            onChange={(e) => set({ extraBags: e.target.value })}
+            hint={`0 to ${MAX_EXTRA_BAGS}, beyond the free allowance. The fee is shown in the summary.`}
+            onChange={(e) => setBags(e.target.value)}
           />
           <Input
             label="Weight of each extra bag (kg)"
             type="number"
+            inputMode="decimal"
             min={0}
+            max={maxBagWeightKg ?? undefined}
+            step={0.5}
             value={value.extraBagWeightKg}
             error={errors.extraBagWeightKg}
-            hint={maxBagWeightKg !== null ? `Up to ${maxBagWeightKg} kg per bag` : undefined}
-            onChange={(e) => set({ extraBagWeightKg: e.target.value })}
+            disabled={!hasBags}
+            hint={
+              !hasBags
+                ? "Add extra bags first"
+                : maxBagWeightKg !== null
+                  ? `Up to ${maxBagWeightKg} kg per bag`
+                  : undefined
+            }
+            onChange={(e) => setWeight(e.target.value)}
           />
         </div>
       )}

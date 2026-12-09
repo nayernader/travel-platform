@@ -40,9 +40,14 @@ function DirectModeration({ onAsk }: { onAsk: (p: Pending) => void }) {
   }
 
   return (
-    <Card>
-      <CardTitle>Moderate any content</CardTitle>
-      <p className="mt-1 text-sm text-slate-600">Hide or delete a post, comment, review or itinerary directly, without a report.</p>
+    <Card className="!rounded-2xl !p-5 sm:!p-6">
+      <div className="flex items-start gap-3 border-b border-slate-100 pb-4">
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-lg text-slate-700" aria-hidden="true">⌕</span>
+        <div>
+          <CardTitle>Moderate content directly</CardTitle>
+          <p className="mt-1 text-sm text-slate-600">Look up a post, comment, review or itinerary by its id.</p>
+        </div>
+      </div>
       <form className="mt-4 grid gap-3 sm:grid-cols-4 sm:items-end" onSubmit={look}>
         <Select label="Type" value={type} onChange={(e) => { setType(e.target.value as ReportTargetType); setShown(null); }}>
           {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -105,7 +110,7 @@ export default function AdminReportsPage() {
   const text = pending ? ACTION_TEXT[pending.action] : null;
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6 pb-8">
       <PageHeader title="Reports" description="Open reports from travellers, oldest first. Hidden content stays visible to its author and admins." />
       <div className="space-y-3">
         {notice && <Alert tone="success">{notice}</Alert>}
@@ -120,28 +125,33 @@ export default function AdminReportsPage() {
 
       <div className="space-y-3">
         {data?.items.map((r) => (
-          <Card key={r._id}>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone="warning">{r.targetType}</Badge>
-                  <span className="text-sm text-slate-500">{formatDateTime(r.createdAt)}</span>
+          <Card key={r._id} className="overflow-hidden !rounded-2xl !border-slate-200 !p-0 shadow-sm">
+            <div className="border-l-4 border-amber-400 p-5 sm:p-6">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone="warning">{r.targetType}</Badge>
+                    <span className="text-xs text-slate-500">Received {formatDateTime(r.createdAt)}</span>
+                  </div>
+                  <div className="mt-3 rounded-xl bg-slate-50 px-4 py-3">
+                    <p className="text-sm leading-relaxed text-slate-800">&ldquo;{r.reason}&rdquo;</p>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <p>Reported by <span className="font-medium text-slate-700">{r.reporter?.name ?? "a deleted user"}</span>{r.reporter?.email ? ` · ${r.reporter.email}` : ""}</p>
+                    <span className="rounded-md bg-slate-100 px-2 py-1 font-mono">ID {r.targetId}</span>
+                  </div>
                 </div>
-                <p className="mt-2 whitespace-pre-line text-slate-800">&ldquo;{r.reason}&rdquo;</p>
-                <p className="mt-1 text-sm text-slate-500">
-                  Reported by {r.reporter?.name ?? "a deleted user"}{r.reporter?.email ? ` (${r.reporter.email})` : ""}
-                </p>
+                <div className="flex shrink-0 flex-wrap gap-2 lg:max-w-xs lg:justify-end">
+                  <Button size="sm" variant="ghost" onClick={() => setOpen(open === r._id ? null : r._id)}>
+                    {open === r._id ? "Hide preview" : "Preview"}
+                  </Button>
+                  <Button size="sm" variant="outline" onClick={() => setPending({ action: "dismiss", reportId: r._id, type: r.targetType, targetId: r.targetId })}>Dismiss</Button>
+                  <Button size="sm" variant="outline" onClick={() => setPending({ action: "hide", reportId: r._id, type: r.targetType, targetId: r.targetId })}>Hide</Button>
+                  <Button size="sm" variant="danger" onClick={() => setPending({ action: "delete", reportId: r._id, type: r.targetType, targetId: r.targetId })}>Delete</Button>
+                </div>
               </div>
-              <div className="flex shrink-0 flex-wrap gap-2">
-                <Button size="sm" variant="ghost" onClick={() => setOpen(open === r._id ? null : r._id)}>
-                  {open === r._id ? "Hide preview" : "View content"}
-                </Button>
-                <Button size="sm" variant="outline" onClick={() => setPending({ action: "dismiss", reportId: r._id, type: r.targetType, targetId: r.targetId })}>Dismiss</Button>
-                <Button size="sm" variant="outline" onClick={() => setPending({ action: "hide", reportId: r._id, type: r.targetType, targetId: r.targetId })}>Hide</Button>
-                <Button size="sm" variant="danger" onClick={() => setPending({ action: "delete", reportId: r._id, type: r.targetType, targetId: r.targetId })}>Delete</Button>
-              </div>
+              {open === r._id && <div className="mt-5 border-t border-slate-100 pt-4"><ContentPreview type={r.targetType} id={r.targetId} /></div>}
             </div>
-            {open === r._id && <div className="mt-4"><ContentPreview type={r.targetType} id={r.targetId} /></div>}
           </Card>
         ))}
       </div>

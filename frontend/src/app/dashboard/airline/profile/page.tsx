@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FormErrors } from "@/components/form-errors";
 import {
   Alert,
@@ -48,9 +48,22 @@ function ProfileForm({ airline, reload }: { airline: Airline; reload: () => void
   const [busy, setBusy] = useState(false);
 
   const [file, setFile] = useState<File | null>(null);
+  const [fileInputKey, setFileInputKey] = useState(0);
+  const [filePreview, setFilePreview] = useState<string>();
+  const [logoUrlOverride, setLogoUrlOverride] = useState<string | null>();
   const [logoErrors, setLogoErrors] = useState<string[]>([]);
-  const [logoSaved, setLogoSaved] = useState(false);
+  const [logoMessage, setLogoMessage] = useState<string | null>(null);
   const [logoBusy, setLogoBusy] = useState(false);
+
+  useEffect(() => {
+    if (!file) {
+      setFilePreview(undefined);
+      return;
+    }
+    const previewUrl = URL.createObjectURL(file);
+    setFilePreview(previewUrl);
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [file]);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -74,7 +87,7 @@ function ProfileForm({ airline, reload }: { airline: Airline; reload: () => void
 
   function pickFile(f: File | null) {
     setLogoErrors([]);
-    setLogoSaved(false);
+    setLogoMessage(null);
     if (f) {
       if (!["image/jpeg", "image/png"].includes(f.type)) {
         setLogoErrors(["Logo must be a JPG or PNG image."]);
@@ -90,37 +103,49 @@ function ProfileForm({ airline, reload }: { airline: Airline; reload: () => void
     setFile(f);
   }
 
-  // Check: needs POST /api/airlines/:id/logo in Swagger (field name "file").
-  async function uploadLogo() {
-    if (!file) return;
+  function clearSelectedFile() {
+    setFile(null);
+    setFileInputKey((key) => key + 1);
+  }
+
+  async function removeLogo() {
     setLogoErrors([]);
-    setLogoSaved(false);
+    setLogoMessage(null);
     setLogoBusy(true);
     try {
-      const form = new FormData();
-      form.append("file", file);
-      const res = await fetch(`/api/airlines/${airline._id}/logo`, {
-        method: "POST",
-        body: form,
-        credentials: "include",
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        const msg = body?.message;
-        setLogoErrors(Array.isArray(msg) ? msg : [msg ?? "Upload failed."]);
-        return;
-      }
-      setLogoSaved(true);
-      setFile(null);
+      await api.delete(`/airlines/${airline._id}/logo`);
+      setLogoUrlOverride(null);
+      setLogoMessage("Logo removed.");
       reload();
-    } catch {
-      setLogoErrors(["Upload failed. Check your connection."]);
+    } catch (err) {
+      setLogoErrors(errorMessages(err));
     } finally {
       setLogoBusy(false);
     }
   }
 
-  const preview = file ? URL.createObjectURL(file) : airline.logoUrl;
+  async function uploadLogo() {
+    if (!file) return;
+    setLogoErrors([]);
+    setLogoMessage(null);
+    setLogoBusy(true);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const updated = await api.upload<Airline>(`/airlines/${airline._id}/logo`, form);
+      setLogoUrlOverride(updated.logoUrl ?? null);
+      setLogoMessage("Logo uploaded.");
+      clearSelectedFile();
+      reload();
+    } catch (err) {
+      setLogoErrors(errorMessages(err));
+    } finally {
+      setLogoBusy(false);
+    }
+  }
+
+  const savedLogoUrl = logoUrlOverride === undefined ? airline.logoUrl : logoUrlOverride;
+  const preview = filePreview ?? savedLogoUrl;
 
   return (
     <>
@@ -153,21 +178,47 @@ function ProfileForm({ airline, reload }: { airline: Airline; reload: () => void
           <CardTitle>Logo</CardTitle>
           <div className="mt-4 space-y-4">
             <FormErrors messages={logoErrors} />
-            {logoSaved && <Alert tone="success">Logo uploaded.</Alert>}
-            {preview ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={preview} alt="Airline logo" className="h-24 w-24 rounded-lg border object-contain" />
-            ) : (
-              <p className="text-sm">No logo yet.</p>
-            )}
-            <input
-              type="file"
-              accept="image/png,image/jpeg"
-              onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
-            />
-            <Button type="button" loading={logoBusy} disabled={!file} onClick={uploadLogo}>
-              Upload logo
-            </Button>
+            {logoMessage && <Alert tone="success">{logoMessage}</Alert>}
+            <div className="flex flex-wrap items-center gap-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              {preview ? (
+                <div className="relative grid h-28 w-28 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={preview} alt="Airline logo preview" className="max-h-full max-w-full object-contain" />
+                  <button
+                    type="button"
+                    aria-label={file ? "Remove selected logo" : "Remove airline logo"}
+                    title={file ? "Remove selected logo" : "Remove airline logo"}
+                    disabled={logoBusy}
+                    onClick={file ? clearSelectedFile : removeLogo}
+                    className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-600 shadow-md transition hover:border-red-200 hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-50"
+                  >
+                    ×
+                  </button>
+                </div>
+              ) : (
+                <div className="grid h-28 w-28 shrink-0 place-items-center rounded-xl border border-dashed border-slate-300 bg-white text-slate-400">
+                  <span className="text-center text-xs">No logo<br />uploaded</span>
+                </div>
+              )}
+              <div className="min-w-0 flex-1 space-y-3">
+                <div>
+                  <p className="text-sm font-medium text-slate-800">
+                    {file ? file.name : savedLogoUrl ? "Current airline logo" : "Choose a logo image"}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">JPG or PNG, up to 5 MB</p>
+                </div>
+                <input
+                  key={fileInputKey}
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
+                  className="block w-full cursor-pointer text-sm text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-sm file:font-medium file:text-slate-700 file:shadow-sm file:ring-1 file:ring-inset file:ring-slate-200 hover:file:bg-slate-100"
+                />
+                <Button type="button" loading={logoBusy} disabled={!file} onClick={uploadLogo}>
+                  Upload logo
+                </Button>
+              </div>
+            </div>
           </div>
         </Card>
       </div>

@@ -6,12 +6,16 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
+import { unlinkSync } from 'fs';
+import { basename, join } from 'path';
 
 import { Airline, AirlineDocument } from './schemas/airline.schema';
 import { CreateAirlineDto, UpdateAirlineDto } from './dto/create-airline.dto';
 import { BaggagePolicyDto } from './dto/baggage-policy.dto';
 import { CancellationPolicyDto } from './dto/cancellation-policy.dto';
 import { Flight, FlightDocument } from '../flights/schemas/flight.schema';
+import { UploadsService } from '../uploads/uploads.service';
+import { UPLOAD_DIR } from '../uploads/uploads.constants';
 
 import { Role } from '../common/enums/role.enum';
 import { UserDocument } from '../users/schemas/user.schema';
@@ -21,6 +25,7 @@ export class AirlinesService {
   constructor(
     @InjectModel(Airline.name) private model: Model<AirlineDocument>,
     @InjectModel(Flight.name) private flightModel: Model<FlightDocument>,
+    private readonly uploads: UploadsService,
   ) {}
 
   /** Moderator's own airline flights, newest departure first, 10 per page. */
@@ -69,6 +74,41 @@ export class AirlinesService {
     });
     if (!airline) throw new NotFoundException('Airline not found');
     return airline;
+  }
+
+  async updateLogo(user: UserDocument, id: string, file: Express.Multer.File) {
+    if (!isValidObjectId(id)) throw new BadRequestException('Invalid airline id');
+    this.assertCanManage(user, id);
+    const airline = await this.model.findById(id);
+    if (!airline) throw new NotFoundException('Airline not found');
+    const previousLogo = airline.logoUrl;
+    const [logoUrl] = this.uploads.processImages([file]);
+    airline.logoUrl = logoUrl;
+    const saved = await airline.save();
+    this.removeUploadedLogo(previousLogo);
+    return saved;
+  }
+
+  async removeLogo(user: UserDocument, id: string) {
+    if (!isValidObjectId(id)) throw new BadRequestException('Invalid airline id');
+    this.assertCanManage(user, id);
+    const airline = await this.model.findById(id);
+    if (!airline) throw new NotFoundException('Airline not found');
+    const previousLogo = airline.logoUrl;
+    airline.logoUrl = undefined;
+    const saved = await airline.save();
+    this.removeUploadedLogo(previousLogo);
+    return saved;
+  }
+
+  private removeUploadedLogo(url?: string) {
+    const fileName = url?.startsWith('/uploads/') ? url.slice('/uploads/'.length) : '';
+    if (!fileName || basename(fileName) !== fileName || !/^[0-9a-f-]+\.(jpg|jpeg|png)$/i.test(fileName)) return;
+    try {
+      unlinkSync(join(process.cwd(), UPLOAD_DIR, fileName));
+    } catch {
+      // The file may already have been removed or the airline may use a remote logo URL.
+    }
   }
 
   // ---------------- FLT-08: baggage policy ----------------

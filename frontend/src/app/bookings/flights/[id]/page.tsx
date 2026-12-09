@@ -12,6 +12,7 @@ import { buttonClasses } from "@/components/ui/button";
 import type { SeatsResponse } from "@/lib/types-flights";
 import { formatDateTime, formatLocalTime, formatMoney } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
+import { RefundStatus } from "@/components/payments/refund-status";
 import {
   changePaymentHref, hasDeparted, canChange,
   type CancelResult, type ChangeResult, type FlightBooking,
@@ -44,13 +45,17 @@ function DetailsContent() {
   (b.status === "PENDING_PAYMENT" && holdActive) || (b.status === "CONFIRMED" && !b.pendingChange && !hasDeparted(b, now));
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-5xl space-y-6 pb-8">
       <div>
         <ButtonLink href="/bookings/flights" variant="ghost" size="sm">← Back to my bookings</ButtonLink>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-2xl">{b.reference ?? "Booking"}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-5 shadow-sm sm:p-6">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Flight booking</p>
+          <h1 className="mt-1 font-display text-2xl font-semibold text-night-900 sm:text-3xl">{b.reference ?? "Booking details"}</h1>
+          <p className="mt-1 text-sm text-slate-500">Your itinerary, passengers and booking options.</p>
+        </div>
         <StatusBadge status={b.status} />
       </div>
 
@@ -82,7 +87,6 @@ function DetailsContent() {
       {result && (
         <Alert tone="success" title="Booking cancelled">
           <p>Refund of {formatMoney(result.refundAmount, result.currency)} ({result.refundPercent}%) is on its way.</p>
-          {/* TODO: <RefundStatus type="flight" id={id} /> from Member 6 (components/payments/refund-status.tsx, merged Dec 4) */}
         </Alert>
       )}
 
@@ -111,15 +115,24 @@ function DetailsContent() {
               ? ` A refund of ${formatMoney(changed.refundDue, changed.currency)} is on its way.`
               : " No extra cost."}
           </p>
-          {/* TODO: <RefundStatus type="flight" id={id} /> from Member 6 (when refundDue > 0) */}
         </Alert>
       )}
 
-      <Card>
-        <CardTitle>Flights</CardTitle>
-        <div className="mt-3 space-y-4">
+      {((b.status === "CANCELLED" && (b.refundPercent ?? 0) > 0) || (result?.refundAmount ?? 0) > 0 || (changed?.refundDue ?? 0) > 0) && (
+        <RefundStatus type="flight" id={bookingId} />
+      )}
+
+      <Card className="!rounded-2xl !p-5 sm:!p-6">
+        <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Your itinerary</p>
+            <CardTitle>Flight segments</CardTitle>
+          </div>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{b.segments.length} segment{b.segments.length === 1 ? "" : "s"}</span>
+        </div>
+        <div className="space-y-3">
           {b.segments.map((s, i) => (
-            <div key={s.flight._id + i} className="text-sm">
+            <div key={s.flight._id + i} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-sm">
               <p className="font-medium">
                 {i === 0 ? "Outbound" : "Return"} · {s.flight.flightNumber} · {s.flight.departureAirport} to {s.flight.arrivalAirport}
               </p>
@@ -142,11 +155,14 @@ function DetailsContent() {
         </div>
       </Card>
 
-      <Card>
-        <CardTitle>Passengers</CardTitle>
-        <div className="mt-3 space-y-3">
+      <Card className="!rounded-2xl !p-5 sm:!p-6">
+        <div className="mb-4 border-b border-slate-100 pb-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Travellers</p>
+          <CardTitle>Passenger details</CardTitle>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
           {b.passengers.map((p, i) => (
-            <div key={p.passportNumber + i} className="text-sm">
+            <div key={p.passportNumber + i} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-sm">
               <p className="font-medium">{p.fullName} · {TYPE_LABEL[p.type]}</p>
               <p className="text-slate-600">
                 Passport {p.passportNumber} · {p.extraBags ?? 0} extra bag{(p.extraBags ?? 0) === 1 ? "" : "s"}
@@ -157,10 +173,10 @@ function DetailsContent() {
         </div>
       </Card>
 
-      <Card>
+      <Card className="!rounded-2xl !border-brand-100 !bg-gradient-to-r !from-brand-50/80 !to-white !p-5 sm:!p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-slate-600">{b.seats} seat{b.seats === 1 ? "" : "s"}</p>
-          <p className="font-display text-xl text-brand-700">{formatMoney(b.totalPrice, b.currency)}</p>
+          <p className="font-display text-2xl font-semibold text-brand-800">{formatMoney(b.totalPrice, b.currency)}</p>
         </div>
       </Card>
 
