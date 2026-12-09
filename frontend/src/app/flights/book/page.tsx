@@ -231,6 +231,7 @@ function BookContent() {
                 value={p}
                 errors={fieldErrors[i] ?? {}}
                 maxBagWeightKg={maxBagWeightKg}
+                departureIso={outbound.departureTimeUtc}
                 onChange={(next) => updatePassenger(i, next)}
               />
             ))}

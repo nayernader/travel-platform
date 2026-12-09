@@ -16,7 +16,7 @@ export type ReportTarget = "post" | "comment" | "review" | "itinerary";
  * A guest goes to login and comes back (ACC-10). A second report shows the backend's message.
  * Only travellers (role "user") can report, so it is not shown to admins and moderators.
  */
-export function ReportButton({ type, id, className = "" }: { type: ReportTarget; id: string; className?: string }) {
+export function ReportButton({ type, id, ownerId, className = "" }: { type: ReportTarget; id: string; ownerId?: string; className?: string }) {
   const { user } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
@@ -28,6 +28,7 @@ export function ReportButton({ type, id, className = "" }: { type: ReportTarget;
   const [sent, setSent] = useState(false);
 
   if (user && user.role !== "user") return null;
+  if (user && ownerId && user.id === ownerId) return null;
 
   function start() {
     if (!user) return router.push(loginUrl(pathname));
@@ -57,8 +58,16 @@ export function ReportButton({ type, id, className = "" }: { type: ReportTarget;
 
   return (
     <>
-      <Button type="button" variant="ghost" size="sm" className={className} disabled={sent} onClick={start}>
-        {sent ? "Reported" : "Report"}
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className={sent ? "rounded-full !border-emerald-200 !bg-emerald-50 !text-emerald-800 hover:!bg-emerald-50" : className}
+        disabled={sent}
+        onClick={start}
+        aria-live="polite"
+      >
+        {sent ? <><span aria-hidden="true">✓</span> Report sent</> : "Report"}
       </Button>
       <ConfirmDialog open={open} title={`Report this ${type}`} confirmLabel="Send report" loading={busy}
         onConfirm={submit} onCancel={() => setOpen(false)}

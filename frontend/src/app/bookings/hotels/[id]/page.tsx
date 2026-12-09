@@ -21,6 +21,7 @@ import type {
   HotelCancelResult,
 } from "@/lib/types-hotels";
 import { useApi } from "@/lib/use-api";
+import { RefundStatus } from "@/components/payments/refund-status";
 
 function HotelBookingDetailsContent() {
   const { id } = useParams<{ id: string }>();
@@ -64,19 +65,20 @@ function HotelBookingDetailsContent() {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-5xl space-y-6 pb-8">
       <div>
         <ButtonLink href="/bookings/hotels" variant="ghost" size="sm">
           ← Back to my reservations
         </ButtonLink>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-5 shadow-sm sm:p-6">
         <div>
-          <h2 className="font-display text-2xl font-semibold text-night-900">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Hotel reservation</p>
+          <h1 className="mt-1 font-display text-2xl font-semibold text-night-900 sm:text-3xl">
             {b.reference ?? "Hotel reservation"}
-          </h2>
-          <p className="text-xs text-slate-500">
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
             Booked on {formatDateTime(b.createdAt)}
           </p>
         </div>
@@ -128,7 +130,6 @@ function HotelBookingDetailsContent() {
             {formatMoney(cancelResult.refundAmount, b.currency)} (
             {cancelResult.refundPercent}%) has been initiated.
           </p>
-          {/* TODO: <RefundStatus type="hotel" id={bookingId} /> from Member 6 (components/payments/refund-status.tsx, merged Dec 4) */}
         </Alert>
       )}
 
@@ -142,12 +143,15 @@ function HotelBookingDetailsContent() {
               ? ` Refund: ${b.refundPercent}%.`
               : ""}
           </p>
-          {/* TODO: <RefundStatus type="hotel" id={bookingId} /> from Member 6 (components/payments/refund-status.tsx, merged Dec 4) */}
         </Alert>
       )}
 
+      {((b.status === "CANCELLED" && (b.refundPercent ?? 0) > 0) || (cancelResult?.refundAmount ?? 0) > 0) && (
+        <RefundStatus type="hotel" id={bookingId} />
+      )}
+
       {/* Hotel & Stay Summary */}
-      <Card className="space-y-4">
+      <Card className="!rounded-2xl !p-5 sm:!p-6">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <CardTitle>{b.hotel?.name ?? "Hotel"}</CardTitle>
@@ -167,12 +171,12 @@ function HotelBookingDetailsContent() {
           )}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3 text-sm">
+        <div className="grid gap-3 text-sm sm:grid-cols-3">
           <div>
             <p className="text-xs uppercase tracking-wider text-slate-500">
               Check-in
             </p>
-            <p className="mt-0.5 font-medium text-night-900">
+            <p className="mt-0.5 font-semibold text-night-900">
               {formatDate(b.checkIn)}
             </p>
             {b.hotel?.checkInTime && (
@@ -185,7 +189,7 @@ function HotelBookingDetailsContent() {
             <p className="text-xs uppercase tracking-wider text-slate-500">
               Check-out
             </p>
-            <p className="mt-0.5 font-medium text-night-900">
+            <p className="mt-0.5 font-semibold text-night-900">
               {formatDate(b.checkOut)}
             </p>
             {b.hotel?.checkOutTime && (
@@ -198,7 +202,7 @@ function HotelBookingDetailsContent() {
             <p className="text-xs uppercase tracking-wider text-slate-500">
               Stay & Guests
             </p>
-            <p className="mt-0.5 font-medium text-night-900">
+            <p className="mt-0.5 font-semibold text-night-900">
               {b.nights} night{b.nights === 1 ? "" : "s"} · {b.rooms.length}{" "}
               room{b.rooms.length === 1 ? "" : "s"}
             </p>
@@ -210,13 +214,16 @@ function HotelBookingDetailsContent() {
       </Card>
 
       {/* Rooms & Price Breakdown */}
-      <Card className="space-y-3">
-        <CardTitle>Rooms & price breakdown</CardTitle>
+      <Card className="!rounded-2xl !p-5 sm:!p-6">
+        <div className="mb-2 border-b border-slate-100 pb-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Your stay</p>
+          <CardTitle>Rooms & price breakdown</CardTitle>
+        </div>
         <div className="divide-y divide-slate-100">
           {b.rooms.map((r, idx) => (
             <div
               key={`${r.room}-${idx}`}
-              className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"
+                className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm"
             >
               <div>
                 <p className="font-medium text-night-900">Room {idx + 1}</p>
@@ -239,9 +246,9 @@ function HotelBookingDetailsContent() {
           ))}
         </div>
 
-        <div className="flex items-baseline justify-between border-t border-slate-200 pt-3">
+        <div className="flex items-baseline justify-between rounded-xl border border-brand-100 bg-brand-50/60 p-4">
           <span className="font-semibold text-night-900">Total paid</span>
-          <span className="text-2xl font-bold text-brand-700">
+          <span className="text-2xl font-bold text-brand-800">
             {formatMoney(b.totalPrice, b.currency)}
           </span>
         </div>

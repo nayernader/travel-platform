@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { FavouriteButton } from "@/components/favourite-button";
+import { ReportButton } from "@/components/report-button";
 import { FormErrors } from "@/components/form-errors";
 import { useCityNames } from "@/components/itineraries/use-city-names";
 import { useCountryNames } from "@/components/itineraries/use-country-names";
-import { Button, ButtonLink, Card, EmptyState, LoadingState, PageContainer, PageHeader }
-  from "@/components/ui";
+import { Button, ButtonLink, Card, EmptyState, LoadingState, PageContainer } from "@/components/ui";
 import { useAuth } from "@/context/auth-context";
 import { api, errorMessages } from "@/lib/api";
 import { formatDate, formatMoney } from "@/lib/format";
@@ -28,16 +28,12 @@ export default function PublicItineraryPage() {
   const [cloneErrors, setCloneErrors] = useState<string[]>([]);
 
   if (loading)
-    return (
-      <PageContainer size="md">
-        <LoadingState />
-      </PageContainer>
-    );
+    return <PageContainer size="md"><LoadingState /></PageContainer>;
 
   if (errors || !data)
     return (
       <PageContainer size="md">
-        <div className="space-y-4">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <FormErrors messages={errors ?? []} />
           <ButtonLink href="/explore" variant="outline">Back to Explore</ButtonLink>
         </div>
@@ -45,7 +41,7 @@ export default function PublicItineraryPage() {
     );
 
   async function clone() {
-    if (!user) return router.push(loginUrl(`/explore/${id}`)); // ACC-10
+    if (!user) return router.push(loginUrl(`/explore/${id}`));
     setBusy(true);
     setCloneErrors([]);
     try {
@@ -58,79 +54,127 @@ export default function PublicItineraryPage() {
     }
   }
 
-  const authorLink = (a: { _id: string; name: string }) => (
-    <Link href={`/authors/${a._id}`} className="underline">{a.name}</Link>
+  const authorLink = (author: { _id: string; name: string }, onDark = false) => (
+    <Link href={`/authors/${author._id}`} className={`font-medium underline-offset-4 hover:underline ${onDark ? "text-white" : "text-brand-800"}`}>{author.name}</Link>
   );
 
   return (
     <PageContainer size="md">
-      <PageHeader
-        title={data.title}
-        description={`${namesOf(data.countries)} · starts ${formatDate(data.startDate)}`}
-        actions={
-          !authLoading && (!user || user.role === "user") ? (
-            <Button loading={busy} onClick={clone}>Clone to my trips</Button>
-          ) : undefined
-        }
-      />
-      <div className="space-y-6">
-        <div className="text-sm text-slate-600">
-          <p>By {authorLink(data.author)}</p>
-          {data.originalAuthor && <p>Originally by {authorLink(data.originalAuthor)}</p>}
-        </div>
-        {/* BON-02 (Member 1) */}
-        <FavouriteButton type="itinerary" id={id} />
-        {/* TODO: ReportButton from Member 8 (GEN-09) */}
-        <FormErrors messages={cloneErrors} />
-        {!data.days.length && <EmptyState title="No days in this trip yet" />}
+      <div className="mb-5">
+        <ButtonLink href="/explore" variant="ghost" size="sm">← Back to Explore</ButtonLink>
+      </div>
 
-        {data.groups.map((group) => (
-          <section key={group.fromDay} className="space-y-2">
-            <h2 className="text-xl">{cityName(group.city)}</h2>
+      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-6 text-white shadow-lg sm:p-9">
+        <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-white/10" />
+        <div className="pointer-events-none absolute right-16 top-9 h-28 w-28 rounded-full bg-white/5 blur-xl" />
+        <div className="relative">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/65">Traveller itinerary</p>
+          <h1 className="mt-3 max-w-3xl break-words font-display text-3xl font-semibold leading-tight sm:text-4xl">{data.title}</h1>
+          <p className="mt-3 text-sm text-white/75">{namesOf(data.countries)} <span className="mx-1 text-white/40">·</span> Starts {formatDate(data.startDate)}</p>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 font-semibold text-white">
+                {data.author.name.trim().charAt(0).toUpperCase() || "T"}
+              </span>
+              <div className="text-sm">
+                <p className="text-white/65">Shared by</p>
+                <p className="font-medium text-white">{authorLink(data.author, true)}</p>
+              </div>
+            </div>
+            {!authLoading && (!user || user.role === "user") && (
+              <Button loading={busy} onClick={clone} className="border border-white/60 bg-white !text-slate-900 shadow-sm hover:bg-slate-100">
+                Make this trip yours <span aria-hidden="true">→</span>
+              </Button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+        <div className="px-2">
+          <p className="text-sm font-semibold text-slate-800">Enjoying this itinerary?</p>
+          <p className="text-xs text-slate-500">Save it for later or report a concern.</p>
+        </div>
+        <div className="flex items-center gap-2 rounded-full bg-slate-50 px-2 py-1">
+          <FavouriteButton type="itinerary" id={id} />
+          <ReportButton type="itinerary" id={data._id} ownerId={data.author._id} />
+        </div>
+      </div>
+
+      <div className="mt-5 space-y-3">
+        {data.originalAuthor && (
+          <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+            Originally planned by {authorLink(data.originalAuthor)}
+          </p>
+        )}
+        <FormErrors messages={cloneErrors} />
+      </div>
+
+      {!data.days.length && <div className="mt-6"><EmptyState title="No days in this trip yet" /></div>}
+
+      <div className="mt-8 space-y-8">
+        {data.groups.map((group, groupIndex) => (
+          <section key={group.fromDay} className="space-y-4">
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-sm font-semibold text-white shadow-sm">{String(groupIndex + 1).padStart(2, "0")}</span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Destination stop</p>
+                <h2 className="font-display text-xl font-semibold text-night-900">{cityName(group.city)}</h2>
+              </div>
+              <span className="ml-auto rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">Days {group.fromDay}–{group.toDay}</span>
+            </div>
+
             {data.days
-              .filter((d) => d.dayNumber >= group.fromDay && d.dayNumber <= group.toDay)
+              .filter((day) => day.dayNumber >= group.fromDay && day.dayNumber <= group.toDay)
               .map((day) => (
-                <Card key={day._id}>
-                  <p className="text-sm font-medium">
-                    Day {day.dayNumber} <span className="font-normal text-slate-600">{formatDate(day.date)}</span>
-                  </p>
-                  {day.notes && (
-                    <p className="mt-1 text-sm break-words whitespace-pre-line text-slate-600">{day.notes}</p>
+                <Card key={day._id} className="!rounded-2xl !p-5 sm:!p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Day {String(day.dayNumber).padStart(2, "0")}</p>
+                      <p className="mt-1 font-medium text-night-900">{formatDate(day.date)}</p>
+                    </div>
+                    <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800">{cityName(group.city)}</span>
+                  </div>
+
+                  {day.notes && <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-sm leading-relaxed break-words whitespace-pre-line text-slate-600">{day.notes}</p>}
+
+                  {day.activities.length > 0 && (
+                    <div className="mt-4 space-y-3">
+                      {day.activities.map((activity) => (
+                        <div key={activity._id} className="rounded-xl border border-slate-100 bg-white p-4 text-sm break-words">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                              <p className="font-semibold text-night-900">{activity.name}</p>
+                              {activity.time && <p className="mt-1 text-xs text-slate-500">{activity.time}</p>}
+                            </div>
+                            {activity.cost != null && <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">{formatMoney(activity.cost, activity.costCurrency)}</span>}
+                          </div>
+                          {activity.description && <p className="mt-2 text-slate-600">{activity.description}</p>}
+                          {activity.images.length > 0 && (
+                            <div className="mt-3 flex flex-wrap gap-2">
+                              {activity.images.map((image) => (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img key={image._id} src={image.url} alt={activity.name} className="h-20 w-28 rounded-lg object-cover" />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
                   )}
 
-                  {day.activities.map((a) => (
-                    <div key={a._id} className="mt-3 text-sm break-words">
-                      <p>
-                        <span className="font-medium">Activity: {a.name}</span>
-                        {a.time && ` · ${a.time}`}
-                        {a.cost != null && ` · ${formatMoney(a.cost, a.costCurrency)}`}
-                      </p>
-                      {a.description && <p className="text-slate-600">{a.description}</p>}
-                      {a.images.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          {a.images.map((image) => (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img key={image._id} src={image.url} alt={a.name}
-                              className="h-16 w-24 rounded-lg object-cover" />
-                          ))}
-                        </div>
-                      )}
+                  {day.budgetEntries.map((entry) => (
+                    <div key={entry._id} className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50/70 px-4 py-3 text-sm break-words">
+                      <span className="font-medium capitalize text-emerald-900">{entry.category}{entry.note ? ` · ${entry.note}` : ""}</span>
+                      <span className="font-semibold text-emerald-800">{formatMoney(entry.amount, entry.currency)}</span>
                     </div>
                   ))}
 
-                  {day.budgetEntries.map((b) => (
-                    <p key={b._id} className="mt-2 text-sm break-words">
-                      Budget: <span className="capitalize">{b.category}</span> ·{" "}
-                      {formatMoney(b.amount, b.currency)}
-                      {b.note && ` · ${b.note}`}
-                    </p>
-                  ))}
-
-                  {day.transports.map((t) => (
-                    <p key={t._id} className="mt-2 text-sm break-words">
-                      Transport: {t.mode}, {cityName(t.fromCity)} to {cityName(t.toCity)} ·{" "}
-                      {formatMoney(t.amount, t.currency)}
-                    </p>
+                  {day.transports.map((transport) => (
+                    <div key={transport._id} className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-sky-50/70 px-4 py-3 text-sm break-words">
+                      <span className="font-medium text-sky-900">{transport.mode} · {cityName(transport.fromCity)} to {cityName(transport.toCity)}</span>
+                      <span className="font-semibold text-sky-800">{formatMoney(transport.amount, transport.currency)}</span>
+                    </div>
                   ))}
                 </Card>
               ))}
