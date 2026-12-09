@@ -58,16 +58,34 @@ export interface OwnPost {
   images: string[];
   status: PostStatus;
   hidden: boolean;
+  itinerary?: string | null;
   likes: string[];
   commentCount: number;
   createdAt: string;
   updatedAt?: string;
 }
+/** BLG-13: the public itinerary attached to a post. null when none, or when it became private or hidden. */
+export interface AttachedItinerary {
+  _id: string;
+  title: string;
+  countries: string[];
+  startDate: string;
+  days: {
+    dayNumber: number;
+    date: string;
+    city: string;
+    notes?: string;
+    activities: { _id: string; name: string; time?: string | null }[];
+  }[];
+  groups: { city: string; fromDay: number; toDay: number; dayCount: number; startDate: string; endDate: string }[];
+}
+
 
 /** GET /posts/:id: the public post page (BLG-02). */
 export interface PostDetail extends PostSummary {
   body: string;
   images: string[];
+  itinerary?: AttachedItinerary | null;
   comments: Page<BlogComment>;
 }
 

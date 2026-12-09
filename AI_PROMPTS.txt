@@ -1590,3 +1590,25 @@ What I did myself:
 - Reviewed the code, added the files, and tested replying to a review in the browser.
 
 ================================================
+
+
+Date: 2026-12-09
+Member: Philopateer George Refaat
+Branch: feature/FE-BLG-13-blog-itinerary
+Related Requirement: BLG-13 (bonus)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Build the frontend for attaching one of my public itineraries to a blog post and showing it on the post.
+
+What the AI produced:
+- components/blog/attach-itinerary.tsx: picker in the post editor (public itineraries only, paginated,
+  attach and remove through PATCH /api/posts/:id/itinerary).
+- components/blog/attached-itinerary.tsx: card on the public post page with the days, cities and activities,
+  and a link to the full itinerary.
+- Type additions in lib/types-blog.ts and small edits to blog/[id]/page.tsx and blog/[id]/edit/page.tsx.
+
+What I did myself:
+- Added the files, tested attach, remove and the private-itinerary case in the browser.
+
+================================================

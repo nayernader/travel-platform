@@ -9,6 +9,7 @@ import { RequireAuth } from "@/components/require-auth";
 import { Alert, Badge, ButtonLink, LoadingState, PageContainer, PageHeader } from "@/components/ui";
 import type { OwnPost } from "@/lib/types-blog";
 import { useApi } from "@/lib/use-api";
+import { AttachItinerary } from "@/components/blog/attach-itinerary";
 
 /** BLG-04: edit my post, its tags (BLG-08) and images (BLG-10), or delete it. */
 function EditPost() {
@@ -44,7 +45,12 @@ function EditPost() {
       </div>
       <PostForm key={data._id} initial={data}
         onSaved={(post) => router.push(post.status === "PUBLISHED" && !post.hidden ? `/blog/${post._id}` : "/blog/mine?saved=draft")} />
+          <div className="mt-6">
+        <AttachItinerary postId={data._id} initialItineraryId={typeof data.itinerary === "string" ? data.itinerary : null} />
+      </div>
     </>
+
+    
   );
 }
 
