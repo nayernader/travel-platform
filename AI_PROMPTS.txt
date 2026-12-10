@@ -1568,3 +1568,59 @@ What I did myself:
 - Reviewed the code, ran npm run lint and npm run build, and tested the pages in the browser.
 
 ================================================
+
+================================================
+Date: 2026-12-10
+Student: Ahmed Hossam
+Tool: Claude
+Related Requirement: FLT-28
+Prompt:
+Change the seat selection style to an airplane-style seat map (nose,
+fuselage, wings, aisle) without changing the component props.
+How the output was used:
+Replaced seat-map.tsx with the airplane-shaped version and checked it at
+390 px width. seat-segment.tsx needed no change.
+================================================
+
+================================================
+Date: 2026-12-10
+Student: Ahmed Hossam
+Tool: Claude
+Related Requirement: FLT-12, FLT-19
+Prompt:
+Add input limits to the passenger details form: dependent fields stay
+disabled until the previous one is filled, and each field has limits
+(name characters, date of birth range per passenger type, passport format,
+bag count and weight caps).
+How the output was used:
+Replaced passenger-fields.tsx with the restricted version and passed the
+outbound departure time to it from the booking page.
+================================================
+
+================================================
+Date: 2026-12-10
+Student: Ahmed Hossam
+Tool: Claude
+Related Requirement: FLT-01
+Prompt:
+The airline logo upload page calls POST /api/airlines/:id/logo, which I
+could not find in the backend. How do I add it, and fix the TypeScript error
+"Property 'removeLogo' does not exist on type AirlinesService".
+How the output was used:
+Added the removeLogo method in airlines.service.ts, next to updateLogo,
+keeping the same ownership check (assertCanManage).
+================================================
+
+================================================
+Date: 2026-12-10
+Student: Ahmed Hossam
+Tool: Claude
+Related Requirement: PAY-03, GEN-09
+Prompt:
+Show the RefundStatus component on the flight and hotel booking details
+pages, and add the ReportButton to public itineraries and hotel reviews.
+Then give me a test plan for the logo upload, refund status and report button.
+How the output was used:
+Used the test plan to check each feature in the browser (roles, guest
+redirect, duplicate reports, 390 px width) before opening the pull request.
+================================================
