@@ -2077,3 +2077,25 @@ What I did myself:
 - Pasted the code and tested the links from the page and the bell.
 
 ================================================
+
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-22, FLT-28, HTL-18)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A live 10-minute hold countdown, one clear continue button instead of "skip" and "continue",
+  and a way back to the seats from checkout.
+
+What the AI produced:
+- components/flights/hold-countdown.tsx: ring countdown (green, gold, red), used on the seat step and checkout.
+- seat-step.tsx: one button that names the saved seats or says "without seats".
+- checkout page: the countdown and a "Change seats" link for unpaid flight bookings.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the seat step, flight and hotel checkout, and going back to the seats.
+
+================================================

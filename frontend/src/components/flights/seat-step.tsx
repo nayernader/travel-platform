@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
+import { HoldCountdown } from "@/components/flights/hold-countdown";
 import { SeatSegment } from "@/components/flights/seat-segment";
 import { Alert, ButtonLink, EmptyState, LoadingState } from "@/components/ui";
-import { formatDateTime } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 import type { FlightBooking, SeatsResponse } from "@/lib/types-flights";
 
@@ -34,14 +34,13 @@ export function SeatStep({
     return <EmptyState title="Booking not found" action={<ButtonLink href="/bookings/flights">My bookings</ButtonLink>} />;
   }
 
+  const picked = assignments.map((a) => a.seatNumber);
   const holdActive = !!b.holdExpiresAt && new Date(b.holdExpiresAt).getTime() > now;
   const open = (b.status === "PENDING_PAYMENT" && holdActive) || (b.status === "CONFIRMED" && !b.pendingChange);
 
   return (
     <div className="space-y-5">
-      {b.status === "PENDING_PAYMENT" && holdActive && (
-        <Alert tone="info">Your seats are held until {formatDateTime(b.holdExpiresAt!)}. Pick seats, then pay.</Alert>
-      )}
+      {b.status === "PENDING_PAYMENT" && holdActive && <HoldCountdown expiresAt={b.holdExpiresAt!} />}
       {!open && <Alert tone="warning">Seats can only be changed on an active hold or a confirmed booking.</Alert>}
 
       {b.segments.map((s, i) => (
@@ -55,9 +54,14 @@ export function SeatStep({
         />
       ))}
 
-      <div className="flex flex-wrap justify-between gap-3">
-        {skipLabel ? <ButtonLink href={continueHref} variant="outline">{skipLabel}</ButtonLink> : <span />}
-        <ButtonLink href={continueHref} size="lg">{continueLabel}</ButtonLink>
+      {/* "Skip" and "continue" used to lead to the same page. Now one button says what you continue with:
+          the saved seats, or "without seats" when none are saved (skipLabel marks the optional, before-payment step). */}
+      <div className="flex flex-wrap items-center justify-end gap-3">
+        <ButtonLink href={continueHref} size="lg">
+          {picked.length
+            ? `${continueLabel} with seat${picked.length > 1 ? "s" : ""} ${picked.join(", ")} →`
+            : skipLabel ? `${continueLabel} without seats →` : continueLabel}
+        </ButtonLink>
       </div>
     </div>
   );

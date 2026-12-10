@@ -3,11 +3,13 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FormErrors } from "@/components/form-errors";
+import { HoldCountdown } from "@/components/flights/hold-countdown";
 import PaymentForm from "@/components/payments/payment-form";
 import { RequireAuth } from "@/components/require-auth";
 import {
   Alert,
   Button,
+  ButtonLink,
   Card,
   CardTitle,
   Checkbox,
@@ -71,7 +73,7 @@ function Checkout() {
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [actionErrors, setActionErrors] = useState<string[]>([]);
-  const { has, left, label } = useCountdown(booking.data?.holdExpiresAt);
+  const { has, left } = useCountdown(booking.data?.holdExpiresAt);
 
   async function accept() {
     setBusy(true);
@@ -102,10 +104,22 @@ function Checkout() {
 
   return (
     <div className="space-y-4">
-      {has && (
-        <Alert tone="info">
-          We hold this {type} for you for <b>{label}</b>.
-        </Alert>
+      {has && booking.data?.holdExpiresAt && (
+        <HoldCountdown
+          expiresAt={booking.data.holdExpiresAt}
+          title={type === "flight" ? "Your seats are held for you" : "Your room is held for you"}
+          hint="Accept the policies and pay before the timer ends"
+          searchHref={type === "flight" ? "/flights" : "/hotels"}
+        />
+      )}
+            {/* The seat step of /flights/book lives only in that page's memory, so "Back" can't return to it.
+          This opens the booking's own seat page, which comes back here afterwards. */}
+      {type === "flight" && booking.data?.status === "PENDING_PAYMENT" && (
+        <div className="flex justify-end">
+          <ButtonLink href={`/bookings/flights/${id}/seats?next=checkout`} variant="outline" size="sm">
+            ← Change seats
+          </ButtonLink>
+        </div>
       )}
       <Card>
         <CardTitle>Policies: {data.provider}</CardTitle>
