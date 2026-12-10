@@ -1569,6 +1569,7 @@ What I did myself:
 
 ================================================
 
+<<<<<<< HEAD
 ================================================
 Date: 2026-12-10
 Student: Ahmed Hossam
@@ -1623,4 +1624,48 @@ Then give me a test plan for the logo upload, refund status and report button.
 How the output was used:
 Used the test plan to check each feature in the browser (roles, guest
 redirect, duplicate reports, 390 px width) before opening the pull request.
+=======
+
+Date: 2026-12-09
+Member: Philopateer George Refaat
+Branch: feature/FE-HTL-26-review-reply
+Related Requirement: HTL-26 (bonus), HTL-24
+Tool: Claude (AI assistant)
+
+What I asked:
+- Build the hotel moderator's Reviews page so a moderator can read guest reviews and reply to them.
+
+What the AI produced:
+- src/app/dashboard/hotel/reviews/page.tsx: review list with rating summary and pagination,
+  and a reply form that calls POST /api/reviews/:id/reply (one reply per review, edit replaces it).
+- One menu line for Reviews in src/app/dashboard/hotel/layout.tsx.
+- A TypeScript check and lint run on the new files, and a check that the request matches the
+  backend DTO and role rules.
+
+What I did myself:
+- Reviewed the code, added the files, and tested replying to a review in the browser.
+
+================================================
+
+
+Date: 2026-12-09
+Member: Philopateer George Refaat
+Branch: feature/FE-BLG-13-blog-itinerary
+Related Requirement: BLG-13 (bonus)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Build the frontend for attaching one of my public itineraries to a blog post and showing it on the post.
+
+What the AI produced:
+- components/blog/attach-itinerary.tsx: picker in the post editor (public itineraries only, paginated,
+  attach and remove through PATCH /api/posts/:id/itinerary).
+- components/blog/attached-itinerary.tsx: card on the public post page with the days, cities and activities,
+  and a link to the full itinerary.
+- Type additions in lib/types-blog.ts and small edits to blog/[id]/page.tsx and blog/[id]/edit/page.tsx.
+
+What I did myself:
+- Added the files, tested attach, remove and the private-itinerary case in the browser.
+
+>>>>>>> c3560ff494383c46156acce7fa09987b330bbd6a
 ================================================

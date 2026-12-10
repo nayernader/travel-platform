@@ -13,6 +13,8 @@ import { useAuth } from "@/context/auth-context";
 import { formatDate } from "@/lib/format";
 import type { OwnPost, PostDetail } from "@/lib/types-blog";
 import { useApi } from "@/lib/use-api";
+import { AttachedItineraryCard } from "@/components/blog/attached-itinerary";
+
 
 function Images({ images }: { images: string[] }) {
   if (!images.length) return null;
@@ -95,6 +97,7 @@ function PostView() {
       <TagList tags={data.tags} className="mt-4" />
       <Images images={data.images} />
       <div className="mt-6 whitespace-pre-line text-lg leading-relaxed text-slate-800">{data.body}</div>
+            {data.itinerary && <AttachedItineraryCard itinerary={data.itinerary} />}
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
         <LikeButton key={user?.id ?? "guest"} postId={data._id} initialCount={data.likeCount} onError={setActionErrors} />
