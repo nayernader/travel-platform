@@ -1991,3 +1991,26 @@ What I did myself:
 
 No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
 
+================================================
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-03, ACC-12)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Custom travel cursors, remove the "Backend connected" line, and turn account deactivation into a
+  button with a password popup.
+
+What the AI produced:
+- Cursor SVGs in public/cursors and cursor rules in globals.css (green plane everywhere, gold airplane
+  on flight links/cards/seat map, hotel badge on hotel links/cards); cursor classes on the cards.
+- Home page shows a connection notice only when the backend can't be reached.
+- deactivate-account.tsx: one button that opens a dialog asking for the password.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Reviewed and pasted the code, created the files, and tested each change in the browser.
+
+================================================

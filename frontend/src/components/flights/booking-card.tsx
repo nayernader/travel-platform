@@ -5,7 +5,7 @@ import type { FlightBooking } from "@/lib/types-flights";
 export function BookingCard({ b, zoneOf }: { b: FlightBooking; zoneOf: (code: string) => string | undefined }) {
   const n = b.passengers.length;
   return (
-    <Card>
+       <Card className="cursor-flight">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-xl">{b.reference ?? "Reference pending"}</h2>
         <StatusBadge status={b.status} />

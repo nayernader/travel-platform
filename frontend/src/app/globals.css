@@ -63,6 +63,29 @@
     @apply font-display font-medium tracking-tight;
   }
 }
+/* Custom cursors (mouse only; touch screens and keyboard users are unaffected).
+   Green plane everywhere, gold airplane on anything about flights, hotel badge on anything about hotels. */
+@layer base {
+  @media (hover: hover) and (pointer: fine) {
+    html, a, button, [role="button"], select, summary, label[for] {
+      cursor: url("/cursors/plane.svg") 15 2, auto;
+    }
+    a[href^="/flights"], a[href^="/bookings/flights"], a[href^="/checkout/flight"], a[href^="/dashboard/airline"],
+    .cursor-flight, .cursor-flight * {
+      cursor: url("/cursors/airplane.svg") 16 4, pointer;
+    }
+    a[href^="/hotels"], a[href^="/bookings/hotels"], a[href^="/checkout/hotel"], a[href^="/dashboard/hotel"],
+    .cursor-hotel, .cursor-hotel * {
+      cursor: url("/cursors/hotel.svg") 16 16, pointer;
+    }
+    input, textarea, [contenteditable="true"] {
+      cursor: text !important;
+    }
+    :disabled, [aria-disabled="true"] {
+      cursor: not-allowed !important;
+    }
+  }
+}
 
 /* Frosted glass panel (on dark or colorful backgrounds) */
 @utility glass {

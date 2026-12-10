@@ -169,10 +169,11 @@ export default function HomePage() {
               Explore trips
             </Link>
           </div>
-          <p className="mt-10 flex items-center gap-2 text-xs text-stone-500">
-            <span className={`h-2 w-2 rounded-full ${online === null ? "bg-stone-300" : online ? "bg-green-600" : "bg-red-500"}`} />
-            {online === null ? "Checking backend…" : online ? "Backend connected" : "Backend not reachable: is it running on port 3001?"}
-          </p>
+             {online === false && (
+            <p role="status" className="mt-10 text-xs text-accent-700">
+              We&apos;re having trouble connecting. Try again in a moment.
+            </p>
+          )}
         </Reveal>
       </section>
     </>

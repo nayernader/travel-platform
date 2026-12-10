@@ -36,7 +36,7 @@ export function SeatMap({ seats, selected, own = [], onPick, disabled }: SeatMap
   const mine = new Set(own);
 
   return (
-    <div className="space-y-4">
+       <div className="cursor-flight space-y-4">
       <div className="flex flex-wrap gap-4 text-xs text-slate-600">
         <Legend className="border-brand-300 bg-white" label="Available" />
         <Legend className="border-brand-600 bg-brand-600" label="Selected" />

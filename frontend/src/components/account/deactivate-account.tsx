@@ -6,7 +6,7 @@ import { Button, Card, CardTitle, ConfirmDialog, Input } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
 
 /**
- * ACC-12: deactivate my own account with my current password, after a confirmation (GEN-03).
+ * ACC-12: deactivate my own account. One button opens a dialog that asks for the current password (GEN-03).
  * The backend refuses with 409 HAS_FUTURE_BOOKINGS while the user has upcoming confirmed bookings,
  * and admins cannot deactivate themselves (the section is hidden for them).
  */
@@ -16,14 +16,25 @@ export function DeactivateAccount() {
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
 
-  function ask(e: React.FormEvent) {
-    e.preventDefault();
+  function open() {
+    setPassword("");
     setErrors([]);
     setConfirming(true);
   }
 
+  function close() {
+    setConfirming(false);
+    setPassword("");
+    setErrors([]);
+  }
+
   async function deactivate() {
+    if (!password) {
+      setErrors(["Enter your current password"]);
+      return;
+    }
     setBusy(true);
+    setErrors([]);
     try {
       await api.patch("/users/me/deactivate", { password });
       // The backend already cleared the login cookies. A full page load starts the app logged out,
@@ -32,8 +43,7 @@ export function DeactivateAccount() {
       window.location.assign("/login?deactivated=1");
       return;
     } catch (err) {
-      setConfirming(false);
-      setErrors(errorMessages(err)); // wrong password (400) or upcoming bookings (409)
+      setErrors(errorMessages(err)); // wrong password (400) or upcoming bookings (409), shown inside the dialog
     } finally {
       setBusy(false);
     }
@@ -46,16 +56,20 @@ export function DeactivateAccount() {
         You will be logged out and will not be able to log in again. This is only possible when you have no upcoming
         confirmed bookings. Your past bookings, posts and reviews are kept.
       </p>
-      <form onSubmit={ask} className="mt-4 space-y-4">
-        <FormErrors messages={errors} />
-        <Input label="Current password" type="password" required autoComplete="current-password"
-          value={password} onChange={(e) => setPassword(e.target.value)} />
-        <Button type="submit" variant="danger">Deactivate my account</Button>
-      </form>
+      <Button type="button" variant="outline" className="mt-4 border-red-300! text-red-700! hover:bg-red-50!" onClick={open}>
+        Deactivate
+      </Button>
       <ConfirmDialog open={confirming} danger loading={busy} confirmLabel="Deactivate"
-        title="Deactivate your account?"
-        message="You will be logged out immediately and cannot log in with this account again."
-        onConfirm={deactivate} onCancel={() => setConfirming(false)} />
+        title="Enter your password to confirm"
+        message={
+          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); deactivate(); }}>
+            <p>You will be logged out immediately and cannot log in with this account again.</p>
+            <FormErrors messages={errors} />
+            <Input label="Current password" type="password" autoComplete="current-password" autoFocus
+              value={password} onChange={(e) => setPassword(e.target.value)} />
+          </form>
+        }
+        onConfirm={deactivate} onCancel={close} />
     </Card>
   );
 }
