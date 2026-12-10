@@ -1,6 +1,5 @@
 "use client";
-
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
 import { CitySelect } from "@/components/reference/city-select";
 import { CountrySelect } from "@/components/reference/country-select";
@@ -11,11 +10,13 @@ import {
   Card,
   CardTitle,
   EmptyState,
+  FileDrop,
   Input,
   LoadingState,
   PageHeader,
   Select,
   Textarea,
+  
 } from "@/components/ui";
 import { useAuth } from "@/context/auth-context";
 import { api, errorMessages } from "@/lib/api";
@@ -62,8 +63,7 @@ function ProfileForm({ hotel: initialHotel }: { hotel: Hotel }) {
   const [photoErrors, setPhotoErrors] = useState<string[]>([]);
   const [photoSaved, setPhotoSaved] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
+ 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setErrors([]);
@@ -113,7 +113,7 @@ function ProfileForm({ hotel: initialHotel }: { hotel: Hotel }) {
       setHotel(updated);
       setPhotoSaved(true);
       setFiles([]);
-      if (fileInputRef.current) fileInputRef.current.value = "";
+      
     } catch (err) {
       setPhotoErrors(errorMessages(err));
     } finally {
@@ -226,15 +226,10 @@ function ProfileForm({ hotel: initialHotel }: { hotel: Hotel }) {
             ) : (
               <p className="text-sm text-slate-600">No photos uploaded yet.</p>
             )}
-            <div className="flex flex-wrap items-center gap-3">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/png,image/jpeg"
-                multiple
-                onChange={(e) => pickFiles(e.target.files)}
-                className="text-sm text-slate-700"
-              />
+            <div className="space-y-3">
+              <FileDrop multiple onFiles={pickFiles}
+                hint={`JPG or PNG · up to 5 MB · ${Math.max(0, 5 - photos.length)} of 5 left`}
+                selected={files.length ? `${files.length} ${files.length === 1 ? "photo" : "photos"} ready to upload` : null} />
               <Button
                 type="button"
                 loading={photoBusy}

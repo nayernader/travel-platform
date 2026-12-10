@@ -2014,3 +2014,24 @@ What I did myself:
 - Reviewed and pasted the code, created the files, and tested each change in the browser.
 
 ================================================
+
+
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-08)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make image uploading obvious instead of the small "Choose Files" text.
+
+What the AI produced:
+- components/ui/file-drop.tsx: a large drop zone (click or drag photos) with a hint and "x of 5 left".
+- Used it in the blog post form, hotel profile photos, airline logo and itinerary activity photos.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code, fixed an import I removed by mistake, and tested all four uploads in the browser.
+
+================================================

@@ -10,3 +10,4 @@ export { PageContainer, PageHeader } from "./page-header";
 export { Pagination } from "./pagination";
 export { LoadingState, Spinner } from "./spinner";
 export { TiltCard } from "./tilt-card";
+export { FileDrop } from "./file-drop";
