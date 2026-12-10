@@ -2035,3 +2035,24 @@ What I did myself:
 - Pasted the code, fixed an import I removed by mistake, and tested all four uploads in the browser.
 
 ================================================
+
+================================================
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (BLG-10, BLG-13)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Show blog images whole and in the same frame, and warn the author when an attached itinerary is private.
+
+What the AI produced:
+- blog/[id]/page.tsx: images in a 4:3 frame that shows the whole picture, click opens full size.
+- attach-itinerary.tsx: "Private / Hidden by an admin · not shown to readers" label on the attached itinerary.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested both changes in the browser.
+
+================================================

@@ -16,13 +16,17 @@ import { useApi } from "@/lib/use-api";
 import { AttachedItineraryCard } from "@/components/blog/attached-itinerary";
 
 
+/** BLG-10: every image keeps its whole shape in the same 4:3 frame (1 image or many); click opens it full size. */
 function Images({ images }: { images: string[] }) {
   if (!images.length) return null;
   return (
     <div className={`mt-6 grid gap-3 ${images.length > 1 ? "sm:grid-cols-2" : ""}`}>
       {images.map((url) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={url} src={url} alt="" className="max-h-96 w-full rounded-xl object-cover" />
+        <a key={url} href={url} target="_blank" rel="noreferrer" title="Open full size"
+          className="group block overflow-hidden rounded-xl bg-sand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={url} alt="" className="aspect-[4/3] w-full object-contain transition duration-300 group-hover:scale-[1.02]" />
+        </a>
       ))}
     </div>
   );

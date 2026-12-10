@@ -21,7 +21,11 @@ export function AttachItinerary({ postId, initialItineraryId }: { postId: string
   const [notice, setNotice] = useState<string | null>(null);
 
   const mine = useApi<Page<ItinerarySummary>>("/itineraries", { page });
-  const current = useApi<{ title: string }>(attachedId ? `/itineraries/${attachedId}` : null);
+   const current = useApi<{ title: string; visibility?: string; hidden?: boolean }>(
+    attachedId ? `/itineraries/${attachedId}` : null,
+  );
+  // Still attached, but readers can't see it until it is public (and not hidden by an admin) again
+  const hiddenFromReaders = !!current.data && (current.data.visibility !== "PUBLIC" || !!current.data.hidden);
 
   async function save(itineraryId: string | null) {
     setErrors([]);
@@ -58,6 +62,11 @@ export function AttachItinerary({ postId, initialItineraryId }: { postId: string
           <p className="text-sm text-slate-700">
             Attached: <span className="font-medium">{current.data?.title ?? "your itinerary"}</span>
           </p>
+            {hiddenFromReaders && (
+            <Badge tone="warning">
+              {current.data?.hidden ? "Hidden by an admin" : "Private"} · not shown to readers
+            </Badge>
+          )}
           <Button type="button" variant="outline" size="sm" loading={busy === "detach"} disabled={!!busy}
             onClick={() => save(null)}>Remove</Button>
         </div>
