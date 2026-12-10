@@ -2056,3 +2056,24 @@ What I did myself:
 - Pasted the code and tested both changes in the browser.
 
 ================================================
+
+
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-01)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make each notification clickable so it opens what it is about.
+
+What the AI produced:
+- notificationLink() in lib/types-notifications.ts mapping each notification type and its data to a page.
+- Clickable cards on the notifications page and clickable rows in the bell dropdown; opening one marks it read.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the links from the page and the bell.
+
+================================================
