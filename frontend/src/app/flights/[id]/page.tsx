@@ -5,7 +5,8 @@ import { useParams, usePathname, useRouter, useSearchParams } from "next/navigat
 import { useApi } from "@/lib/use-api";
 import { useAuth } from "@/context/auth-context";
 import { loginUrl } from "@/lib/roles";
-import { formatDuration, formatLocalTime, formatMoney } from "@/lib/format";
+import { DESTINATIONS } from "@/lib/destinations";
+import { formatDuration, formatMoney } from "@/lib/format";
 import type { Cabin } from "@/lib/types-airlines";
 import type { FlightDetails } from "@/lib/types-flights";
 import { FormErrors } from "@/components/form-errors";
@@ -30,30 +31,93 @@ function intParam(sp: URLSearchParams, key: string, fallback: number): number {
   return Number.isInteger(n) && n >= 0 ? n : fallback;
 }
 
+/** Date and time of an instant in an airport's own time zone (GEN-06). */
+function localParts(utc: string, timeZone: string) {
+  const d = new Date(utc);
+  return {
+    time: d.toLocaleTimeString("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
+    day: d.toLocaleDateString("en-GB", { timeZone, weekday: "short", day: "numeric", month: "short" }),
+    full: d.toLocaleDateString("en-GB", { timeZone, weekday: "short", day: "numeric", month: "short", year: "numeric" }),
+    key: d.toLocaleDateString("en-CA", { timeZone }), // YYYY-MM-DD, to compare calendar days
+  };
+}
+
+/** Minutes a time zone is ahead of UTC at that instant. */
+function offsetMinutes(utc: string, timeZone: string) {
+  const d = new Date(utc);
+  const inZone = new Date(d.toLocaleString("en-US", { timeZone }));
+  const inUtc = new Date(d.toLocaleString("en-US", { timeZone: "UTC" }));
+  return Math.round((inZone.getTime() - inUtc.getTime()) / 60000);
+}
+
+const cityOf = (airport: string) => DESTINATIONS.find((x) => x.airport === airport)?.city ?? airport;
+
+function hoursText(minutes: number) {
+  const h = Math.abs(minutes) / 60;
+  const n = Number.isInteger(h) ? String(h) : h.toFixed(1);
+  return `${n} hour${h === 1 ? "" : "s"}`;
+}
+
+/** FLT-11, GEN-06: one flight with clear local dates, times, cities and the time difference. */
 function FlightSummary({ title, flight }: { title: string; flight: FlightDetails }) {
+  const dep = localParts(flight.departureTimeUtc, flight.departureTimeZone);
+  const arr = localParts(flight.arrivalTimeUtc, flight.arrivalTimeZone);
+  const depCity = cityOf(flight.departureAirport);
+  const arrCity = cityOf(flight.arrivalAirport);
+  const diff =
+    offsetMinutes(flight.arrivalTimeUtc, flight.arrivalTimeZone) -
+    offsetMinutes(flight.departureTimeUtc, flight.departureTimeZone);
+  const zoneNote = diff === 0 ? "Same time zone" : `${arrCity} is ${hoursText(diff)} ${diff > 0 ? "ahead" : "behind"}`;
+  const nextDay = arr.key > dep.key;
+
   return (
     <Card>
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{title}</p>
-          <h2 className="font-display text-xl font-semibold text-slate-900">
-            {flight.airlineName} ({flight.airlineCode}) · {flight.flightNumber}
-          </h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700">
+            {flight.airlineCode ?? flight.flightNumber.slice(0, 2)}
+          </span>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{title}</p>
+            <h2 className="font-display text-xl font-semibold text-slate-900">
+              {flight.airlineName} · {flight.flightNumber}
+            </h2>
+          </div>
         </div>
-        {flight.status !== "SCHEDULED" && <Badge>{flight.status}</Badge>}
+        <div className="flex flex-wrap items-center gap-2">
+          {flight.status !== "SCHEDULED" && <Badge>{flight.status}</Badge>}
+          <span className="rounded-full bg-accent-50 px-3 py-1 text-xs font-medium text-accent-700">{dep.full}</span>
+        </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+      <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6">
         <div>
-          <p className="text-2xl font-semibold text-slate-900">{formatLocalTime(flight.departureTimeUtc, flight.departureTimeZone)}</p>
-          <p className="text-sm text-slate-700">{flight.departureAirport}</p>
-          <p className="text-xs text-slate-500">Local time at {flight.departureAirport} · {flight.departureTimeZone}</p>
+          <p className="text-3xl font-semibold tabular-nums text-slate-900">{dep.time}</p>
+          <p className="text-sm font-medium text-slate-800">{flight.departureAirport} · {depCity}</p>
+          <p className="text-xs text-slate-500">{dep.day} · {depCity} time</p>
         </div>
-        <div className="text-sm text-slate-500 sm:text-center">{formatDuration(flight.durationMinutes)}</div>
-        <div className="sm:text-right">
-          <p className="text-2xl font-semibold text-slate-900">{formatLocalTime(flight.arrivalTimeUtc, flight.arrivalTimeZone)}</p>
-          <p className="text-sm text-slate-700">{flight.arrivalAirport}</p>
-          <p className="text-xs text-slate-500">Local time at {flight.arrivalAirport} · {flight.arrivalTimeZone}</p>
+
+        <div className="flex min-w-28 flex-col items-center text-center sm:min-w-48">
+          <p className="text-xs text-slate-500">{formatDuration(flight.durationMinutes)}</p>
+          <div className="my-1 flex w-full items-center gap-1.5 text-brand-600" aria-hidden="true">
+            <span className="h-2 w-2 shrink-0 rounded-full border-2 border-brand-600" />
+            <span className="flex-1 border-t-2 border-dashed border-brand-300" />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="shrink-0 rotate-90">
+              <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+            </svg>
+            <span className="flex-1 border-t-2 border-dashed border-brand-300" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-brand-600" />
+          </div>
+          <p className="text-[11px] text-accent-700">{zoneNote}</p>
+        </div>
+
+        <div className="text-right">
+          <p className="text-3xl font-semibold tabular-nums text-slate-900">
+            {arr.time}
+            {nextDay && <sup className="ml-0.5 text-xs font-medium text-accent-700">+1</sup>}
+          </p>
+          <p className="text-sm font-medium text-slate-800">{flight.arrivalAirport} · {arrCity}</p>
+          <p className="text-xs text-slate-500">{arr.day} · {arrCity} time</p>
         </div>
       </div>
     </Card>

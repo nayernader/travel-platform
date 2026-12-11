@@ -2223,3 +2223,21 @@ What I did myself:
 - Pasted the code and tested selecting cities on the globe and in the list, dragging and zooming.
 
 ================================================
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-11, GEN-06)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make the dates and times on the flight details card clearer.
+
+What the AI produced:
+- flights/[id]/page.tsx: FlightSummary with the airline code, a full date, local departure and arrival times,
+  airport and city names, the time difference between the two cities, and +1 for next-day arrivals.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested flights in different time zones, including one that lands the next day.
+
+================================================
