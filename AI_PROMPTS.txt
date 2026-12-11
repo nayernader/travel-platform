@@ -2142,3 +2142,24 @@ What I did myself:
 - Pasted the code and tested the Explore list, a trip page, cloning a trip and the new flight page.
 
 ================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-24, HTL-17)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make the confirmed booking page look better: a clear "you're going to" header, the flight as a boarding pass,
+  and the main actions easy to find. Same look for hotel reservations.
+
+What the AI produced:
+- components/bookings/trip-hero.tsx: header over the destination photo with the reference and status.
+- components/flights/boarding-pass.tsx: each flight as a boarding pass (route, local times, seats, reference).
+- Flight booking page: new header, boarding passes, buttons moved to the top with the change panel under them.
+- Hotel reservation page: the same header ("You're staying in ...").
+- Lint and type checks on a separate copy of the frontend, plus a rendered preview on desktop and phone.
+
+What I did myself:
+- Pasted the code and tested a paid flight, a paid hotel, an unpaid and a cancelled booking, and changing seats and flights.
+
+================================================
