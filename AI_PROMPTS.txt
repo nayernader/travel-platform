@@ -2183,3 +2183,22 @@ What I did myself:
 - Pasted the code and tested picking, saving and changing seats on Economy and Business flights.
 
 ================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (HTL-01)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A separate cover photo for the hotel that still counts within the 5 photos.
+
+What the AI produced:
+- Hotel profile page: a Cover section (big preview, its own upload) and a Gallery with "Make cover" and "Remove" on each photo.
+- The cover is the first photo (what search cards and the hotel page already show), so it saves the photo order with the
+  existing PATCH /hotels/:id. No backend change.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested uploading a cover, making a gallery photo the cover, removing photos and the 5-photo limit.
+
+================================================
