@@ -7,7 +7,7 @@ import { useAuth } from "@/context/auth-context";
 import { api, errorMessages } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
 import type { Page } from "@/lib/types";
-import { NOTIFICATIONS_CHANGED, notificationsChanged, type AppNotification } from "@/lib/types-notifications";
+import { NOTIFICATIONS_CHANGED, notificationLink, notificationsChanged, type AppNotification } from "@/lib/types-notifications";
 
 const REFRESH_MS = 60_000;
 
@@ -72,6 +72,13 @@ export function NotificationsBell({ transparent = false }: { transparent?: boole
     void loadLatest();
   }
 
+    // Opening a notification closes the list and marks it as read
+  function opened(n: AppNotification) {
+    setOpen(false);
+    if (n.read) return;
+    api.patch(`/notifications/${n._id}/read`).then(notificationsChanged, () => undefined);
+  }
+
   async function markAll() {
     try {
       await api.patch("/notifications/read-all");
@@ -110,12 +117,28 @@ export function NotificationsBell({ transparent = false }: { transparent?: boole
             {!items && !error && <li className="px-4 py-6 text-center text-sm text-slate-500">Loading…</li>}
             {error && <li className="px-4 py-6 text-center text-sm text-red-700">{error}</li>}
             {items && !items.length && <li className="px-4 py-6 text-center text-sm text-slate-500">You have no notifications yet.</li>}
-            {items?.map((n) => (
-              <li key={n._id} className={`border-b border-stone-100 px-4 py-3 text-sm ${n.read ? "" : "bg-brand-50"}`}>
-                <p className={n.read ? "text-slate-600" : "font-medium text-slate-900"}>{n.message}</p>
-                <p className="mt-1 text-xs text-slate-500">{formatDateTime(n.createdAt)}</p>
-              </li>
-            ))}
+                        {items?.map((n) => {
+              const link = notificationLink(n);
+              const body = (
+                <>
+                  <p className={n.read ? "text-slate-600" : "font-medium text-slate-900"}>{n.message}</p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {formatDateTime(n.createdAt)}
+                    {link && <span className="ml-2 font-medium text-brand-700">{link.label} →</span>}
+                  </p>
+                </>
+              );
+              const rowClass = `block border-b border-stone-100 px-4 py-3 text-sm ${n.read ? "" : "bg-brand-50"}`;
+              return (
+                <li key={n._id}>
+                  {link ? (
+                    <Link href={link.href} onClick={() => opened(n)} className={`${rowClass} hover:bg-stone-50`}>{body}</Link>
+                  ) : (
+                    <div className={rowClass}>{body}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <Link href="/notifications" onClick={() => setOpen(false)}
             className="block bg-stone-50 px-4 py-3 text-center text-sm font-medium text-brand-700 hover:bg-stone-100">

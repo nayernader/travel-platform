@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { TripHero, findPlace } from "@/components/bookings/trip-hero";
 import { FormErrors } from "@/components/form-errors";
 import { BookingReviewBox } from "@/components/hotels/booking-review-box";
 import { CancelHotelBooking } from "@/components/hotels/cancel-hotel-booking";
@@ -13,7 +14,6 @@ import {
   CardTitle,
   EmptyState,
   LoadingState,
-  StatusBadge,
 } from "@/components/ui";
 import { formatDate, formatDateTime, formatMoney } from "@/lib/format";
 import type {
@@ -59,6 +59,9 @@ function HotelBookingDetailsContent() {
   const holdActive =
     !!b.holdExpiresAt && new Date(b.holdExpiresAt).getTime() > now;
 
+  const staying = b.status === "CONFIRMED" || b.status === "COMPLETED";
+  const cityName = findPlace(b.hotel?.city)?.city ?? b.hotel?.city ?? "";
+
   const totalGuests = b.rooms.reduce(
     (sum, r) => sum + r.adults + (r.childAges?.length ?? 0),
     0
@@ -72,25 +75,27 @@ function HotelBookingDetailsContent() {
         </ButtonLink>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-5 shadow-sm sm:p-6">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Hotel reservation</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold text-night-900 sm:text-3xl">
-            {b.reference ?? "Hotel reservation"}
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Booked on {formatDateTime(b.createdAt)}
-          </p>
-        </div>
-        <StatusBadge status={b.status} />
-      </div>
+      <TripHero
+        eyebrow={staying ? "Reservation confirmed" : "Hotel reservation"}
+        title={
+          staying ? (
+            <>You&apos;re staying in <em className="text-accent-300">{cityName}</em></>
+          ) : (
+            b.hotel?.name ?? "Hotel reservation"
+          )
+        }
+        subtitle={`${b.hotel?.name ?? "Hotel"} · ${formatDate(b.checkIn)} to ${formatDate(b.checkOut)} · ${b.nights} night${b.nights === 1 ? "" : "s"}`}
+        reference={b.reference}
+        status={b.status}
+        place={b.hotel?.city}
+      />
 
       {/* HTL-17: Confirmation banner after successful payment */}
       {b.status === "CONFIRMED" && (
         <Alert tone="success" title="Reservation confirmed">
           <p>
             Your stay at <strong>{b.hotel?.name}</strong> is confirmed. Booking
-            reference: <strong>{b.reference}</strong>.
+            reference: <strong>{b.reference}</strong>. Booked on {formatDateTime(b.createdAt)}.
           </p>
         </Alert>
       )}

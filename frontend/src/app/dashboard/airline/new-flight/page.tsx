@@ -98,10 +98,10 @@ export default function NewFlightPage() {
       <PageHeader title="New flight" description="Times are entered in each airport's local time" />
       <form onSubmit={submit} className="mx-auto max-w-5xl space-y-6 pb-8">
         <FormErrors messages={errors} />
-        <div className="rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-800 p-5 text-white shadow-lg sm:p-6">
+        <div className="rounded-2xl bg-gradient-to-r from-brand-800 via-brand-700 to-brand-600 p-5 text-cream shadow-lg sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Flight setup</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-300">Flight setup</p>
               <p className="mt-1 text-lg font-semibold">Build a new route</p>
               <p className="mt-1 text-sm text-white/70">Add a schedule, then configure the cabins you want to sell.</p>
             </div>
@@ -109,8 +109,8 @@ export default function NewFlightPage() {
               {[["01", "Route"], ["02", "Schedule"], ["03", "Cabins"]].map(([number, label], index) => (
                 <li key={number} className="flex items-center gap-2">
                   {index > 0 && <span className="h-px w-4 bg-white/25 sm:w-7" aria-hidden="true" />}
-                  <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2">
-                    <span className="text-white/55">{number}</span>{label}
+                  <span className="flex items-center gap-2 rounded-full border border-accent-300/40 bg-white/10 px-3 py-2">
+                    <span className="text-accent-300">{number}</span>{label}
                   </span>
                 </li>
               ))}

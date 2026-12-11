@@ -92,16 +92,16 @@ function TimesForm({ hotel }: { hotel: Hotel }) {
         {saved && <Alert tone="success">Check-in and check-out times saved.</Alert>}
         <div className="grid gap-4 sm:grid-cols-2">
           <Input
-            label="Standard check-in time (HH:mm)"
-            placeholder="14:00"
+            label="Standard check-in time"
+            type="time"
             hint="24-hour time, e.g. 14:00"
             required
             value={checkInTime}
             onChange={(e) => setCheckInTime(e.target.value)}
           />
           <Input
-            label="Standard check-out time (HH:mm)"
-            placeholder="12:00"
+            label="Standard check-out time"
+            type="time"
             hint="24-hour time, e.g. 12:00"
             required
             value={checkOutTime}

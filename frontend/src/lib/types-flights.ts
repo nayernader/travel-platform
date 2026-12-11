@@ -57,7 +57,9 @@ export interface FlightQuery {
   cabin: string;
   min: string;
   max: string;
-  sort: "price" | "duration" | "departureTime";
+    sort: "price" | "duration" | "departureTime";
+  /** Sort direction: "asc" = lowest / shortest / earliest first */
+  order: "asc" | "desc";
   page: number;
 }
 
@@ -79,7 +81,7 @@ export function parseQuery(p: URLSearchParams): FlightQuery {
     min: p.get("min") ?? "",
     max: p.get("max") ?? "",
     sort: (p.get("sort") as FlightQuery["sort"]) ?? "price",
-    page: n("page", 1),
+    order: p.get("order") === "desc" ? "desc" : "asc",    page: n("page", 1),
   };
 }
 
@@ -100,7 +102,7 @@ export function toApiParams(q: FlightQuery) {
     date: q.date,
     passengers: q.adults + q.children,
     sortBy: q.sort,
-    sortOrder: "ascending",
+    sortOrder: q.order === "desc" ? "descending" : "ascending",
     page: q.page,
   };
   if (q.returnDate) p.returnDate = q.returnDate;

@@ -45,6 +45,40 @@ Names only; the values live in `backend/.env`, which is never committed.
 | Email | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` |
 | URLs | `PORT`, `APP_URL`, `FRONTEND_URL` |
 
+## Testing payments locally (Stripe)
+
+Stripe cannot reach `localhost`, so while you test payments the Stripe CLI must run in its own terminal and forward the events to the backend.
+Install the CLI first: https://docs.stripe.com/stripe-cli
+
+**1. Start the listener** (from the repo root; keep this terminal open while you test)
+
+Windows (PowerShell):
+```powershell
+$sk = ((Get-Content backend\.env | Select-String '^STRIPE_SECRET_KEY=').Line -split '=',2)[1].Trim()
+stripe listen --api-key $sk --events payment_intent.succeeded,payment_intent.payment_failed,refund.updated --forward-to localhost:3001/api/payments/webhook
+```
+
+Mac / Linux (Terminal):
+```bash
+sk=$(grep '^STRIPE_SECRET_KEY=' backend/.env | cut -d= -f2- | tr -d '\r ')
+stripe listen --api-key "$sk" --events payment_intent.succeeded,payment_intent.payment_failed,refund.updated --forward-to localhost:3001/api/payments/webhook
+```
+
+The first line reads your secret key from `backend/.env`, so you never type it or paste it anywhere.
+
+**2. Set the webhook secret (first time only)**
+The listener prints `Your webhook signing secret is whsec_...`. Put that value in `STRIPE_WEBHOOK_SECRET` in `backend/.env`, then restart the backend.
+It stays the same on your machine, so next time just check that it still matches. Every team member has their own; don't copy someone else's.
+
+**3. Pay**
+Make a new booking and pay with the test card `4242 4242 4242 4242`, any future expiry date and any CVC.
+The listener terminal should show `payment_intent.succeeded ... [200]`, and the booking becomes Confirmed.
+
+**If the booking stays on "Confirming…"**
+- No line appears in the listener: the listener isn't running, or it was started with a different Stripe account's key.
+- `[400]`: `STRIPE_WEBHOOK_SECRET` doesn't match the one the listener printed. Update it and restart the backend.
+- `[500]`: check the backend terminal for the error.
+
 ## Test accounts
 
 - **Admin:** the `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env`, created by `npm run seed`.

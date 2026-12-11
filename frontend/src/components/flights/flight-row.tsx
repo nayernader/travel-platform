@@ -5,7 +5,7 @@ import type { FlightResult as F } from "@/lib/types-flights";
 
 export function FlightRow({ f, action }: { f: F; action: ReactNode }) {
   return (
-    <Card>
+        <Card className="cursor-flight">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-medium">

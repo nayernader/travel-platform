@@ -107,6 +107,7 @@ export function SeatSegment({
             own={current.map((a) => a.seatNumber)}
             onPick={pick}
             disabled={disabled || busy}
+            cabinClass={seg.cabinClass}
           />
         )}
       </div>

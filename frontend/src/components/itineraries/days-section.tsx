@@ -2,19 +2,14 @@
 
 import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
-import { Button, Card, CardTitle, ConfirmDialog, EmptyState } from "@/components/ui";
+import { Button, ConfirmDialog, EmptyState, RowMenu } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
-import { formatDate, formatMoney } from "@/lib/format";
-import type { BudgetSummaryData, Day, Itinerary } from "@/lib/types-itineraries";
+import type { Day, Itinerary } from "@/lib/types-itineraries";
 import { DayForm, type DayValues } from "./day-form";
 import { useCityNames } from "./use-city-names";
 import { DayActivities } from "./day-activities";
-import { useApi } from "@/lib/use-api";
-import { BudgetSummary } from "./budget-summary";
 import { DayBudgets } from "./day-budgets";
 import { DayTransports } from "./day-transports";
-
-
 
 interface Props {
   itinerary: Itinerary;
@@ -22,25 +17,35 @@ interface Props {
   onChanged: (message: string) => void;
 }
 
-/** ITN-05, 07, 08, 09: add, edit, move and delete days, grouped by city. */
+const dayDate = (iso: string) =>
+  new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+
+/**
+ * ITN-05, 07, 08, 09: the days of the trip. A list of days on the left; one day at a time on the right,
+ * with its activities, spending and transport. Edit and delete live in the ⋯ menus.
+ */
 export function DaysSection({ itinerary, onChanged }: Props) {
   const cityName = useCityNames();
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState<Day | null>(null);
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   const base = `/itineraries/${itinerary._id}/days`;
-  const { data: summary, errors: summaryErrors } =
-  useApi<BudgetSummaryData>(`/itineraries/${itinerary._id}/budget-summary`);
+  const days = itinerary.days;
+  const current = days.find((d) => d._id === selected) ?? days[0];
 
   async function add(values: DayValues) {
     await api.post(base, values);
+    setAdding(false);
+    setSelected(null);
     onChanged("Day added.");
   }
 
   async function update(dayId: string, values: DayValues) {
     await api.patch(`${base}/${dayId}`, values);
-    setEditingId(null);
+    setEditing(false);
     onChanged("Day updated.");
   }
 
@@ -62,79 +67,97 @@ export function DaysSection({ itinerary, onChanged }: Props) {
   const move = (day: Day, position: number) =>
     run(() => api.patch(`${base}/reorder`, { dayId: day._id, position }), "Day moved.");
 
+  function pick(id: string) {
+    setSelected(id);
+    setAdding(false);
+    setEditing(false);
+  }
+
   return (
-    <div className="space-y-6">
-      <FormErrors messages={errors} />
-      <FormErrors messages={summaryErrors ?? []} />
-      {summary && <BudgetSummary summary={summary} cityName={cityName} />}
-      {!itinerary.days.length && (
-        <EmptyState title="No days yet" description="Add your first day below and choose its city." />
-      )}
+    <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
+      {/* Days */}
+      <aside className="space-y-2 self-start rounded-2xl border border-slate-200 bg-white p-3 lg:sticky lg:top-20">
+        <p className="px-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500">Days</p>
+        {days.map((d) => {
+          const on = !adding && current?._id === d._id;
+          return (
+            <button key={d._id} type="button" onClick={() => pick(d._id)} aria-current={on ? "true" : undefined}
+              className={`block w-full rounded-xl p-3 text-left transition ${
+                on ? "bg-brand-600 text-cream shadow" : "border border-slate-200 hover:border-brand-300 hover:bg-brand-50"
+              }`}>
+              <span className={`block text-xs ${on ? "text-accent-300" : "text-accent-700"}`}>
+                Day {d.dayNumber} · {dayDate(d.date)}
+              </span>
+              <span className={`block font-display text-lg leading-tight ${on ? "" : "text-night-900"}`}>{cityName(d.city)}</span>
+              <span className={`block text-xs ${on ? "text-cream/70" : "text-slate-500"}`}>
+                {d.activities.length} activit{d.activities.length === 1 ? "y" : "ies"}
+              </span>
+            </button>
+          );
+        })}
+        <button type="button" onClick={() => { setAdding(true); setEditing(false); }}
+          className={`block w-full rounded-xl border border-dashed p-3 text-center text-sm font-medium transition ${
+            adding ? "border-brand-600 bg-brand-50 text-brand-700" : "border-brand-300 text-brand-700 hover:bg-brand-50"
+          }`}>
+          + Add a day
+        </button>
+      </aside>
 
-      {itinerary.groups.map((group) => (
-        <section key={group.fromDay} className="space-y-2">
-          <h2 className="text-xl">
-            {cityName(group.city)}
-            <span className="ml-2 font-sans text-sm text-slate-600">
-              {group.dayCount} {group.dayCount === 1 ? "day" : "days"} · {formatDate(group.startDate)}
-              {group.dayCount > 1 && ` to ${formatDate(group.endDate)}`}
-              {summary && ` · subtotal ${formatMoney(
-                summary.byGroup.find((g) => g.fromDay === group.fromDay)?.subtotal ?? 0, summary.currency)}`}
-            </span>
+      {/* One day */}
+      <section className="min-w-0 space-y-4">
+        <FormErrors messages={errors} />
 
-          </h2>
-          {itinerary.days
-            .filter((d) => d.dayNumber >= group.fromDay && d.dayNumber <= group.toDay)
-            .map((day) => (
-              <Card key={day._id}>
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <p className="text-sm font-medium">
-                    Day {day.dayNumber} <span className="font-normal text-slate-600">{formatDate(day.date)}</span>
-                  </p>
-                  {editingId !== day._id && (
-                    <div className="flex gap-2">
-                      <Button variant="outline" size="sm" aria-label={`Move day ${day.dayNumber} up`}
-                        disabled={busy || day.dayNumber === 1}
-                        onClick={() => move(day, day.dayNumber - 1)}>↑</Button>
-                      <Button variant="outline" size="sm" aria-label={`Move day ${day.dayNumber} down`}
-                        disabled={busy || day.dayNumber === itinerary.days.length}
-                        onClick={() => move(day, day.dayNumber + 1)}>↓</Button>
-                      <Button variant="outline" size="sm" disabled={busy}
-                        onClick={() => setEditingId(day._id)}>Edit</Button>
-                      <Button variant="danger" size="sm" disabled={busy}
-                        onClick={() => setDeleting(day)}>Delete</Button>
-                    </div>
-                  )}
-                </div>
-                {editingId === day._id ? (
-                  <div className="mt-3">
-                    <DayForm
-                      initial={{ city: day.city, notes: day.notes ?? "" }}
-                      submitLabel="Save day"
-                      onSubmit={(values) => update(day._id, values)}
-                      onCancel={() => setEditingId(null)}
-                    />
-                  </div>
-                ) : (
-                  <p className="mt-1 text-sm break-words whitespace-pre-line text-slate-600">
-                    {day.notes || "No notes"}
-                  </p>
-                )}
-                  <DayActivities itineraryId={itinerary._id} day={day} onChanged={onChanged} />
-                  <DayBudgets itineraryId={itinerary._id} day={day} onChanged={onChanged} />
-                  <DayTransports itineraryId={itinerary._id} day={day} days={itinerary.days} onChanged={onChanged} />
-                </Card>
-                  
-           ))}
-        </section>
-      ))}
+        {adding ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 className="font-display text-2xl text-night-900">Add a day</h2>
+            <p className="mb-3 text-sm text-slate-500">It is added after Day {days.length || 0}. Choose its city.</p>
+            <DayForm submitLabel="Add day" onSubmit={add} onCancel={() => setAdding(false)} />
+          </div>
+        ) : !current ? (
+          <EmptyState title="No days yet" description="Add your first day and choose its city."
+            action={<Button onClick={() => setAdding(true)}>+ Add the first day</Button>} />
+        ) : (
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">
+                  Day {current.dayNumber} · {dayDate(current.date)}
+                </p>
+                <h2 className="font-display text-3xl text-night-900">{cityName(current.city)}</h2>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button variant="outline" size="sm" aria-label={`Move day ${current.dayNumber} earlier`}
+                  disabled={busy || current.dayNumber === 1} onClick={() => move(current, current.dayNumber - 1)}>↑</Button>
+                <Button variant="outline" size="sm" aria-label={`Move day ${current.dayNumber} later`}
+                  disabled={busy || current.dayNumber === days.length} onClick={() => move(current, current.dayNumber + 1)}>↓</Button>
+                <Button variant="outline" size="sm" disabled={busy} onClick={() => setEditing(true)}>Edit day</Button>
+                <RowMenu label="Day actions" items={[{ label: "Delete day", onClick: () => setDeleting(current), danger: true }]} />
+              </div>
+            </div>
 
-      <Card>
-        <CardTitle>Add a day</CardTitle>
-        <div className="mt-3">
-          <DayForm submitLabel="Add day" onSubmit={add} />
-        </div>
-      </Card>
+            {editing ? (
+              <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                <DayForm
+                  initial={{ city: current.city, notes: current.notes ?? "" }}
+                  submitLabel="Save day"
+                  onSubmit={(values) => update(current._id, values)}
+                  onCancel={() => setEditing(false)}
+                />
+              </div>
+            ) : (
+              current.notes && (
+                <p className="rounded-xl bg-accent-50 px-4 py-3 text-sm break-words whitespace-pre-line text-slate-700">{current.notes}</p>
+              )
+            )}
+
+            <DayActivities key={`a-${current._id}`} itineraryId={itinerary._id} day={current} onChanged={onChanged} />
+            <div className="grid gap-4 md:grid-cols-2">
+              <DayBudgets key={`b-${current._id}`} itineraryId={itinerary._id} day={current} onChanged={onChanged} />
+              <DayTransports key={`t-${current._id}`} itineraryId={itinerary._id} day={current} days={days} onChanged={onChanged} />
+            </div>
+          </>
+        )}
+      </section>
 
       <ConfirmDialog
         open={deleting !== null}

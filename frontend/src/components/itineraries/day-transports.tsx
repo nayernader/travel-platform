@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
-import { Button, ConfirmDialog } from "@/components/ui";
+import { ConfirmDialog, RowMenu } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
 import { formatMoney } from "@/lib/format";
 import type { Day, TransportCost } from "@/lib/types-itineraries";
@@ -51,34 +51,40 @@ export function DayTransports({ itineraryId, day, days, onChanged }: Props) {
   }
 
   return (
-    <div className="mt-3 space-y-2 border-t border-slate-200 pt-3">
-      <p className="text-sm font-semibold">Transport between cities</p>
+    <section className="rounded-2xl border border-slate-200 bg-white">
+      <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3">
+        <h3 className="font-semibold text-night-900">Getting to the next city</h3>
+        {open !== "new" && (
+          <button type="button" onClick={() => setOpen("new")} className="text-sm font-medium text-brand-700 hover:underline">+ Add</button>
+        )}
+      </div>
+      <div className="space-y-2 px-5 py-3">
       <FormErrors messages={errors} />
-      {!day.transports.length && <p className="text-sm text-slate-500">No transport costs yet.</p>}
+      {!day.transports.length && open !== "new" && <p className="text-sm text-slate-500">No transport between cities this day.</p>}
 
       {day.transports.map((t) =>
         open === t._id ? (
           <TransportForm key={t._id} initial={t} day={day} days={days} submitLabel="Save transport"
             onSubmit={(values) => update(t._id, values)} onCancel={() => setOpen(null)} />
         ) : (
-          <div key={t._id} className="flex flex-wrap items-center justify-between gap-2">
-            <p className="min-w-0 text-sm break-words">
-              {t.mode} · {cityName(t.fromCity)} to {cityName(t.toCity)} · {formatMoney(t.amount, t.currency)}
+          <div key={t._id} className="flex items-center justify-between gap-2 rounded-xl bg-sky-50 px-3 py-2">
+            <p className="min-w-0 flex-1 truncate text-sm text-night-900">
+              <span className="capitalize">{t.mode}</span> · {cityName(t.fromCity)} → {cityName(t.toCity)}
             </p>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={() => setOpen(t._id)}>Edit</Button>
-              <Button variant="danger" size="sm" onClick={() => setDeleting(t)}>Delete</Button>
-            </div>
+            <span className="shrink-0 text-sm font-semibold text-night-900">{formatMoney(t.amount, t.currency)}</span>
+            <RowMenu label="Transport actions" items={[
+              { label: "Edit", onClick: () => setOpen(t._id) },
+              { label: "Delete", onClick: () => setDeleting(t), danger: true },
+            ]} />
           </div>
         ),
       )}
 
-      {open === "new" ? (
+      {open === "new" && (
         <TransportForm day={day} days={days} submitLabel="Add transport"
           onSubmit={add} onCancel={() => setOpen(null)} />
-      ) : (
-        <Button variant="outline" size="sm" onClick={() => setOpen("new")}>Add transport cost</Button>
       )}
+      </div>
 
       <ConfirmDialog
         open={deleting !== null}
@@ -91,6 +97,6 @@ export function DayTransports({ itineraryId, day, days, onChanged }: Props) {
         }}
         onCancel={() => setDeleting(null)}
       />
-    </div>
+    </section>
   );
 }

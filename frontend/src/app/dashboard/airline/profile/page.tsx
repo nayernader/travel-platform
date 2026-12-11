@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FormErrors } from "@/components/form-errors";
 import {
   Alert,
@@ -8,6 +8,7 @@ import {
   Card,
   CardTitle,
   EmptyState,
+  FileDrop,
   Input,
   LoadingState,
   PageHeader,
@@ -49,22 +50,17 @@ function ProfileForm({ airline, reload }: { airline: Airline; reload: () => void
 
   const [file, setFile] = useState<File | null>(null);
   const [fileInputKey, setFileInputKey] = useState(0);
-  const [filePreview, setFilePreview] = useState<string>();
   const [logoUrlOverride, setLogoUrlOverride] = useState<string | null>();
   const [logoErrors, setLogoErrors] = useState<string[]>([]);
   const [logoMessage, setLogoMessage] = useState<string | null>(null);
   const [logoBusy, setLogoBusy] = useState(false);
 
-  useEffect(() => {
-    if (!file) {
-      setFilePreview(undefined);
-      return;
-    }
-    const previewUrl = URL.createObjectURL(file);
-    setFilePreview(previewUrl);
-    return () => URL.revokeObjectURL(previewUrl);
-  }, [file]);
-
+  // Preview of the picked logo, worked out from the file (no setState in an effect); the old preview is freed
+  const filePreview = useMemo(() => (file ? URL.createObjectURL(file) : undefined), [file]);
+  useEffect(() => () => {
+    if (filePreview) URL.revokeObjectURL(filePreview);
+  }, [filePreview]);
+  
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setErrors([]);
@@ -207,13 +203,8 @@ function ProfileForm({ airline, reload }: { airline: Airline; reload: () => void
                   </p>
                   <p className="mt-1 text-xs text-slate-500">JPG or PNG, up to 5 MB</p>
                 </div>
-                <input
-                  key={fileInputKey}
-                  type="file"
-                  accept="image/png,image/jpeg"
-                  onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
-                  className="block w-full cursor-pointer text-sm text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-sm file:font-medium file:text-slate-700 file:shadow-sm file:ring-1 file:ring-inset file:ring-slate-200 hover:file:bg-slate-100"
-                />
+                                <FileDrop key={fileInputKey} onFiles={(list) => pickFile(list[0] ?? null)}
+                  hint="JPG or PNG · up to 5 MB" selected={file ? file.name : null} />
                 <Button type="button" loading={logoBusy} disabled={!file} onClick={uploadLogo}>
                   Upload logo
                 </Button>

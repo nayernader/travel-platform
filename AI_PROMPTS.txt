@@ -582,7 +582,7 @@ Date: 2026-11-17
 Member:  Philopateer George Refaat
 Branch: feature/ITN-05-07-08-09-days
 Requirements: ITN-05, ITN-07, ITN-08, ITN-09
-Tool: Claude (git checkout -b feature/ITN-10-12-activities
+Tool: Claude 
 
 What I asked:
 - Help adding days to an itinerary: add (max 60, city from the reference data), edit city and notes,
@@ -843,37 +843,6 @@ What I did myself:
 
 
 ==================================================
-
-
-Date: 2026-11-19
-Student: Ahmed Hossam
-Tool: Claude
-Related Requirement: ACC-02
-Prompt:
-Implement email verification for registration: a random token whose hash is
-stored, an email with a verification code sent from SMTP settings in .env,
-a public verify-email endpoint, and blocking of booking and payment routes
-for unverified users.
-
-How the output was used:
-Used the token flow, mail service and guard check as a base. I reviewed it,
-set the SMTP values in my own .env, and tested register, verify, reuse,
-expiry and login in Swagger.
-
-Date: 2026-11-19
-Student: Ahmed Hossam
-Tool: Claude
-Related Requirement: ACC-07
-Prompt:
-Implement forgot-password and reset-password: a 6-digit code emailed to the
-user, only its hash stored, 15-minute expiry, limited wrong attempts, a
-generic response that does not reveal whether an email exists, revoked
-refresh tokens after a reset, and rate limiting on the forgot endpoint.
-
-How the output was used:
-Used the code flow, atomic reset update and throttling as a base. I
-reviewed it, set the SMTP values in my own .env, and tested forgot, reset,
-reuse, expiry, lockout and suspended accounts in Swagger.
 
 Date: 2026-11-19
 Student: Ahmed Hossam
@@ -1306,7 +1275,7 @@ CitySelect, verified with npm run lint and npm run build, and tested
 
 ================================================
 Date: 2026-12-01
-Member: Member 5
+Member: Yasseen Ahmed Fahmy
 Branch: feature/FE-HTL-11-12-hotel-search
 Related Requirement: HTL-11, HTL-12, GEN-02, GEN-04, GEN-05, GEN-14, GEN-16, GEN-17
 Tool: Antigravity (AI assistant)
@@ -1329,7 +1298,7 @@ No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared
 
 ================================================
 Date: 2026-12-01
-Member: Member 5
+Member: Yasseen Ahmed Fahmy 
 Branch: feature/FE-HTL-02-15-24-hotel-page
 Related Requirement: HTL-02, HTL-15, HTL-24, GEN-02, GEN-04, GEN-05, GEN-14, GEN-16, GEN-17, ACC-10
 Tool: Antigravity (AI assistant)
@@ -1353,7 +1322,7 @@ No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared
 
 ================================================
 Date: 2026-12-01
-Member: Member 5
+Member: Yasseen Ahmed Fahmy
 Branch: feature/FE-HTL-16-18-booking-form
 Related Requirement: HTL-16, HTL-18, GEN-02, GEN-04, GEN-13, GEN-14, GEN-16, GEN-17, ACC-10
 Tool: Antigravity (AI assistant)
@@ -1375,7 +1344,7 @@ No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared
 
 ================================================
 Date: 2026-12-01
-Member: Member 5
+Member: Yasseen Ahmed Fahmy
 Branch: feature/FE-HTL-17-20-21-23-my-reservations
 Related Requirement: HTL-17, HTL-20, HTL-21, HTL-23, GEN-02, GEN-03, GEN-04, GEN-05, GEN-13, GEN-14, GEN-16, GEN-17
 Tool: Antigravity (AI assistant)
@@ -1395,6 +1364,7 @@ What I did myself:
 
 No secrets (connection strings, JWT secrets, passwords, Stripe keys) were shared with the AI.
 ================================================
+Date: 2026-12-03
 Member: Philopateer George Refaat
 Branch: feature/FE-ITN-01-03-itinerary-list-create
 Related Requirement: ITN-01, ITN-03, GEN-02, GEN-03, GEN-04, GEN-05, GEN-16, GEN-17
@@ -1413,7 +1383,7 @@ What I did myself:
 
 
 ================================================
-
+Date: 2026-12-03
 Member: Philopateer George Refaat
 Branch: feature/FE-ITN-05-09-days
 Related Requirement: ITN-05, ITN-07, ITN-08, ITN-09, GEN-02, GEN-03, GEN-04, GEN-16, GEN-17
@@ -1432,9 +1402,8 @@ What I did myself:
 
 
 ================================================
-
+Date: 2026-12-03
 Member: Philopateer George Refaat
-
 Branch: feature/FE-ITN-10-12-activities
 Related Requirement: ITN-10, ITN-12, GEN-02, GEN-03, GEN-04, GEN-08, GEN-16, GEN-17
 Tool: Claude (AI assistant)
@@ -1452,7 +1421,7 @@ What I did myself:
 
 
 ================================================
-
+Date: 2026-12-03
 Member: Philopateer George Refaat
 Branch: feature/FE-ITN-14-18-budgets
 Related Requirement: ITN-09, ITN-14, ITN-16, ITN-18, GEN-02, GEN-03, GEN-04, GEN-16, GEN-17
@@ -1471,6 +1440,7 @@ What I did myself:
 
 
 ================================================
+Date: 2026-12-03
 Member: Philopateer George Refaat
 Branch: feature/FE-ITN-20-21-explore
 Related Requirement: ITN-20, ITN-21, ACC-10, GEN-02, GEN-04, GEN-05, GEN-16, GEN-17
@@ -1488,7 +1458,7 @@ What I did myself:
 - Reviewed the design, added the files and tested them in the browser.
 
 ================================================
-
+Date: 2026-12-03
 Member: Philopateer George Refaat
 Branch: feature/FE-ITN-25-26-suggestions
 Related Requirement: ITN-25, ITN-26, GEN-02, GEN-04, GEN-05, GEN-16, GEN-17
@@ -1508,7 +1478,7 @@ What I did myself:
 
 ================================================
 
-
+Date: 2026-12-03
 Member: Philopateer George Refaat
 Branch: feature/FE-ITN-28-pdf
 Related Requirement: ITN-28
@@ -1526,7 +1496,7 @@ What I did myself:
 - Chose the theme, added the code and tested the download in the browser.
 
 ================================================
-
+Date: 2026-12-03
 Member: Philopateer George Refaat
 Branch: feature/FE-ITN-27-bookings
 Related Requirement: ITN-27, GEN-02, GEN-04, GEN-05
@@ -1569,7 +1539,6 @@ What I did myself:
 
 ================================================
 
-<<<<<<< HEAD
 ================================================
 Date: 2026-12-10
 Student: Ahmed Hossam
@@ -1624,7 +1593,6 @@ Then give me a test plan for the logo upload, refund status and report button.
 How the output was used:
 Used the test plan to check each feature in the browser (roles, guest
 redirect, duplicate reports, 390 px width) before opening the pull request.
-=======
 
 Date: 2026-12-09
 Member: Philopateer George Refaat
@@ -1667,5 +1635,751 @@ What the AI produced:
 What I did myself:
 - Added the files, tested attach, remove and the private-itinerary case in the browser.
 
->>>>>>> c3560ff494383c46156acce7fa09987b330bbd6a
+================================================
+
+
+================================================
+Date: 2026-11-06
+Student: Ahmed Tarek (Member 2)
+Tool: Claude
+Related Requirement: FLT-03, FLT-30, GEN-06
+Prompt:
+Explain and help me implement the Flight schema with embedded cabins, a create-flight
+endpoint where the moderator enters LOCAL airport times that are stored in UTC, a cron job
+that marks flights as Departed, and a helper that returns local times per airport time zone.
+How the output was used:
+Used the schema, DTO, service and controller as the base for the flights module. Fixed
+import paths and TypeScript ObjectId type errors myself, tested in Swagger (201, 400, 401,
+403, 409), and kept the unique index on airline + flightNumber + departureDate.
+================================================
+
+================================================
+Date: 2026-11-07
+Student: Ahmed Tarek (Member 2)
+Tool: Claude
+Related Requirement: FLT-04, FLT-08
+Prompt:
+Help me add cabin categories (Economy, Premium Economy, Business, First, each once per
+flight) to a flight, and an airline baggage policy endpoint with ownership checks so a
+moderator can only manage their own airline.
+How the output was used:
+Used the cabin DTO, addCabin service method with the duplicate and Scheduled-only checks,
+and the PUT baggage-policy endpoint. Verified every rule in Swagger.
+================================================
+
+================================================
+Date: 2026-11-07
+Student: Ahmed Tarek (Member 2)
+Tool: Claude
+Related Requirement: FLT-09
+Prompt:
+Help me implement airline cancellation tiers with unique days-before thresholds and a
+refundPercentFor function that picks the tier with the highest threshold not exceeding
+the days remaining, with a unit test.
+How the output was used:
+Used the refundPercentFor helper, the tiers DTO with nested validation, the service
+uniqueness check, and the unit test. The unit test passes with npm test.
+================================================
+
+================================================
+Date: 2026-11-26
+Student: Ahmed Tarek (Member 2)
+Tool: Claude
+Related Requirement: FLT-02
+Prompt:
+Help me build the airline dashboard layout (role-protected) and a searchable AirportSelect
+component that loads airports from GET /api/reference/airports.
+How the output was used:
+Used the layout and AirportSelect as the handoff for Members 3 and 7. Adjusted the
+airport field names to match Swagger and tested search, selection and empty state.
+================================================
+
+================================================
+Date: 2026-11-27
+Student: Ahmed Tarek (Member 2)
+Tool: Claude
+Related Requirement: FLT-01, FLT-08, FLT-09
+Prompt:
+Help me build the airline profile page (name, code, logo upload with JPG/PNG and 5 MB
+validation) and the policies page (baggage policy and cancellation tiers form).
+How the output was used:
+Used the pages as a base, connected them to the existing PATCH and PUT endpoints, and
+tested validation and backend error messages in the browser.
+================================================
+
+================================================
+Date: 2026-11-27
+Student: Ahmed Tarek (Member 2)
+Tool: Claude
+Related Requirement: FLT-03, FLT-04, FLT-30, GEN-06
+Prompt:
+Help me build the new-flight form with cabins, a backend endpoint that lists my airline's
+flights with pagination, and fix the TypeScript error when filtering Flight by airline
+ObjectId.
+How the output was used:
+Added GET /api/airlines/:id/flights with an ObjectId filter and ownership check, and the
+new-flight page. Tested duplicate, past-date and time-zone cases.
+================================================
+
+================================================
+Date: 2026-11-27
+Student: Ahmed Tarek (Member 2)
+Tool: Claude
+Related Requirement: FLT-05, FLT-06, FLT-29, FLT-01
+Prompt:
+Help me build the flights list with status badges, the edit-flight page, the cancel-flight
+confirmation, the bookings-per-flight page with CSV export, and the CreateAirlineForm
+component for the admin.
+How the output was used:
+Used the pages and component, matched request field names to Swagger, used the
+ConfirmDialog for destructive actions, and tested each case in the browser.
+================================================
+
+================================================
+Date: 2026-12-01
+Student: Tony Hany
+Tool: Claude
+Related Requirement: PAY-02
+Prompt:
+Build the /checkout/[type]/[id] page for hotel and flight bookings. Show the provider's cancellation and check-in policies, require an "I accept these policies" checkbox before payment, show a countdown from the booking hold, and use only the UI kit and theme.
+
+How the output was used:
+I used the generated page layout (policies card, checkbox that enables the Continue button, hold countdown, expired-hold alert). I connected it to our booking API data, fixed component prop names to match our UI kit, and ran npm run lint and npm run build. I checked the page at 390px width.
+
+================================================
+Date: 2026-12-02
+Student: Tony Hany
+Tool: Claude
+Related Requirement: PAY-01, PAY-04
+Prompt:
+Create a PaymentForm component using Stripe Elements. It must create a PaymentIntent through POST /payments, confirm the card on the client without sending card data to our backend, wait for the booking to become Confirmed (the webhook confirms it), then redirect to /bookings/<type>s/<id>. Show a declined-card message with a retry button using POST /payments/:id/retry, and show the amount in the booking currency.
+
+How the output was used:
+I used the generated payment-form.tsx (Stripe PaymentElement, status polling, retry flow, currency formatting). I used only the publishable key from NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY, which is not committed. I fixed the Alert prop (variant to tone) and replaced a setState-in-effect with a cancellation-flag effect to pass ESLint. I tested with Stripe test cards (success and insufficient funds), the hold-expired message, and lint and build.
+
+================================================
+Date: 2026-12-02
+Student: Tony Hany
+Tool: Claude
+Related Requirement: PAY-03
+Prompt:
+Create components/payments/refund-status.tsx exporting <RefundStatus type id />. It reads the refund for a booking and shows the amount with a Pending, Refunded or Failed badge, plus the failure reason when it failed. Show nothing when there is no refund.
+
+How the output was used:
+I used the generated component (useApi, Badge tone per status, Intl.NumberFormat for the amount). I matched the field names to the backend refund schema (failureReason instead of failureMessage), handled loading and error states, and ran lint and build.
+
+================================================
+Date: 2026-12-02
+Student: Tony Hany
+Tool: Claude
+Related Requirement: GEN-17
+Prompt:
+Fix these ESLint and TypeScript errors (react-hooks/set-state-in-effect, unused variables, wrong Alert prop name).
+
+How the output was used:
+I applied the suggested fixes and re-ran npm run lint until it reported 0 errors. No API keys, passwords or webhook secrets were included in any prompt.
+
+==================================================
+Date: 2026-11-02
+Member: Nayer Nader (Team leader)
+Branch: (planning, no code)
+Requirements: All (work split for Milestone 1)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Split the 104 mandatory requirements between 8 members as a sequential chain, with
+  dependencies, dates and a step-by-step guide per member (setup, branches, endpoints, tests).
+
+What the AI produced:
+- The Milestone 1 team plan PDF and one guide PDF per member, generated from the
+  requirements sheet, with a check that every requirement has exactly one owner.
+
+What I did myself:
+- Decided the order of the chain with the team, sent each member their guide,
+  tracked the handoffs and reviewed every pull request before merging.
+
+No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
+
+==================================================
+Date: 2026-11-07
+Member: Nayer Nader (Team leader)
+Branch: feature/ACC-07a-admin-reset-password, feature/ACC-11-ownership
+Requirements: ACC-07a, ACC-11
+Tool: Claude (AI assistant)
+
+What I asked:
+- An admin endpoint that resets a user's password to a temporary one, and a shared helper
+  so every member checks that a user can only read or change their own data.
+- Why Jest failed (TS5011 rootDir error and "Must use import to load ES Module").
+
+What the AI produced:
+- AdminService.resetPassword (12-character temporary password, refuses admin accounts,
+  audit log entry) and PATCH /api/admin/users/:id/reset-password.
+- common/utils/ownership.ts (assertOwnership, sameId, toIdString) with 8 unit tests.
+- tsconfig.spec.json, the jest.config.ts transform and the npm test scripts with
+  --experimental-vm-modules.
+
+What I did myself:
+- Placed the files in our modules, tested the reset in Swagger (temporary password,
+  forced change on login, admin target refused) and ran the tests until all passed.
+
+No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
+
+==================================================
+Date: 2026-11-09
+Member: Nayer Nader (Team leader)
+Branch: feature/ACC-12-deactivate-account
+Requirements: ACC-12
+Tool: Claude (AI assistant)
+
+What I asked:
+- Let a user deactivate their own account with their password, but refuse it while they
+  have upcoming confirmed bookings, without the users module depending on the booking modules.
+
+What the AI produced:
+- UsersService.deactivateSelf and PATCH /api/users/me/deactivate (clears the login cookies),
+  DeactivateAccountDto, the USER_DEACTIVATION_CHECK event contract that the flight and hotel
+  booking modules answer, the 409 HAS_FUTURE_BOOKINGS error and 4 unit tests.
+
+What I did myself:
+- Integrated it with our auth code, restored users.service.ts after an editing mistake,
+  tested wrong password, admin refused and a successful deactivation in Swagger,
+  and shared the event contract with Members 3 and 5.
+
+No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
+
+==================================================
+Date: 2026-11-24
+Member: Nayer Nader (Team leader)
+Branch: feature/BON-01-02-save
+Requirements: BON-01, BON-02 (bonus, backend)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Backend for the two bonus features: admin analytics per airline and hotel, and a
+  favourites list for travellers.
+
+What the AI produced:
+- AdminAnalyticsService/Controller (GET /api/admin/analytics/bookings: bookings, paid,
+  cancelled and revenue per provider over a period, paginated) and the favourites module
+  (schema with a unique index, POST/GET/DELETE /api/favourites, travellers only,
+  only active hotels and public itineraries).
+
+What I did myself:
+- Tested every endpoint in Swagger with real bookings and kept the code on its own branch
+  until it could be merged safely.
+
+No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
+
+==================================================
+Date: 2026-11-25
+Member: Nayer Nader (Team leader)
+Branch: feature/FE-00-frontend-setup, feature/FE-01-ui-kit
+Requirements: ACC-01, ACC-04, ACC-08, ACC-09, GEN-14, GEN-15, GEN-16, GEN-17
+Tool: Claude (AI assistant)
+
+What I asked:
+- Set up the Next.js frontend so it talks to our NestJS backend with the login cookies,
+  build the login, register, profile and change-password pages, and design a professional,
+  consistent look (inspired by travel sites I liked) with a reusable UI kit for the team.
+
+What the AI produced:
+- next.config.ts rewrites (/api and /uploads to the backend, same origin), the API client
+  with automatic token refresh, AuthProvider/useAuth, RequireAuth, the account pages.
+- The editorial home page (photo slideshow, booking bar, city carousel, 3D globe with cobe),
+  the warm theme, the UI kit (Button, Input, Select, Card, Alert, Badge, ConfirmDialog,
+  Pagination, LoadingState, EmptyState...) and a placeholder page for every member.
+
+What I did myself:
+- Ran create-next-app, chose and downloaded the 20 free-licence photos, tested every page
+  in the browser (desktop and phone), fixed a hydration warning from a browser extension,
+  ran lint and build, and merged after review.
+
+No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
+
+==================================================
+Date: 2026-11-25
+Member: Nayer Nader (Team leader)
+Branch: feature/FE-02-shared-prep
+Requirements: ACC-04, ACC-10 (and the Milestone 2 work split)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Split the Milestone 2 frontend between the 8 members as a sequential chain (like
+  Milestone 1) and prepare the shared code everyone needs before they start.
+
+What the AI produced:
+- The Milestone 2 team plan and 8 member guides (pages, endpoints, branches with dates,
+  starter code, tests).
+- useApi hook, format.ts (money, dates, airport local time), roles.ts (role home page,
+  safe ?next= return after login), the /bookings tabs, the /checkout route, the admin
+  sidebar, and Suspense in the root layout so pages with [id] build.
+
+What I did myself:
+- Applied the files, tested role landing, login return and the new routes, ran lint and
+  build, merged it, sent the guides and reviewed the members' handoff pull requests.
+
+No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
+
+==================================================
+Date: 2026-12-07
+Member: Nayer Nader (Team leader)
+Branch: feature/FE-GEN-01-notifications, feature/FE-ACC-06-12-session-deactivate
+Requirements: GEN-01, ACC-06, ACC-12, ACC-10
+Tool: Claude (AI assistant)
+
+What I asked:
+- Frontend for in-app notifications, the "session expired" case and deactivating an account.
+
+What the AI produced:
+- NotificationsBell (unread count, dropdown, mark all as read) and the /notifications page.
+- A session-expired event in the API client, handled in AuthProvider, with a message on
+  the login page and return to the same page after login.
+- The Deactivate account section on /profile (password + confirmation, 409 message for
+  upcoming bookings).
+
+What I did myself:
+- Tested in the browser: bell and pages, wrong password, deactivation of a test user,
+  session expiry by deleting the cookies. Found that the deactivated message did not show
+  (the login guard redirected first) and had it fixed with a full page reload; retested.
+
+No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
+
+==================================================
+Date: 2026-12-08
+Member: Nayer Nader (Team leader)
+Branch: feature/FE-ACC-07a-GEN-07-admin-tools
+Requirements: ACC-07a, ACC-13, GEN-07
+Tool: Claude (AI assistant)
+
+What I asked:
+- A reset-password button for the admin accounts page and a page for the admin audit log.
+
+What the AI produced:
+- ResetPasswordButton (confirmation, temporary password shown once with Copy), plugged into
+  Member 8's accounts table, the /admin/audit-logs table page, and a backend change so the
+  audit log returns the admin's name and email.
+
+What I did myself:
+- Tested the full flow: reset, login with the temporary password, forced change, the
+  notification on the bell, and the audit log rows. Asked for a fix so the button text
+  stays on one line.
+
+No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
+
+==================================================
+Date: 2026-12-09
+Member: Nayer Nader (Team leader)
+Branch: feature/BON-01-02-favourites-analytics
+Requirements: BON-01, BON-02 (bonus); review of HTL-26
+Tool: Claude (AI assistant)
+
+What I asked:
+- Check which bonus features were already done in develop, and finish BON-01 and BON-02.
+
+What the AI produced:
+- A status table of all bonus features in develop (found that HTL-26 had no reply form for
+  the hotel moderator).
+- The bonus backend moved from the old branch onto the current develop, the FavouriteButton
+  (hotel photo and public itineraries), the /favourites page with filters, and the
+  /admin/analytics page with period and type filters.
+
+What I did myself:
+- Tested saving and removing a hotel and an itinerary, the filters, the guest redirect, and
+  the analytics totals against the table. Asked for a fallback picture when a hotel photo
+  does not load.
+
+No secrets (connection string, JWT secrets, passwords, API keys) were shared with the AI.
+
+================================================
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-03, ACC-12)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Custom travel cursors, remove the "Backend connected" line, and turn account deactivation into a
+  button with a password popup.
+
+What the AI produced:
+- Cursor SVGs in public/cursors and cursor rules in globals.css (green plane everywhere, gold airplane
+  on flight links/cards/seat map, hotel badge on hotel links/cards); cursor classes on the cards.
+- Home page shows a connection notice only when the backend can't be reached.
+- deactivate-account.tsx: one button that opens a dialog asking for the password.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Reviewed and pasted the code, created the files, and tested each change in the browser.
+
+================================================
+
+
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-08)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make image uploading obvious instead of the small "Choose Files" text.
+
+What the AI produced:
+- components/ui/file-drop.tsx: a large drop zone (click or drag photos) with a hint and "x of 5 left".
+- Used it in the blog post form, hotel profile photos, airline logo and itinerary activity photos.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code, fixed an import I removed by mistake, and tested all four uploads in the browser.
+
+================================================
+
+================================================
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (BLG-10, BLG-13)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Show blog images whole and in the same frame, and warn the author when an attached itinerary is private.
+
+What the AI produced:
+- blog/[id]/page.tsx: images in a 4:3 frame that shows the whole picture, click opens full size.
+- attach-itinerary.tsx: "Private / Hidden by an admin · not shown to readers" label on the attached itinerary.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested both changes in the browser.
+
+================================================
+
+
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-01)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make each notification clickable so it opens what it is about.
+
+What the AI produced:
+- notificationLink() in lib/types-notifications.ts mapping each notification type and its data to a page.
+- Clickable cards on the notifications page and clickable rows in the bell dropdown; opening one marks it read.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the links from the page and the bell.
+
+================================================
+
+
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-22, FLT-28, HTL-18)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A live 10-minute hold countdown, one clear continue button instead of "skip" and "continue",
+  and a way back to the seats from checkout.
+
+What the AI produced:
+- components/flights/hold-countdown.tsx: ring countdown (green, gold, red), used on the seat step and checkout.
+- seat-step.tsx: one button that names the saved seats or says "without seats".
+- checkout page: the countdown and a "Change seats" link for unpaid flight bookings.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the seat step, flight and hotel checkout, and going back to the seats.
+
+================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-01)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Use the themed calendar for every date field in the app, including the passenger date of birth,
+  and make it easy to change the month and year.
+
+What the AI produced:
+- components/ui/date-field.tsx: themed calendar with Month and Year menus, min/max limits, hint and disabled.
+- components/ui/input.tsx: every type="date" field now shows the themed calendar.
+- booking-bar.tsx, flight-search-form.tsx, hotel-search-form.tsx: past dates blocked with todayISO().
+- Themed dropdowns and airport list (globals.css, airport-combobox.tsx).
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the date of birth, search forms, booking bar, change booking and dashboard calendars.
+
+================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (ITN-20, ITN-21)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make the Explore pages match our green and gold theme instead of navy, with city photos on the trips.
+
+What the AI produced:
+- components/itineraries/city-photo.tsx: city photo with a gradient fallback.
+- Explore list: green header over the Explore photo, trip cards with the first city's photo.
+- Explore trip page: header over the city photo, gold "Make this trip yours" button.
+- Airline new flight page: the navy banner recoloured to green and gold.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the Explore list, a trip page, cloning a trip and the new flight page.
+
+================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-24, HTL-17)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make the confirmed booking page look better: a clear "you're going to" header, the flight as a boarding pass,
+  and the main actions easy to find. Same look for hotel reservations.
+
+What the AI produced:
+- components/bookings/trip-hero.tsx: header over the destination photo with the reference and status.
+- components/flights/boarding-pass.tsx: each flight as a boarding pass (route, local times, seats, reference).
+- Flight booking page: new header, boarding passes, buttons moved to the top with the change panel under them.
+- Hotel reservation page: the same header ("You're staying in ...").
+- Lint and type checks on a separate copy of the frontend, plus a rendered preview on desktop and phone.
+
+What I did myself:
+- Pasted the code and tested a paid flight, a paid hotel, an unpaid and a cancelled booking, and changing seats and flights.
+
+================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-28)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A realistic, upright seat map. Only the seats the backend really has for the flight can be clicked,
+  with their real names; the rest of the plane is just for looks.
+
+What the AI produced:
+- components/flights/seat-map.tsx: upright plane (nose, windows, wings, engines, exit row, tail) with seat-shaped buttons;
+  the seat letters follow the backend (A C D F in First and Business, A to F in the others); unsold seats are faded and not clickable.
+- seat-segment.tsx: passes the cabin class to the map.
+- Lint and type checks on a separate copy of the frontend, plus a rendered preview on desktop and phone.
+
+What I did myself:
+- Pasted the code and tested picking, saving and changing seats on Economy and Business flights.
+
+================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (HTL-01)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A separate cover photo for the hotel that still counts within the 5 photos.
+
+What the AI produced:
+- Hotel profile page: a Cover section (big preview, its own upload) and a Gallery with "Make cover" and "Remove" on each photo.
+- The cover is the first photo (what search cards and the hotel page already show), so it saves the photo order with the
+  existing PATCH /hotels/:id. No backend change.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested uploading a cover, making a gallery photo the cover, removing photos and the 5-photo limit.
+
+================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (home page)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Keep the globe's look but make it interactive: city labels, details on hover, click a city to select it
+  (in sync with the list), highlight the selected route, drag in any direction and zoom.
+
+What the AI produced:
+- components/globe.tsx: city labels that follow the globe (same maths as cobe), hover card, click to select,
+  selected route and marker in gold, drag to spin and tilt, +/- and pinch zoom, "reduce motion" respected.
+- where-we-fly.tsx: the list and the globe share the selected city.
+- Lint and type checks on a separate copy of the frontend, plus a browser test (hover, click, zoom, drag).
+
+What I did myself:
+- Pasted the code and tested selecting cities on the globe and in the list, dragging and zooming.
+
+================================================
+Date: 2026-12-10
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-11, GEN-06)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make the dates and times on the flight details card clearer.
+
+What the AI produced:
+- flights/[id]/page.tsx: FlightSummary with the airline code, a full date, local departure and arrival times,
+  airport and city names, the time difference between the two cities, and +1 for next-day arrivals.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested flights in different time zones, including one that lands the next day.
+
+================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (dark mode)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A dark mode for the whole app with a switch, remembered in the browser. The site starts light.
+
+What the AI produced:
+- components/theme-toggle.tsx: moon/sun button in the navbar; the choice is saved in the browser.
+- layout.tsx: a small script that applies the saved choice before the page shows (no white flash).
+- globals.css: dark colours in one place (grey scales and light tints swapped, plus fixes for white cards,
+  cream backgrounds and dark text), so every page follows without editing each page.
+- Lint, type and CSS checks on a separate copy of the frontend, plus a rendered light/dark comparison.
+
+What I did myself:
+- Pasted the code and tested switching, reloading, and the main pages in both modes.
+
+================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-01)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A show/hide button on password fields, and our own tab icon instead of the Next.js logo.
+
+What the AI produced:
+- components/ui/input.tsx: every password field gets an eye button (login, sign up, change/reset password, deactivate).
+- app/icon.svg: compass star in gold on green; removed the default favicon.ico.
+- Page names in the browser tab ("Flights · Travel Platform") with a title template and small layout files per section.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code, ran the commands and tested the eye button and the tab names and icon.
+
+================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-02, FLT-03, HTL-09)
+Tool: Claude (AI assistant)
+
+What I asked:
+- The airline and hotel moderator pages should use the same new dropdowns and calendar as the rest of the app.
+
+What the AI produced:
+- components/ui/time-field.tsx: themed hour/minute menus (TimeField) and calendar + time (DateTimeField).
+- input.tsx: every type="time" and type="datetime-local" field uses them (new flight, edit flight, activity time).
+- airport-select.tsx: uses the themed airport list of the flight search.
+- Hotel policies: check-in and check-out times use the time menus.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested creating and editing a flight, the hotel policies times and an activity time.
+
+================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-11, HTL-11)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make the Flights and Hotels pages look like the Explore page.
+
+What the AI produced:
+- components/search-hero.tsx: green photo header with the search card on top, and city photo cards that fill the form.
+- Flights and Hotels pages: the new header, "Popular" city cards before a search, and a "Your search" line with Sort by.
+- flight-search-form.tsx: a Swap airports button; passengers, cabin and price folded under one line.
+- Lint and type checks on a separate copy of the frontend.
+- Flights: a sort direction button (↑ lowest/shortest/earliest first, ↓ the opposite) using the backend's sortOrder.
+
+What I did myself:
+- Pasted the code and tested searching flights and hotels, the city cards, swapping and the home booking bar.
+
+================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (ITN-01 to ITN-20)
+Tool: Claude (AI assistant)
+
+What I asked:
+- The itinerary page had too many buttons and too much scrolling; make it easier to follow.
+
+What the AI produced:
+- Itinerary page: photo header with the trip, Make public/private, Download PDF and a ⋯ menu (edit, delete);
+  tabs Plan | Budget | Bookings | Find flights & hotels.
+- days-section.tsx: a list of days on the left and one day at a time on the right.
+- Activities as short rows (time, photo, cost) with photos opening on demand; Spending and Transport side by side.
+- components/ui/row-menu.tsx: a ⋯ menu so Edit/Delete are no longer a row of buttons everywhere.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested days, activities, photos, spending, transport, visibility, edit, delete and all tabs.
+
+================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (BLG-02, BLG-08, BLG-09, FLT-25, HTL-20)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A blog page in the same style as the other pages, booking lists as boarding passes, loading placeholders
+  instead of spinners, and our own "Page not found" page.
+
+What the AI produced:
+- Blog page: green photo header with My posts / Write a post, search card with popular tags, posts as photo cards
+  (city photo from the post's tags) with the newest post shown big (components/blog/story-card.tsx).
+- My bookings: flight bookings as small boarding passes (booking-card.tsx) and hotel reservations with a city photo.
+- components/ui/skeleton.tsx: grey card placeholders while flights, hotels, bookings and posts load.
+- app/not-found.tsx: themed 404 page with links back to Home, Flights, Hotels and Explore.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the blog (search, tags, posts), both booking lists, loading and a wrong address.
+
+================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: Code quality (lint)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Fix the lint error "Calling setState synchronously within an effect" before the pull request.
+
+What the AI produced:
+- dashboard/airline/profile/page.tsx: the logo preview is computed with useMemo and freed in a cleanup effect,
+  instead of being set with setState inside an effect. Same behaviour.
+
+What I did myself:
+- Ran npm run lint and npm run build, applied the fix and checked the logo preview.
+
 ================================================

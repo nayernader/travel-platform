@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
-import { Alert, Badge, Button, Card, ConfirmDialog, Input, Textarea } from "@/components/ui";
+import { Alert, Badge, Button, Card, ConfirmDialog, FileDrop, Input, Textarea } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
 import {
   IMAGE_TYPES, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_TAG_LENGTH, MAX_TAGS,
@@ -162,8 +162,8 @@ export function PostForm({ initial, onSaved }: { initial?: OwnPost; onSaved: (po
             </div>
           )}
           {images.length + files.length < MAX_IMAGES && (
-            <input type="file" accept="image/jpeg,image/png" multiple className="mt-2 block w-full text-sm text-slate-600"
-              onChange={(e) => { pickFiles(e.target.files); e.target.value = ""; }} />
+                        <FileDrop className="mt-2" multiple onFiles={pickFiles}
+              hint={`JPG or PNG · up to 5 MB · ${MAX_IMAGES - images.length - files.length} of ${MAX_IMAGES} left`} />
           )}
           {fieldErrors.images && <p className="mt-1 text-xs text-red-600">{fieldErrors.images}</p>}
           {files.length > 0 && (

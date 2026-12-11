@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { BookingCard } from "@/components/flights/booking-card";
 import { useZoneOf } from "@/components/flights/use-zone-of";
 import { FormErrors } from "@/components/form-errors";
-import { Button, ButtonLink, EmptyState, LoadingState, Pagination } from "@/components/ui";
+import { Button, ButtonLink, CardsSkeleton, EmptyState, LoadingState, Pagination } from "@/components/ui";
 import { useApi } from "@/lib/use-api";
 import { BOOKING_GROUPS, parseGroup, type BookingGroup, type BookingList } from "@/lib/types-flights";
 
@@ -46,7 +46,7 @@ function BookingsContent() {
         ))}
       </div>
 
-      {loading && <LoadingState label="Loading your bookings..." />}
+      {loading && <CardsSkeleton count={3} label="Loading your bookings" />}
       {errors && <FormErrors messages={errors} />}
 
       {data && !loading && !errors && (

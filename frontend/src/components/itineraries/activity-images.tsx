@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
-import { Button, ConfirmDialog, Input, LoadingState } from "@/components/ui";
+import { Button, ConfirmDialog, FileDrop, LoadingState } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
 import type { Activity } from "@/lib/types-itineraries";
+
 
 const MAX_IMAGES = 5;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -34,9 +35,8 @@ export function ActivityImages({ activity, onChanged }: Props) {
     }
   }
 
-  function upload(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files ?? []);
-    e.target.value = ""; // so the same file can be picked again
+    function upload(list: FileList) {
+    const files = Array.from(list);
     if (!files.length) return;
 
     if (activity.images.length + files.length > MAX_IMAGES)
@@ -69,8 +69,8 @@ export function ActivityImages({ activity, onChanged }: Props) {
 
       {busy && <LoadingState />}
       {activity.images.length < MAX_IMAGES && (
-        <Input label={`Add photos (${activity.images.length} of ${MAX_IMAGES})`} type="file"
-          accept="image/jpeg,image/png" multiple disabled={busy} onChange={upload} />
+                <FileDrop multiple disabled={busy} onFiles={upload}
+          hint={`JPG or PNG · up to 5 MB · ${MAX_IMAGES - activity.images.length} of ${MAX_IMAGES} left`} />
       )}
 
       <ConfirmDialog

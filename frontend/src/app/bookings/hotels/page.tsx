@@ -4,7 +4,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FormErrors } from "@/components/form-errors";
-import { Card, EmptyState, LoadingState, Pagination, StatusBadge } from "@/components/ui";
+import { CardsSkeleton, EmptyState, LoadingState, Pagination, StatusBadge } from "@/components/ui";
+import { CityPhoto } from "@/components/itineraries/city-photo";
+import { findPlace } from "@/components/bookings/trip-hero";
 import { buttonClasses } from "@/components/ui/button";
 import { formatDate, formatMoney } from "@/lib/format";
 import {
@@ -57,7 +59,7 @@ function MyHotelBookingsContent() {
         ))}
       </div>
 
-      {loading && <LoadingState label="Loading hotel reservations..." />}
+      {loading && <CardsSkeleton count={3} label="Loading hotel reservations" />}
       {errors && <FormErrors messages={errors} />}
 
       {data && !loading && !errors && !data.items.length && (
@@ -85,25 +87,31 @@ function MyHotelBookingsContent() {
             0
           );
           return (
-            <Link key={b._id} href={`/bookings/hotels/${b._id}`} className="block">
-              <Card className="flex flex-wrap items-center justify-between gap-4 hover:border-brand-300 transition">
-                <div className="space-y-1">
-                  <p className="font-medium text-night-900">
-                    {b.hotel?.name ?? "Hotel"}, {b.hotel?.city ?? ""}
-                  </p>
-                  <p className="text-sm text-slate-600">
-                    {b.reference ?? "No reference yet"} · {formatDate(b.checkIn)} to{" "}
-                    {formatDate(b.checkOut)} · {b.rooms.length} room{b.rooms.length === 1 ? "" : "s"} ·{" "}
-                    {guestCount} guest{guestCount === 1 ? "" : "s"}
-                  </p>
+            <Link key={b._id} href={`/bookings/hotels/${b._id}`}
+              className="cursor-hotel group flex overflow-hidden rounded-2xl border border-accent-300 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+              <div className="relative hidden w-36 shrink-0 sm:block">
+                <CityPhoto cityId={findPlace(b.hotel?.city)?.cityId} className="transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <div className="min-w-0 flex-1 p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-600">
+                  {b.reference ?? "No reference yet"}
+                </p>
+                <p className="mt-1 truncate font-display text-2xl font-semibold text-night-900">{b.hotel?.name ?? "Hotel"}</p>
+                <p className="text-sm text-slate-600">
+                  {findPlace(b.hotel?.city)?.city ?? b.hotel?.city ?? ""} · {formatDate(b.checkIn)} → {formatDate(b.checkOut)} ·{" "}
+                  {b.rooms.length} room{b.rooms.length === 1 ? "" : "s"} · {guestCount} guest{guestCount === 1 ? "" : "s"}
+                </p>
+              </div>
+              <div className="flex w-36 shrink-0 flex-col justify-between border-l-2 border-dashed border-accent-300 bg-brand-600 p-4 text-cream">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-300">Total</p>
+                  <p className="font-display text-xl">{formatMoney(b.totalPrice, b.currency)}</p>
                 </div>
-                <div className="text-right">
+                <div className="mt-2 flex items-center justify-between gap-2">
                   <StatusBadge status={b.status} />
-                  <p className="mt-1 font-semibold text-night-900">
-                    {formatMoney(b.totalPrice, b.currency)}
-                  </p>
+                  <span className="text-xs underline">Open →</span>
                 </div>
-              </Card>
+              </div>
             </Link>
           );
         })}

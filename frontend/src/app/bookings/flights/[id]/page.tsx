@@ -2,15 +2,17 @@
 
 import { Suspense, useState } from "react";
 import { useParams } from "next/navigation";
+import { TripHero, findPlace } from "@/components/bookings/trip-hero";
+import { BoardingPass } from "@/components/flights/boarding-pass";
 import { CancelBooking } from "@/components/flights/cancel-booking";
 import { ChangeBooking, ChangeBookingButton } from "@/components/flights/change-booking";
 import { TYPE_LABEL } from "@/components/flights/passenger-fields";
 import { useZoneOf } from "@/components/flights/use-zone-of";
 import { FormErrors } from "@/components/form-errors";
-import { Alert, ButtonLink, Card, CardTitle, EmptyState, LoadingState, StatusBadge } from "@/components/ui";
+import { Alert, ButtonLink, Card, CardTitle, EmptyState, LoadingState } from "@/components/ui";
 import { buttonClasses } from "@/components/ui/button";
 import type { SeatsResponse } from "@/lib/types-flights";
-import { formatDateTime, formatLocalTime, formatMoney } from "@/lib/format";
+import { formatDateTime, formatMoney } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 import { RefundStatus } from "@/components/payments/refund-status";
 import {
@@ -44,20 +46,49 @@ function DetailsContent() {
   const canSeat =
   (b.status === "PENDING_PAYMENT" && holdActive) || (b.status === "CONFIRMED" && !b.pendingChange && !hasDeparted(b, now));
 
+  const first = b.segments[0]?.flight;
+  const destination = first?.arrivalAirport ?? "";
+  const cityName = findPlace(destination)?.city ?? destination;
+  const going = canDownload;
+  const assignments = seatsData.data?.assignments ?? [];
+
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-8">
       <div>
         <ButtonLink href="/bookings/flights" variant="ghost" size="sm">← Back to my bookings</ButtonLink>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-5 shadow-sm sm:p-6">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Flight booking</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold text-night-900 sm:text-3xl">{b.reference ?? "Booking details"}</h1>
-          <p className="mt-1 text-sm text-slate-500">Your itinerary, passengers and booking options.</p>
+      <TripHero
+        eyebrow={going ? "Booking confirmed" : "Flight booking"}
+        title={going ? <>You&apos;re going to <em className="text-accent-300">{cityName}</em></> : <>Flight to {cityName}</>}
+        subtitle={`${b.segments.length > 1 ? "Round trip" : "One way"} · ${b.passengers.length} passenger${b.passengers.length === 1 ? "" : "s"} · ${formatMoney(b.totalPrice, b.currency)}`}
+        reference={b.reference}
+        status={b.status}
+        place={destination}
+      />
+
+      {(canDownload || canChange(b, now) || canSeat) && (
+        <div className="flex flex-wrap items-center gap-3">
+          {canDownload && (
+            <a href={`/api/flight-bookings/${b._id}/e-ticket`} className={buttonClasses("primary", "md", "")}>
+              Download e-ticket
+            </a>
+          )}
+          {canSeat && (
+            <ButtonLink href={`/bookings/flights/${b._id}/seats`} variant="outline">
+              {assignments.length ? "Change seats" : "Choose seats"}
+            </ButtonLink>
+          )}
+          <ChangeBookingButton booking={b} now={now} />
         </div>
-        <StatusBadge status={b.status} />
-      </div>
+      )}
+
+      <ChangeBooking
+        booking={b}
+        now={now}
+        zoneOf={zoneOf}
+        onChanged={(r) => { setChanged(r); reload(); }}
+      />
 
       {b.status === "PENDING_PAYMENT" && holdActive && (
         <Alert tone="info" title="Payment pending">
@@ -122,38 +153,25 @@ function DetailsContent() {
         <RefundStatus type="flight" id={bookingId} />
       )}
 
-      <Card className="!rounded-2xl !p-5 sm:!p-6">
-        <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Your itinerary</p>
-            <CardTitle>Flight segments</CardTitle>
-          </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{b.segments.length} segment{b.segments.length === 1 ? "" : "s"}</span>
+      <section className="space-y-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Your itinerary</p>
+          <h2 className="font-display text-2xl font-semibold text-night-900">
+            {b.segments.length === 1 ? "Your flight" : "Your flights"}
+          </h2>
         </div>
-        <div className="space-y-3">
-          {b.segments.map((s, i) => (
-            <div key={s.flight._id + i} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-sm">
-              <p className="font-medium">
-                {i === 0 ? "Outbound" : "Return"} · {s.flight.flightNumber} · {s.flight.departureAirport} to {s.flight.arrivalAirport}
-              </p>
-              <p className="text-slate-600">
-                Departs {formatLocalTime(s.flight.departureTimeUtc, zoneOf(s.flight.departureAirport))}
-              </p>
-              <p className="text-slate-600">
-                Arrives {formatLocalTime(s.flight.arrivalTimeUtc, zoneOf(s.flight.arrivalAirport))}
-              </p>
-              <p className="text-slate-600">Cabin: {s.cabinClass}</p>
-              {seatsData.data?.assignments
-                .filter((a) => a.flightId === s.flight._id)
-                .map((a) => (
-                    <p key={a.passengerIndex} className="text-slate-600">
-                    Seat {a.seatNumber}: {a.passengerName ?? `Passenger ${a.passengerIndex + 1}`}
-                    </p>
-                ))}
-            </div>
-          ))}
-        </div>
-      </Card>
+        {b.segments.map((s, i) => (
+          <BoardingPass
+            key={s.flight._id + i}
+            label={i === 0 ? "Outbound" : "Return"}
+            segment={s}
+            seats={assignments.filter((a) => a.flightId === s.flight._id)}
+            reference={b.reference}
+            zoneOf={zoneOf}
+            passengers={b.passengers.length}
+          />
+        ))}
+      </section>
 
       <Card className="!rounded-2xl !p-5 sm:!p-6">
         <div className="mb-4 border-b border-slate-100 pb-4">
@@ -179,29 +197,6 @@ function DetailsContent() {
           <p className="font-display text-2xl font-semibold text-brand-800">{formatMoney(b.totalPrice, b.currency)}</p>
         </div>
       </Card>
-
-      {(canDownload || canChange(b, now) || canSeat) && (
-        <div className="flex flex-wrap items-center gap-3">
-          {canDownload && (
-            <a href={`/api/flight-bookings/${b._id}/e-ticket`} className={buttonClasses("primary", "md", "")}>
-              Download e-ticket
-            </a>
-          )}
-          <ChangeBookingButton booking={b} now={now} />
-          {canSeat && (
-                <ButtonLink href={`/bookings/flights/${b._id}/seats`} variant="outline">
-                    {seatsData.data?.assignments.length ? "Change seats" : "Choose seats"}
-                </ButtonLink>
-                )}
-        </div>
-      )}
-
-      <ChangeBooking
-        booking={b}
-        now={now}
-        zoneOf={zoneOf}
-        onChanged={(r) => { setChanged(r); reload(); }}
-      />
 
       {canCancel && (
         <div className="border-t border-sand pt-4">
