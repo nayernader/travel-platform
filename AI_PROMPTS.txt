@@ -2301,3 +2301,23 @@ What I did myself:
 - Pasted the code and tested creating and editing a flight, the hotel policies times and an activity time.
 
 ================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-11, HTL-11)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make the Flights and Hotels pages look like the Explore page.
+
+What the AI produced:
+- components/search-hero.tsx: green photo header with the search card on top, and city photo cards that fill the form.
+- Flights and Hotels pages: the new header, "Popular" city cards before a search, and a "Your search" line with Sort by.
+- flight-search-form.tsx: a Swap airports button; passengers, cabin and price folded under one line.
+- Lint and type checks on a separate copy of the frontend.
+- Flights: a sort direction button (↑ lowest/shortest/earliest first, ↓ the opposite) using the backend's sortOrder.
+
+What I did myself:
+- Pasted the code and tested searching flights and hotels, the city cards, swapping and the home booking bar.
+
+================================================

@@ -16,6 +16,10 @@ export function FlightSearchForm({
   const [q, setQ] = useState(initial);
   const [roundTrip, setRoundTrip] = useState(!!initial.returnDate);
   const [err, setErr] = useState<Record<string, string>>({});
+  // Passengers, cabin and price are folded away until needed (open if something there is already set)
+  const [more, setMore] = useState(
+    initial.adults !== 1 || initial.children > 0 || initial.infants > 0 || !!initial.cabin || !!initial.min || !!initial.max,
+  );
   const set = <K extends keyof FlightQuery>(k: K, v: FlightQuery[K]) => setQ((x) => ({ ...x, [k]: v }));
   const num = (v: string) => Math.max(0, Number(v) || 0);
 
@@ -33,19 +37,26 @@ export function FlightSearchForm({
     if (q.adults + q.children > 9) x.adults = "At most 9 seats per search.";
     if (q.min && q.max && Number(q.min) > Number(q.max)) x.max = "Minimum price cannot be greater than maximum price.";
     setErr(x);
+    if (x.adults || x.infants || x.max) setMore(true); // show the folded fields that have a problem
     if (Object.keys(x).length) return;
     onSearch({ ...q, returnDate: roundTrip ? q.returnDate : "", page: 1 });
   }
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      <div className="flex gap-2">
-        <Button type="button" variant={roundTrip ? "ghost" : undefined} onClick={() => setRoundTrip(false)}>
-          One way
-        </Button>
-        <Button type="button" variant={roundTrip ? undefined : "ghost"} onClick={() => setRoundTrip(true)}>
-          Round trip
-        </Button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-2">
+          <Button type="button" variant={roundTrip ? "ghost" : undefined} onClick={() => setRoundTrip(false)}>
+            One way
+          </Button>
+          <Button type="button" variant={roundTrip ? undefined : "ghost"} onClick={() => setRoundTrip(true)}>
+            Round trip
+          </Button>
+        </div>
+        <button type="button" onClick={() => setQ((x) => ({ ...x, from: x.to, to: x.from }))}
+          className="inline-flex items-center gap-1.5 rounded-full border border-accent-300 px-3 py-1.5 text-xs font-semibold text-accent-700 transition hover:bg-accent-50">
+          <span aria-hidden="true">⇄</span> Swap airports
+        </button>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -61,6 +72,16 @@ export function FlightSearchForm({
         )}
       </div>
 
+           <div>
+        <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more}
+          className="text-sm font-medium text-brand-700 hover:underline">
+          {more ? "▾" : "▸"} Passengers {q.adults + q.children + q.infants} · {q.cabin || "Any cabin"}
+          {q.min || q.max ? ` · ${q.min || "0"}–${q.max || "any"}` : " · Any price"}
+        </button>
+      </div>
+
+      {more && (
+      <>
       <div className="grid gap-4 sm:grid-cols-3">
         <Input label="Adults (12+)" type="number" min={1} value={q.adults} error={err.adults}
           onChange={(e) => set("adults", num(e.target.value))} />
@@ -82,8 +103,12 @@ export function FlightSearchForm({
         <Input label="Max price" type="number" min={0} value={q.max} error={err.max}
           onChange={(e) => set("max", e.target.value)} />
       </div>
+      </>
+      )}
 
-      <Button type="submit">Search flights</Button>
+          <div className="flex justify-end border-t border-slate-100 pt-4">
+        <Button type="submit">Search flights</Button>
+      </div>
     </form>
   );
 }
