@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CitySelect } from "@/components/reference/city-select";
 import { CountrySelect } from "@/components/reference/country-select";
-import { Button, Input, Select } from "@/components/ui";
+import { Button, DateField, Input, Select, todayISO } from "@/components/ui";
 import type { HotelQuery } from "@/lib/types-hotels";
 
 /** HTL-11, HTL-12 hotel search form. Validates for comfort only (GEN-13). */
@@ -121,20 +121,20 @@ export function HotelSearchForm({
           />
         )}
 
-        <Input
+        <DateField
           label="Check-in date"
-          type="date"
           value={q.checkIn}
           error={err.checkIn}
-          onChange={(e) => set("checkIn", e.target.value)}
+          min={todayISO()}
+          onChange={(v) => set("checkIn", v)}
         />
 
-        <Input
+        <DateField
           label="Check-out date"
-          type="date"
           value={q.checkOut}
           error={err.checkOut}
-          onChange={(e) => set("checkOut", e.target.value)}
+          min={q.checkIn || todayISO()}
+          onChange={(v) => set("checkOut", v)}
         />
       </div>
 

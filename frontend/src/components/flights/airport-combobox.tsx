@@ -66,23 +66,39 @@ export function AirportCombobox({
         onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
       />
       {open && (
-        <div className="absolute left-0 right-0 z-20 mt-1 max-h-60 overflow-auto rounded-lg border border-sand bg-white shadow-lg">
+        <div className="absolute left-0 right-0 z-20 mt-1 max-h-72 overflow-auto rounded-xl border border-accent-300 bg-cream p-1.5 shadow-2xl shadow-night-900/20">
           {filtered.length === 0 ? (
             <p className="px-3 py-2 text-sm text-slate-600">No airports found. Try a different code, city or name.</p>
           ) : (
-            filtered.map((a) => (
-              <button
-                key={airportCode(a)}
-                type="button"
-                className="block w-full px-3 py-2 text-left text-sm hover:bg-black/5"
-                onClick={() => {
-                  onChange(airportCode(a), a);
-                  setOpen(false);
-                }}
-              >
-                {airportLabel(a)}
-              </button>
-            ))
+            filtered.map((a) => {
+              const code = airportCode(a);
+              const isSelected = code === value.toUpperCase();
+              const city = (a.city ?? a.cityId ?? "").replace(/_/g, " ");
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${
+                    isSelected ? "bg-brand-600 text-cream" : "text-night-900 hover:bg-sand"
+                  }`}
+                  onClick={() => {
+                    onChange(code, a);
+                    setOpen(false);
+                  }}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+                    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+                    className={`shrink-0 ${isSelected ? "text-accent-300" : "text-accent-600"}`}>
+                    <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                  <span className={`w-10 shrink-0 font-semibold tracking-wide ${isSelected ? "" : "text-brand-700"}`}>{code}</span>
+                  <span className="min-w-0 flex-1 truncate">{a.name ?? "Airport"}</span>
+                  {city && (
+                    <span className={`shrink-0 text-xs capitalize ${isSelected ? "text-accent-300" : "text-accent-700"}`}>{city}</span>
+                  )}
+                </button>
+              );
+            })
           )}
         </div>
       )}

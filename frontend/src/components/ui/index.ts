@@ -4,6 +4,7 @@ export { Badge, StatusBadge } from "./badge";
 export { Button, ButtonLink, buttonClasses } from "./button";
 export { Card, CardTitle } from "./card";
 export { ConfirmDialog } from "./confirm-dialog";
+export { DateField, todayISO } from "./date-field";
 export { EmptyState } from "./empty-state";
 export { Checkbox, Input, Select, Textarea } from "./input";
 export { PageContainer, PageHeader } from "./page-header";

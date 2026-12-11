@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { DateField } from "./date-field";
 
 const FIELD =
   "mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm " +
@@ -24,6 +25,22 @@ function FieldFooter({ id, hint, error }: { id: string; hint?: string; error?: s
 export function Input({ label, hint, error, id, className = "", ...props }: FieldProps & React.InputHTMLAttributes<HTMLInputElement>) {
   const autoId = useId();
   const fieldId = id ?? autoId;
+
+  // Every date field in the app uses our themed calendar instead of the browser's (same props, same onChange)
+  if (props.type === "date") {
+    const { value, defaultValue, onChange, min, max, name, required, disabled, placeholder } = props;
+    return (
+      <DateField label={label} hint={hint} error={error} className={className}
+        value={value === undefined ? undefined : String(value)}
+        defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
+        min={min === undefined ? undefined : String(min)} max={max === undefined ? undefined : String(max)}
+        name={name} required={required} disabled={disabled} placeholder={placeholder}
+        onChange={(v) =>
+          onChange?.({ target: { value: v, name }, currentTarget: { value: v, name } } as unknown as React.ChangeEvent<HTMLInputElement>)
+        } />
+    );
+  }
+
   return (
     <div className={className}>
       <label htmlFor={fieldId} className="block text-sm font-medium text-slate-700">{label}</label>

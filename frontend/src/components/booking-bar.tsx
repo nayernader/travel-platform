@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { DateField, todayISO } from "@/components/ui";
 import { DESTINATIONS } from "@/lib/destinations";
 
 export type BookingMode = "stay" | "fly";
@@ -8,6 +9,7 @@ export type BookingMode = "stay" | "fly";
 const cell = "flex flex-col gap-1 border-stone-200 px-5 py-3 text-left md:border-r";
 const lab = "text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-500";
 const input = "w-full bg-transparent font-display text-xl text-night-900 focus:outline-none [color-scheme:light]";
+const dateButton = `${input} flex items-center justify-between text-left`;
 
 /**
  * Hotel-style booking bar. It only builds the URL; the results pages read it:
@@ -40,11 +42,11 @@ export function BookingBar({ mode }: { mode: BookingMode }) {
           </label>
           <label className={cell}>
             <span className={lab}>Arrival</span>
-            <input name="checkIn" type="date" required className={input} />
+            <DateField name="checkIn" required min={todayISO()} buttonClassName={dateButton} />
           </label>
           <label className={cell}>
             <span className={lab}>Departure</span>
-            <input name="checkOut" type="date" required className={input} />
+            <DateField name="checkOut" required min={todayISO()} buttonClassName={dateButton} />
           </label>
           <label className={cell}>
             <span className={lab}>Guests</span>
@@ -67,7 +69,7 @@ export function BookingBar({ mode }: { mode: BookingMode }) {
           </label>
           <label className={cell}>
             <span className={lab}>Departure</span>
-            <input name="date" type="date" required className={input} />
+            <DateField name="date" required min={todayISO()} buttonClassName={dateButton} />
           </label>
           <label className={cell}>
             <span className={lab}>Passengers</span>

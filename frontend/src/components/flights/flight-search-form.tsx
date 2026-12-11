@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Input, Select } from "@/components/ui";
+import { Button, DateField, Input, Select, todayISO } from "@/components/ui";
 import { AirportCombobox } from "@/components/flights/airport-combobox";
 import { CABINS, type FlightQuery } from "@/lib/types-flights";
 
@@ -53,11 +53,11 @@ export function FlightSearchForm({
           onChange={(c) => set("from", c)} />
         <AirportCombobox label="To" value={q.to} error={err.to} excludeCode={q.from}
           onChange={(c) => set("to", c)} />
-        <Input label="Departure date" type="date" value={q.date} error={err.date}
-          onChange={(e) => set("date", e.target.value)} />
+        <DateField label="Departure date" value={q.date} error={err.date} min={todayISO()}
+          onChange={(v) => set("date", v)} />
         {roundTrip && (
-          <Input label="Return date" type="date" value={q.returnDate} error={err.returnDate}
-            onChange={(e) => set("returnDate", e.target.value)} />
+          <DateField label="Return date" value={q.returnDate} error={err.returnDate} min={q.date || todayISO()}
+            onChange={(v) => set("returnDate", v)} />
         )}
       </div>
 

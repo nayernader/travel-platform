@@ -2099,3 +2099,25 @@ What I did myself:
 - Pasted the code and tested the seat step, flight and hotel checkout, and going back to the seats.
 
 ================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-01)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Use the themed calendar for every date field in the app, including the passenger date of birth,
+  and make it easy to change the month and year.
+
+What the AI produced:
+- components/ui/date-field.tsx: themed calendar with Month and Year menus, min/max limits, hint and disabled.
+- components/ui/input.tsx: every type="date" field now shows the themed calendar.
+- booking-bar.tsx, flight-search-form.tsx, hotel-search-form.tsx: past dates blocked with todayISO().
+- Themed dropdowns and airport list (globals.css, airport-combobox.tsx).
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the date of birth, search forms, booking bar, change booking and dashboard calendars.
+
+================================================
