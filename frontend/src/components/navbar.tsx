@@ -7,6 +7,7 @@ import { useAuth } from "@/context/auth-context";
 import type { Role } from "@/lib/types";
 import { Logo } from "./logo";
 import { NotificationsBell } from "./notifications-bell";
+import { ThemeToggle } from "./theme-toggle";
 
 interface NavLink {
   href: string;
@@ -94,6 +95,7 @@ export function Navbar() {
           <div className="flex items-center gap-1">
             {/* GEN-01: unread notifications (only when logged in) */}
             <NotificationsBell transparent={transparent} />
+            <ThemeToggle transparent={transparent} />
             <div className="hidden items-center gap-2 lg:flex">{account}</div>
 
             <button className={`rounded-lg p-2 lg:hidden ${transparent ? "text-white" : "text-slate-800"}`} aria-label="Menu"

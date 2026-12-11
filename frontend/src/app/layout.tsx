@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { VerifyEmailBar } from "@/components/account/verify-email-banner";
 import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { Navbar } from "@/components/navbar";
+import { THEME_SCRIPT } from "@/components/theme-toggle";
 import { LoadingState } from "@/components/ui";
 import { AuthProvider } from "@/context/auth-context";
 import "./globals.css";
@@ -34,7 +35,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} h-full antialiased`}>
+    // suppressHydrationWarning: the theme script adds the "dark" class before React starts
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} h-full antialiased`}>
+      <head>
+        {/* Dark mode: starts light; turns dark before the first paint if the user picked it (no flash) */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       {/* suppressHydrationWarning: browser extensions (e.g. Grammarly) add attributes to <body> */}
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <AuthProvider>

@@ -2241,3 +2241,24 @@ What I did myself:
 - Pasted the code and tested flights in different time zones, including one that lands the next day.
 
 ================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (dark mode)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A dark mode for the whole app with a switch, remembered in the browser. The site starts light.
+
+What the AI produced:
+- components/theme-toggle.tsx: moon/sun button in the navbar; the choice is saved in the browser.
+- layout.tsx: a small script that applies the saved choice before the page shows (no white flash).
+- globals.css: dark colours in one place (grey scales and light tints swapped, plus fixes for white cards,
+  cream backgrounds and dark text), so every page follows without editing each page.
+- Lint, type and CSS checks on a separate copy of the frontend, plus a rendered light/dark comparison.
+
+What I did myself:
+- Pasted the code and tested switching, reloading, and the main pages in both modes.
+
+================================================
