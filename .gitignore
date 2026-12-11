@@ -150,3 +150,6 @@ vite.config.ts.timestamp-*
 
 backend/uploads/*
 !backend/uploads/.gitkeep
+backend/seed-assets/test-files/big.jpg
+
+.env.backup
