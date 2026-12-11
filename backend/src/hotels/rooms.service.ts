@@ -39,6 +39,12 @@ export class RoomsService {
     public readonly hotels: HotelsService,
   ) {}
 
+  /** Dashboard list: every room of the moderator's hotel, including inactive ones. */
+  async list(user: UserDocument, hotelId: string) {
+    this.hotels.assertManages(user, hotelId);
+    return this.model.find({ hotel: hotelId }).sort({ roomNumber: 1 });
+  }
+
   async create(
     user: UserDocument,
     hotelId: string,

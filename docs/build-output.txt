@@ -1,0 +1,112 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 130ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  · instantInsights
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1576ms
+  Running TypeScript ...
+  Finished TypeScript in 1463ms ...
+  Collecting page data using 19 workers ...
+  Generating static pages using 19 workers (0/84) ...
+  Generating static pages using 19 workers (21/84) 
+  Generating static pages using 19 workers (42/84) 
+  Generating static pages using 19 workers (63/84) 
+✓ Generating static pages using 19 workers (84/84) in 2.2s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /admin/accounts
+├ ○ /admin/analytics
+├ ○ /admin/audit-logs
+├ ○ /admin/bookings
+├ ○ /admin/bookings/flights
+├ ○ /admin/moderators
+├ ○ /admin/providers
+├ ○ /admin/reports
+├   /authors/[id]
+│ ├ ◐ /authors/[id]
+│ ├ ○ /authors/6b1c197a552e4b870df1fc9d
+│ ├ ○ /authors/6b1c197a552e4b870df1fc9a
+│ └ ◐ [+8 more paths]
+├ ○ /blog
+├   /blog/[id]
+│ ├ ◐ /blog/[id]
+│ ├ ○ /blog/6b1c19a3552e4b870df1ffe4
+│ ├ ○ /blog/6b1c199e552e4b870df1ffb0
+│ └ ◐ [+8 more paths]
+├   /blog/[id]/edit
+│ └ ◐ /blog/[id]/edit
+├ ○ /blog/mine
+├ ○ /blog/new
+├ ○ /bookings
+├ ○ /bookings/flights
+├   /bookings/flights/[id]
+│ └ ◐ /bookings/flights/[id]
+├   /bookings/flights/[id]/seats
+│ └ ◐ /bookings/flights/[id]/seats
+├ ○ /bookings/hotels
+├   /bookings/hotels/[id]
+│ └ ◐ /bookings/hotels/[id]
+├ ○ /change-password
+├   /checkout/[type]/[id]
+│ └ ◐ /checkout/[type]/[id]
+├ ○ /dashboard/airline
+├   /dashboard/airline/flights/[id]
+│ └ ◐ /dashboard/airline/flights/[id]
+├   /dashboard/airline/flights/[id]/bookings
+│ └ ◐ /dashboard/airline/flights/[id]/bookings
+├ ○ /dashboard/airline/new-flight
+├ ○ /dashboard/airline/policies
+├ ○ /dashboard/airline/profile
+├ ○ /dashboard/hotel
+├ ○ /dashboard/hotel/calendar
+├ ○ /dashboard/hotel/policies
+├ ○ /dashboard/hotel/profile
+├ ○ /dashboard/hotel/reviews
+├ ○ /dashboard/hotel/rooms
+├   /dashboard/hotel/rooms/[id]
+│ └ ◐ /dashboard/hotel/rooms/[id]
+├ ○ /dashboard/hotel/rooms/new
+├ ○ /explore
+├   /explore/[id]
+│ ├ ◐ /explore/[id]
+│ ├ ○ /explore/6b1c199d552e4b870df1ffa8
+│ ├ ○ /explore/6b1c199d552e4b870df1ff9f
+│ └ ◐ [+2 more paths]
+├ ○ /favourites
+├ ○ /flights
+├   /flights/[id]
+│ └ ◐ /flights/[id]
+├ ○ /flights/book
+├ ○ /forgot-password
+├ ○ /hotels
+├   /hotels/[id]
+│ └ ◐ /hotels/[id]
+├ ○ /hotels/book
+├ ○ /icon.svg
+├ ○ /itineraries
+├   /itineraries/[id]
+│ └ ◐ /itineraries/[id]
+├ ○ /itineraries/new
+├ ○ /login
+├ ○ /notifications
+├ ○ /profile
+├ ○ /register
+├ ○ /reset-password
+└ ○ /verify-email
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+

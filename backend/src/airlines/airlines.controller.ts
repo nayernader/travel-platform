@@ -1,5 +1,20 @@
-import { Body, Controller, Get, Param, Patch, Post, Put } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Put,
+  Query,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { unlinkSync } from 'fs';
 
 import { AirlinesService } from './airlines.service';
 import { CreateAirlineDto, UpdateAirlineDto } from './dto/create-airline.dto';
@@ -10,11 +25,23 @@ import { Auth } from '../auth/decorators/auth.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { Role } from '../common/enums/role.enum';
 import type { UserDocument } from '../users/schemas/user.schema';
+import { imageUploadOptions } from '../uploads/image-upload.options';
 
 @ApiTags('Airlines')
 @Controller('airlines')
 export class AirlinesController {
   constructor(private readonly airlines: AirlinesService) {}
+
+  @Auth(Role.ADMIN, Role.AIRLINE_MODERATOR)
+  @Get(':id/flights')
+  @ApiOperation({ summary: "List my airline's flights, 10 per page (FLT-30)" })
+  listFlights(
+    @CurrentUser() user: UserDocument,
+    @Param('id') id: string,
+    @Query('page') page?: string,
+  ) {
+    return this.airlines.listFlights(user, id, Number(page) || 1);
+  }
 
   @Auth(Role.ADMIN)
   @Post()
@@ -38,6 +65,33 @@ export class AirlinesController {
     @Body() dto: UpdateAirlineDto,
   ) {
     return this.airlines.update(user, id, dto);
+  }
+
+  @Auth(Role.ADMIN, Role.AIRLINE_MODERATOR)
+  @Post(':id/logo')
+  @ApiOperation({ summary: 'Upload an airline JPG or PNG logo (FLT-01, GEN-08)' })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ schema: { type: 'object', properties: { file: { type: 'string', format: 'binary' } } } })
+  @UseInterceptors(FileInterceptor('file', imageUploadOptions))
+  async uploadLogo(
+    @CurrentUser() user: UserDocument,
+    @Param('id') id: string,
+    @UploadedFile() file?: Express.Multer.File,
+  ) {
+    if (!file) throw new BadRequestException('No image received');
+    try {
+      return await this.airlines.updateLogo(user, id, file);
+    } catch (error) {
+      try { unlinkSync(file.path); } catch { /* already removed */ }
+      throw error;
+    }
+  }
+
+  @Auth(Role.ADMIN, Role.AIRLINE_MODERATOR)
+  @Delete(':id/logo')
+  @ApiOperation({ summary: 'Remove an airline logo (FLT-01)' })
+  removeLogo(@CurrentUser() user: UserDocument, @Param('id') id: string) {
+    return this.airlines.removeLogo(user, id);
   }
 
   @Auth(Role.AIRLINE_MODERATOR)

@@ -5,19 +5,44 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { isValidObjectId, Model } from 'mongoose';
+import { isValidObjectId, Model, Types } from 'mongoose';
 
 import { Airline, AirlineDocument } from './schemas/airline.schema';
 import { CreateAirlineDto, UpdateAirlineDto } from './dto/create-airline.dto';
 import { BaggagePolicyDto } from './dto/baggage-policy.dto';
 import { CancellationPolicyDto } from './dto/cancellation-policy.dto';
+import { Flight, FlightDocument } from '../flights/schemas/flight.schema';
+import { UploadsService } from '../uploads/uploads.service';
 
 import { Role } from '../common/enums/role.enum';
 import { UserDocument } from '../users/schemas/user.schema';
 
 @Injectable()
 export class AirlinesService {
-  constructor(@InjectModel(Airline.name) private model: Model<AirlineDocument>) {}
+  constructor(
+    @InjectModel(Airline.name) private model: Model<AirlineDocument>,
+    @InjectModel(Flight.name) private flightModel: Model<FlightDocument>,
+    private readonly uploads: UploadsService,
+  ) {}
+
+  /** Moderator's own airline flights, newest departure first, 10 per page. */
+  async listFlights(user: UserDocument, airlineId: string, page = 1) {
+    if (!isValidObjectId(airlineId)) throw new BadRequestException('Invalid airline id');
+    this.assertCanManage(user, airlineId);
+    const size = 10;
+    const p = Math.max(1, Math.floor(page) || 1);
+    const filter: any = { airline: new Types.ObjectId(airlineId) };
+    const [items, total] = await Promise.all([
+      this.flightModel
+        .find(filter)
+        .sort({ departureTimeUtc: -1 })
+        .skip((p - 1) * size)
+        .limit(size)
+        .lean(),
+      this.flightModel.countDocuments(filter),
+    ]);
+    return { items, total, page: p, pages: Math.max(1, Math.ceil(total / size)) };
+  }
 
   create(dto: CreateAirlineDto) {
     return this.model.create(dto); // duplicate code -> 409 from the global filter
@@ -48,6 +73,28 @@ export class AirlinesService {
     return airline;
   }
 
+  async updateLogo(user: UserDocument, id: string, file: Express.Multer.File) {
+    if (!isValidObjectId(id)) throw new BadRequestException('Invalid airline id');
+    this.assertCanManage(user, id);
+    const airline = await this.model.findById(id);
+    if (!airline) throw new NotFoundException('Airline not found');
+    const [logoUrl] = this.uploads.processImages([file]);
+    airline.logoUrl = logoUrl;
+    return airline.save();
+  }
+
+    async removeLogo(user: UserDocument, id: string) {
+    if (!isValidObjectId(id)) throw new BadRequestException('Invalid airline id');
+    this.assertCanManage(user, id);
+    const airline = await this.model.findByIdAndUpdate(
+      id,
+      { $unset: { logoUrl: 1 } },
+      { returnDocument: 'after' },
+    );
+    if (!airline) throw new NotFoundException('Airline not found');
+    return airline;
+  }
+  
   // ---------------- FLT-08: baggage policy ----------------
   async setBaggagePolicy(user: UserDocument, id: string, dto: BaggagePolicyDto) {
     this.assertCanManage(user, id);

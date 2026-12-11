@@ -72,6 +72,19 @@ export class RoomsController {
   }
 
   @Auth(Role.HOTEL_MODERATOR)
+  @Get()
+  @ApiOperation({
+    summary: 'List all rooms of my hotel (active and inactive)',
+    description: 'HTL-03, HTL-05, HTL-06 (dashboard list)',
+  })
+  list(
+    @CurrentUser() user: UserDocument,
+    @Param('hotelId') hotelId: string,
+  ) {
+    return this.rooms.list(user, hotelId);
+  }
+
+  @Auth(Role.HOTEL_MODERATOR)
   @Post()
   @ApiOperation({
     summary: 'Add a room to my hotel',

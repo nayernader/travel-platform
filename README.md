@@ -1,6 +1,6 @@
 # Travel Planning and Booking Platform
 
-Software Project I, Winter 2026. NestJS + MongoDB Atlas backend, Next.js frontend (Milestone 2).
+Software Project I, Winter 2026. NestJS + MongoDB Atlas backend (Milestone 1) and Next.js 16 frontend (Milestone 2).
 
 ## Milestone 1 status
 
@@ -8,6 +8,61 @@ Software Project I, Winter 2026. NestJS + MongoDB Atlas backend, Next.js fronten
 - Swagger UI: http://localhost:3001/api/docs (the backend is graded through Swagger UI)
 - 141 endpoints; every endpoint that changes data requires login, and roles and ownership are checked on the backend (see [Security](#security-gen-13)).
 - Unit tests: `npm test` (5 suites, 19 tests).
+
+## Milestone 2 status (frontend)
+
+- The Next.js 16 frontend (`frontend/`) covers every mandatory requirement on top of the Milestone 1 backend.
+- Platform currency: **EGP** (`PLATFORM_CURRENCY`); the official reference data plus **Luxor (LXR)** from the evaluation Seed List.
+- Bonus features we claim (tell the evaluator at the start):
+
+| Bonus | What to show |
+|---|---|
+| **BON-01** Admin analytics | Admin, Analytics: bookings and revenue per airline and hotel over a chosen period |
+| **BON-02** Favourites | Heart button on a hotel or a public itinerary, then Favourites in the navbar |
+| **BON-CHG** Change a flight booking (FLT-27) | My bookings, a confirmed flight, Change flight: pick another flight on the same route and cabin (seeded: NA403 CAI to LHR on D+6), pay or get refunded the difference |
+| **BON-MAIL** Real emails | Email verification, forgot password and admin password reset send real emails over SMTP |
+
+We do **not** claim the deployment bonus, so the evaluation runs locally.
+
+## Setup (frontend)
+
+1. The backend must be running (see below).
+2. ```
+   cd frontend
+   npm install
+   copy .env.example .env.local      # Mac/Linux: cp .env.example .env.local
+   ```
+   Fill in `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (Stripe **test** publishable key, `pk_test_...`).
+3. `npm run dev`, then open http://localhost:3000
+
+The browser only talks to Next.js on port 3000; `next.config.ts` forwards `/api` and `/uploads` to the backend on 3001, so the httpOnly login cookies work without CORS.
+
+## Rendering choices (REN)
+
+| Page | Rendering | Why |
+|---|---|---|
+| Published blog post `/blog/[id]`, author page `/authors/[id]`, public itinerary `/explore/[id]` | **Static / ISR.** A Server Component reads the public data on the server with `"use cache"` + `cacheLife` (`frontend/src/lib/public-data.ts`). `generateStaticParams` prerenders the newest posts, authors and itineraries at build time; any other id is rendered on its first visit and cached. The cache is refreshed in the background every 60 seconds. | Public content, the same for every visitor and rarely changed: fast first load, full HTML for search engines, no login needed |
+| Flight and hotel search, private itineraries, my bookings, checkout, notifications, moderator and admin dashboards | **Dynamic, per user.** Only a static page shell is built; the data is loaded per request in the browser with the user's login cookie and is never cached or shared | Depends on who is logged in, or on live availability and prices |
+| Blog post editor, itinerary editor, booking and payment forms, and the interactive parts of the public pages (like, comment, report, clone, favourite) | **Client Components** (`"use client"`) | Forms and buttons with local state, uploads and instant validation feedback |
+
+In the build output, the three public pages show as `◐` (Partial Prerender) with their prerendered ids listed under them (`○`). The saved output of `next build` for the evaluated version is in `docs/build-output.txt`. Run the build with the backend running on the evaluation database so the real seeded ids are prerendered.
+
+## Evaluation data (Seed List)
+
+The TAs' Seed List is created by one script, relative to the evaluation date **D**. It uses its own database so normal data is never touched.
+
+1. In `backend/.env`, change the database name in `MONGODB_URI` to `travel_eval` (the scripts refuse to run on a database whose name doesn't contain `eval`).
+2. Stop the backend, then:
+   ```
+   cd backend
+   npm run seed:eval -- 2026-12-16     # wipes travel_eval and seeds every Seed List row
+   ```
+   Confirmed bookings are paid with **real Stripe test payments**, so they appear in the Stripe dashboard with their refunds. The script ends with a summary for the evaluator: accounts, flights (with local and UTC times), booking references and the empty search route.
+3. Every seeded account's password is `EVAL_PASSWORD` (default `Eval2026pass`); the admin uses `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+4. **5 to 10 minutes before the slot**: log in as U2 in a browser, then run `npm run prepare:slot` (U4 login lock, U2 inactive session, F5 payment hold, which all expire on their own).
+5. After testing, `npm run reset:eval -- 2026-12-16` puts everything back.
+
+Upload test files (valid and invalid images, a PDF, and a > 5 MB image generated by the seed) are in `backend/seed-assets/test-files/`.
 
 ## Setup (backend)
 
@@ -39,11 +94,46 @@ Names only; the values live in `backend/.env`, which is never committed.
 |---|---|
 | Database | `MONGODB_URI` |
 | Auth | `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECURE` |
-| Seed | `ADMIN_EMAIL`, `ADMIN_PASSWORD` |
+| Seed | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `EVAL_PASSWORD` (evaluation seed) |
 | Payments | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PLATFORM_CURRENCY` |
-| Exchange rates | `EXCHANGE_RATE_API_KEY`, `EXCHANGE_RATE_API_URL` |
+| Exchange rates | `EXCHANGE_RATE_API_URL` (must return rates with base EGP, e.g. `https://open.er-api.com/v6/latest/EGP`) |
 | Email | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` |
-| URLs | `PORT`, `APP_URL`, `FRONTEND_URL` |
+| URLs | `PORT` (backend, 3001), `APP_URL`, `FRONTEND_URL` (the Next.js site, http://localhost:3000, used in email links) |
+| Frontend (`frontend/.env.local`) | `BACKEND_URL`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` |
+
+## Testing payments locally (Stripe)
+
+Stripe cannot reach `localhost`, so while you test payments the Stripe CLI must run in its own terminal and forward the events to the backend.
+Install the CLI first: https://docs.stripe.com/stripe-cli
+
+**1. Start the listener** (from the repo root; keep this terminal open while you test)
+
+Windows (PowerShell):
+```powershell
+$sk = ((Get-Content backend\.env | Select-String '^STRIPE_SECRET_KEY=').Line -split '=',2)[1].Trim()
+stripe listen --api-key $sk --events payment_intent.succeeded,payment_intent.payment_failed,refund.updated --forward-to localhost:3001/api/payments/webhook
+```
+
+Mac / Linux (Terminal):
+```bash
+sk=$(grep '^STRIPE_SECRET_KEY=' backend/.env | cut -d= -f2- | tr -d '\r ')
+stripe listen --api-key "$sk" --events payment_intent.succeeded,payment_intent.payment_failed,refund.updated --forward-to localhost:3001/api/payments/webhook
+```
+
+The first line reads your secret key from `backend/.env`, so you never type it or paste it anywhere.
+
+**2. Set the webhook secret (first time only)**
+The listener prints `Your webhook signing secret is whsec_...`. Put that value in `STRIPE_WEBHOOK_SECRET` in `backend/.env`, then restart the backend.
+It stays the same on your machine, so next time just check that it still matches. Every team member has their own; don't copy someone else's.
+
+**3. Pay**
+Make a new booking and pay with the test card `4242 4242 4242 4242`, any future expiry date and any CVC.
+The listener terminal should show `payment_intent.succeeded ... [200]`, and the booking becomes Confirmed.
+
+**If the booking stays on "Confirming…"**
+- No line appears in the listener: the listener isn't running, or it was started with a different Stripe account's key.
+- `[400]`: `STRIPE_WEBHOOK_SECRET` doesn't match the one the listener printed. Update it and restart the backend.
+- `[500]`: check the backend terminal for the error.
 
 ## Test accounts
 
@@ -199,6 +289,7 @@ All paths start with `/api`. Role "Logged in" means any logged-in account; "Publ
 | POST | `/posts` | Logged in |
 | GET | `/posts/mine`, `/posts/mine/:id` | Logged in |
 | PATCH, DELETE | `/posts/:id` | Logged in (author) |
+| PATCH | `/posts/:id/itinerary` | Logged in (author, itinerary owner), BLG-13 optional: body `{ "itineraryId": "<id>" }` attaches one of your public itineraries, `{ "itineraryId": null }` detaches it. `GET /posts/:id` then returns it as `itinerary` while it stays public and not hidden |
 | POST | `/posts/:id/images` | Logged in (author) |
 | DELETE | `/posts/:id/images`, `/posts/:id/images/:imageId` | Logged in (author) |
 | POST | `/posts/:id/comments` | Logged in |
