@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { DateField } from "./date-field";
+import { DateTimeField, TimeField } from "./time-field";
 
 const FIELD =
   "mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm " +
@@ -38,6 +39,19 @@ export function Input({ label, hint, error, id, className = "", ...props }: Fiel
         onChange={(v) =>
           onChange?.({ target: { value: v, name }, currentTarget: { value: v, name } } as unknown as React.ChangeEvent<HTMLInputElement>)
         } />
+    );
+  }
+
+  // Time and date-and-time fields too: hour/minute menus and the calendar, same onChange as a normal input
+  if (props.type === "time" || props.type === "datetime-local") {
+    const { value, onChange, min, max, name, required, disabled } = props;
+    const emit = (v: string) =>
+      onChange?.({ target: { value: v, name }, currentTarget: { value: v, name } } as unknown as React.ChangeEvent<HTMLInputElement>);
+    const common = { label, hint, error, className, required, disabled, value: value === undefined ? "" : String(value), onChange: emit };
+    return props.type === "time" ? (
+      <TimeField {...common} />
+    ) : (
+      <DateTimeField {...common} min={min === undefined ? undefined : String(min)} max={max === undefined ? undefined : String(max)} />
     );
   }
 

@@ -2281,3 +2281,23 @@ What I did myself:
 - Pasted the code, ran the commands and tested the eye button and the tab names and icon.
 
 ================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-02, FLT-03, HTL-09)
+Tool: Claude (AI assistant)
+
+What I asked:
+- The airline and hotel moderator pages should use the same new dropdowns and calendar as the rest of the app.
+
+What the AI produced:
+- components/ui/time-field.tsx: themed hour/minute menus (TimeField) and calendar + time (DateTimeField).
+- input.tsx: every type="time" and type="datetime-local" field uses them (new flight, edit flight, activity time).
+- airport-select.tsx: uses the themed airport list of the flight search.
+- Hotel policies: check-in and check-out times use the time menus.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested creating and editing a flight, the hotel policies times and an activity time.
+
+================================================
