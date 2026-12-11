@@ -6,7 +6,7 @@ import { FormErrors } from "@/components/form-errors";
 import { HotelCard } from "@/components/hotels/hotel-card";
 import { HotelSearchForm } from "@/components/hotels/hotel-search-form";
 import { PopularCities, SearchHero } from "@/components/search-hero";
-import { EmptyState, LoadingState, PageContainer, Pagination, Select } from "@/components/ui";
+import { CardsSkeleton, EmptyState, LoadingState, PageContainer, Pagination, Select } from "@/components/ui";
 import { MEDIA } from "@/lib/media";
 import { useApi } from "@/lib/use-api";
 import {
@@ -82,7 +82,7 @@ function HotelsContent() {
         </div>
       )}
       {priceError && <FormErrors messages={[priceError]} />}
-      {loading && <LoadingState label="Searching hotels..." />}
+      {loading && <CardsSkeleton count={4} label="Searching hotels" />}
       {errors && <FormErrors messages={errors} />}
 
       {data && (

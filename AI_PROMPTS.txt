@@ -2343,3 +2343,25 @@ What I did myself:
 - Pasted the code and tested days, activities, photos, spending, transport, visibility, edit, delete and all tabs.
 
 ================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (BLG-02, BLG-08, BLG-09, FLT-25, HTL-20)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A blog page in the same style as the other pages, booking lists as boarding passes, loading placeholders
+  instead of spinners, and our own "Page not found" page.
+
+What the AI produced:
+- Blog page: green photo header with My posts / Write a post, search card with popular tags, posts as photo cards
+  (city photo from the post's tags) with the newest post shown big (components/blog/story-card.tsx).
+- My bookings: flight bookings as small boarding passes (booking-card.tsx) and hotel reservations with a city photo.
+- components/ui/skeleton.tsx: grey card placeholders while flights, hotels, bookings and posts load.
+- app/not-found.tsx: themed 404 page with links back to Home, Flights, Hotels and Explore.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the blog (search, tags, posts), both booking lists, loading and a wrong address.
+
+================================================

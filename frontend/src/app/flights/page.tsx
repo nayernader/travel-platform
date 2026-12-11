@@ -7,7 +7,7 @@ import { FormErrors } from "@/components/form-errors";
 import { FlightRow } from "@/components/flights/flight-row";
 import { FlightSearchForm } from "@/components/flights/flight-search-form";
 import { PopularCities, SearchHero } from "@/components/search-hero";
-import { Button, EmptyState, LoadingState, PageContainer, Pagination, Select } from "@/components/ui";
+import { Button, CardsSkeleton, EmptyState, LoadingState, PageContainer, Pagination, Select } from "@/components/ui";
 import { MEDIA } from "@/lib/media";
 import { useApi } from "@/lib/use-api";
 import {
@@ -110,7 +110,7 @@ function FlightsContent() {
         </div>
       )}
       {priceError && <FormErrors messages={[priceError]} />}
-      {loading && <LoadingState label="Searching flights..." />}
+      {loading && <CardsSkeleton count={4} label="Searching flights" />}
       {errors && <FormErrors messages={errors} />}
 
       {oneWay && (

@@ -8,12 +8,14 @@ import { MEDIA } from "@/lib/media";
  * Green photo header with the search form on top of it, like the Explore page.
  * Used by the Flights and Hotels search pages.
  */
-export function SearchHero({ photo, eyebrow, title, text, children }: {
+export function SearchHero({ photo, eyebrow, title, text, actions, children }: {
   /** A photo from public/images, e.g. MEDIA.tile("flights") */
   photo: string;
   eyebrow: string;
   title: React.ReactNode;
   text: string;
+  /** Buttons at the top right of the header (e.g. "Write a post") */
+  actions?: React.ReactNode;
   /** The search form, shown in a white card over the bottom of the header */
   children: React.ReactNode;
 }) {
@@ -23,10 +25,13 @@ export function SearchHero({ photo, eyebrow, title, text, children }: {
         <Photo src={photo} alt="" gradient="from-brand-600 to-brand-800" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-800/95 via-brand-700/80 to-brand-600/35" />
         <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full border border-accent-300/25" />
-        <div className="relative max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-300">{eyebrow}</p>
-          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">{title}</h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base">{text}</p>
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-300">{eyebrow}</p>
+            <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">{title}</h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base">{text}</p>
+          </div>
+          {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
         </div>
       </section>
       <div className="relative -mt-16 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl sm:mx-6 sm:p-6">{children}</div>
