@@ -2321,3 +2321,25 @@ What I did myself:
 - Pasted the code and tested searching flights and hotels, the city cards, swapping and the home booking bar.
 
 ================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (ITN-01 to ITN-20)
+Tool: Claude (AI assistant)
+
+What I asked:
+- The itinerary page had too many buttons and too much scrolling; make it easier to follow.
+
+What the AI produced:
+- Itinerary page: photo header with the trip, Make public/private, Download PDF and a ⋯ menu (edit, delete);
+  tabs Plan | Budget | Bookings | Find flights & hotels.
+- days-section.tsx: a list of days on the left and one day at a time on the right.
+- Activities as short rows (time, photo, cost) with photos opening on demand; Spending and Transport side by side.
+- components/ui/row-menu.tsx: a ⋯ menu so Edit/Delete are no longer a row of buttons everywhere.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested days, activities, photos, spending, transport, visibility, edit, delete and all tabs.
+
+================================================

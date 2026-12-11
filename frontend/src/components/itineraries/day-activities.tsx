@@ -2,21 +2,23 @@
 
 import { useState } from "react";
 import { FormErrors } from "@/components/form-errors";
-import { Button, ConfirmDialog } from "@/components/ui";
+import { Button, ConfirmDialog, RowMenu } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
 import { formatMoney } from "@/lib/format";
 import type { Activity, Day } from "@/lib/types-itineraries";
 import { ActivityForm, type ActivityValues } from "./activity-form";
 import { ActivityImages } from "./activity-images";
+
 interface Props {
   itineraryId: string;
   day: Day;
   onChanged: (message: string) => void;
 }
 
-/** ITN-10 and ITN-12: the activities of one day, with their photos. */
+/** ITN-10 and ITN-12: the activities of one day as short rows. Edit/Delete are in the ⋯ menu; photos open on demand. */
 export function DayActivities({ itineraryId, day, onChanged }: Props) {
   const [open, setOpen] = useState<string | null>(null); // "new", an activity id, or null
+  const [photosOf, setPhotosOf] = useState<string | null>(null); // activity whose photos are open
   const [deleting, setDeleting] = useState<Activity | null>(null);
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
@@ -47,46 +49,77 @@ export function DayActivities({ itineraryId, day, onChanged }: Props) {
     }
   }
 
+  // Activities with a time first, in time order
+  const sorted = [...day.activities].sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+
   return (
-    <div className="mt-3 space-y-3 border-t border-slate-200 pt-3">
-      <FormErrors messages={errors} />
-      {!day.activities.length && <p className="text-sm text-slate-500">No activities yet.</p>}
+    <section className="rounded-2xl border border-slate-200 bg-white">
+      <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3">
+        <h3 className="font-semibold text-night-900">Activities</h3>
+        {open !== "new" && (
+          <Button size="sm" onClick={() => setOpen("new")}>+ Add activity</Button>
+        )}
+      </div>
+      <div className="px-5"><FormErrors messages={errors} /></div>
 
-      {day.activities.map((activity) =>
-        open === activity._id ? (
-          <ActivityForm key={activity._id} initial={activity} submitLabel="Save activity"
-            onSubmit={(values) => update(activity._id, values)} onCancel={() => setOpen(null)} />
-        ) : (
-          <div key={activity._id}>
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-sm font-medium break-words">
-                  {activity.name}
-                  <span className="ml-2 font-normal text-slate-600">
-                    {[activity.time, activity.cost != null ? formatMoney(activity.cost, activity.costCurrency) : null]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </span>
-                </p>
-                {activity.description && (
-                  <p className="text-sm break-words whitespace-pre-line text-slate-600">{activity.description}</p>
-                )}
-              </div>
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={() => setOpen(activity._id)}>Edit</Button>
-                <Button variant="danger" size="sm" onClick={() => setDeleting(activity)}>Delete</Button>
-              </div>
+      {open === "new" && (
+        <div className="border-b border-slate-100 px-5 py-4">
+          <ActivityForm submitLabel="Add activity" onSubmit={add} onCancel={() => setOpen(null)} />
+        </div>
+      )}
+
+      {!day.activities.length && open !== "new" && (
+        <p className="px-5 py-4 text-sm text-slate-500">No activities yet. Add what you plan to do this day.</p>
+      )}
+
+      <div className="divide-y divide-slate-100">
+        {sorted.map((activity) =>
+          open === activity._id ? (
+            <div key={activity._id} className="px-5 py-4">
+              <ActivityForm initial={activity} submitLabel="Save activity"
+                onSubmit={(values) => update(activity._id, values)} onCancel={() => setOpen(null)} />
             </div>
-                       <ActivityImages activity={activity} onChanged={onChanged} />
-          </div>
-        ),
-      )}
-
-      {open === "new" ? (
-        <ActivityForm submitLabel="Add activity" onSubmit={add} onCancel={() => setOpen(null)} />
-      ) : (
-        <Button variant="outline" size="sm" onClick={() => setOpen("new")}>Add activity</Button>
-      )}
+          ) : (
+            <div key={activity._id} className="px-5 py-3">
+              <div className="flex items-center gap-4">
+                <span className="w-12 shrink-0 text-sm font-semibold text-brand-700">{activity.time || "—"}</span>
+                {activity.images[0] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={activity.images[0].url} alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
+                ) : (
+                  <span className="grid h-12 w-16 shrink-0 place-items-center rounded-lg bg-sand text-lg" aria-hidden="true">📍</span>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium text-night-900">{activity.name}</p>
+                  <p className="truncate text-xs text-slate-500">
+                    {activity.images.length} photo{activity.images.length === 1 ? "" : "s"}
+                    {activity.description ? ` · ${activity.description}` : ""}
+                  </p>
+                </div>
+                {activity.cost != null && (
+                  <span className="shrink-0 text-sm font-semibold text-night-900">{formatMoney(activity.cost, activity.costCurrency)}</span>
+                )}
+                <button type="button" onClick={() => setPhotosOf(photosOf === activity._id ? null : activity._id)}
+                  aria-expanded={photosOf === activity._id}
+                  className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition ${
+                    photosOf === activity._id ? "border-brand-600 bg-brand-600 text-cream" : "border-slate-200 text-slate-600 hover:border-brand-300"
+                  }`}>
+                  Photos
+                </button>
+                <RowMenu label={`Actions for ${activity.name}`} items={[
+                  { label: "Edit", onClick: () => setOpen(activity._id) },
+                  { label: "Delete", onClick: () => setDeleting(activity), danger: true },
+                ]} />
+              </div>
+              {photosOf === activity._id && (
+                <div className="mt-3 rounded-xl bg-slate-50 p-3">
+                  <ActivityImages activity={activity} onChanged={onChanged} />
+                </div>
+              )}
+            </div>
+          ),
+        )}
+      </div>
 
       <ConfirmDialog
         open={deleting !== null}
@@ -100,6 +133,6 @@ export function DayActivities({ itineraryId, day, onChanged }: Props) {
         }}
         onCancel={() => setDeleting(null)}
       />
-    </div>
+    </section>
   );
 }

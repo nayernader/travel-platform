@@ -13,3 +13,4 @@ export { Pagination } from "./pagination";
 export { LoadingState, Spinner } from "./spinner";
 export { TiltCard } from "./tilt-card";
 export { FileDrop } from "./file-drop";
+export { RowMenu, type RowMenuItem } from "./row-menu";
