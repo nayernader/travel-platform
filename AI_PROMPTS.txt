@@ -2365,3 +2365,21 @@ What I did myself:
 - Pasted the code and tested the blog (search, tags, posts), both booking lists, loading and a wrong address.
 
 ================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: Code quality (lint)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Fix the lint error "Calling setState synchronously within an effect" before the pull request.
+
+What the AI produced:
+- dashboard/airline/profile/page.tsx: the logo preview is computed with useMemo and freed in a cleanup effect,
+  instead of being set with setState inside an effect. Same behaviour.
+
+What I did myself:
+- Ran npm run lint and npm run build, applied the fix and checked the logo preview.
+
+================================================

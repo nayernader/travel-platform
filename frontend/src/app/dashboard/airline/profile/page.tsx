@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FormErrors } from "@/components/form-errors";
 import {
   Alert,
@@ -50,22 +50,17 @@ function ProfileForm({ airline, reload }: { airline: Airline; reload: () => void
 
   const [file, setFile] = useState<File | null>(null);
   const [fileInputKey, setFileInputKey] = useState(0);
-  const [filePreview, setFilePreview] = useState<string>();
   const [logoUrlOverride, setLogoUrlOverride] = useState<string | null>();
   const [logoErrors, setLogoErrors] = useState<string[]>([]);
   const [logoMessage, setLogoMessage] = useState<string | null>(null);
   const [logoBusy, setLogoBusy] = useState(false);
 
-  useEffect(() => {
-    if (!file) {
-      setFilePreview(undefined);
-      return;
-    }
-    const previewUrl = URL.createObjectURL(file);
-    setFilePreview(previewUrl);
-    return () => URL.revokeObjectURL(previewUrl);
-  }, [file]);
-
+  // Preview of the picked logo, worked out from the file (no setState in an effect); the old preview is freed
+  const filePreview = useMemo(() => (file ? URL.createObjectURL(file) : undefined), [file]);
+  useEffect(() => () => {
+    if (filePreview) URL.revokeObjectURL(filePreview);
+  }, [filePreview]);
+  
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setErrors([]);
