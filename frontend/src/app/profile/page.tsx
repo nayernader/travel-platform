@@ -16,7 +16,7 @@ function ProfileForm({ user }: { user: User }) {
   const [form, setForm] = useState({
     name: user.name,
     phone: user.phone ?? "",
-    preferredCurrency: user.preferredCurrency ?? "USD",
+    preferredCurrency: user.preferredCurrency ?? "EGP",
   });
   const [errors, setErrors] = useState<string[]>([]);
   const [saved, setSaved] = useState(false);

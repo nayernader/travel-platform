@@ -28,7 +28,7 @@ export class ItineraryActivitiesService {
       description: dto.description,
       time: dto.time,
       cost: dto.cost,
-      costCurrency: dto.costCurrency ?? 'USD',
+      costCurrency: dto.costCurrency ?? 'EGP',
       images: [],
     });
     await it.save();

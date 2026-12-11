@@ -28,7 +28,7 @@ export function ActivityForm({ initial, submitLabel, onSubmit, onCancel }: Props
   const [description, setDescription] = useState(initial?.description ?? "");
   const [time, setTime] = useState(initial?.time ?? "");
   const [cost, setCost] = useState(initial?.cost != null ? String(initial.cost) : "");
-  const [currency, setCurrency] = useState(initial?.costCurrency ?? "USD");
+  const [currency, setCurrency] = useState(initial?.costCurrency ?? "EGP");
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; description?: string; cost?: string }>({});
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);

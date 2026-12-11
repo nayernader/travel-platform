@@ -6,6 +6,7 @@ import {
 } from 'mongoose';
 
 import { BookingStatus } from '../../common/enums/booking-status.enum';
+import { PLATFORM_CURRENCY } from '../../common/constants/platform-currency';
 
 export type HotelBookingDocument = HydratedDocument<HotelBooking>;
 
@@ -64,7 +65,7 @@ export class HotelBooking {
   @Prop({ required: true })
   totalPrice: number;
 
-  @Prop({ default: 'USD' })
+  @Prop({ default: PLATFORM_CURRENCY })
   currency: string; // PAY-04
 
   @Prop({

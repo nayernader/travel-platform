@@ -1,7 +1,7 @@
 // Shared formatting helpers: use these instead of writing your own, so every page looks the same (GEN-17).
 
 /** PAY-04: prices, payments and refunds use one platform currency. Pass the currency the backend returns. */
-export function formatMoney(amount: number | null | undefined, currency = "USD"): string {
+export function formatMoney(amount: number | null | undefined, currency = "EGP"): string {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return "-";
   try {
     return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);

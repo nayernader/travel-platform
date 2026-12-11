@@ -38,7 +38,7 @@ export class Activity {
   @Prop({ min: 0 }) // optional, counted under Activities (ITN-14)
   cost?: number;
 
-  @Prop({ type: String, enum: [...SUPPORTED_CURRENCIES], default: 'USD' })
+  @Prop({ type: String, enum: [...SUPPORTED_CURRENCIES], default: 'EGP' })
   costCurrency: string;
 
   @Prop({ type: [ActivityImageSchema], default: [] })

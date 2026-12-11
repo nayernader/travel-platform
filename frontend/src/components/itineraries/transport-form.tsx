@@ -32,7 +32,7 @@ export function TransportForm({ initial, day, days, submitLabel, onSubmit, onCan
   const [fromCity, setFromCity] = useState(initial?.fromCity ?? day.city);
   const [toCity, setToCity] = useState(initial?.toCity ?? "");
   const [amount, setAmount] = useState(initial ? String(initial.amount) : "");
-  const [currency, setCurrency] = useState(initial?.currency ?? "USD");
+  const [currency, setCurrency] = useState(initial?.currency ?? "EGP");
   const [dayId, setDayId] = useState(day._id);
   const [fieldErrors, setFieldErrors] =
     useState<{ mode?: string; fromCity?: string; toCity?: string; amount?: string }>({});

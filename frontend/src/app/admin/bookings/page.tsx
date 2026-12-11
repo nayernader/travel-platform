@@ -121,7 +121,7 @@ function BookingsContent() {
                     </p>
                   </td>
                   <td className="px-4 py-3 text-slate-600">{formatDate(b.from)} – {formatDate(b.to)}</td>
-                  <td className="px-4 py-3 text-right text-slate-900">{formatMoney(b.amount, b.currency || "USD")}</td>
+                  <td className="px-4 py-3 text-right text-slate-900">{formatMoney(b.amount, b.currency || "EGP")}</td>
                   <td className="px-4 py-3"><StatusBadge status={b.status} /></td>
                 </tr>
               ))}
