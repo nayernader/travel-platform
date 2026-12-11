@@ -2262,3 +2262,22 @@ What I did myself:
 - Pasted the code and tested switching, reloading, and the main pages in both modes.
 
 ================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (GEN-01)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A show/hide button on password fields, and our own tab icon instead of the Next.js logo.
+
+What the AI produced:
+- components/ui/input.tsx: every password field gets an eye button (login, sign up, change/reset password, deactivate).
+- app/icon.svg: compass star in gold on green; removed the default favicon.ico.
+- Page names in the browser tab ("Flights · Travel Platform") with a title template and small layout files per section.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code, ran the commands and tested the eye button and the tab names and icon.
+
+================================================

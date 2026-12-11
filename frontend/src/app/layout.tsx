@@ -29,7 +29,8 @@ const serif = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Travel Platform",
+    // Each section sets its own name: "Flights · Travel Platform"
+  title: { default: "Travel Platform", template: "%s · Travel Platform" },
   description: "Plan trips, book flights and hotels, and share itineraries",
 };
 
