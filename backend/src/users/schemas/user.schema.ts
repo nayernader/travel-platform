@@ -22,7 +22,7 @@ export class User {
   phone?: string;
 
   // ACC-09: preferred display currency
-  @Prop({ type: String, default: 'USD' })
+  @Prop({ type: String, default: 'EGP' })
   preferredCurrency: string;
 
   @Prop({ type: String, enum: Object.values(Role), default: Role.USER })

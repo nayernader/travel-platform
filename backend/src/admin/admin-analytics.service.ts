@@ -131,7 +131,7 @@ export class AdminAnalyticsService {
     const page = dto.page ?? 1;
     return {
       period: { from, to },
-      currency: this.config.get<string>('PLATFORM_CURRENCY') ?? 'USD', // PAY-04
+      currency: this.config.get<string>('PLATFORM_CURRENCY') ?? 'EGP', // PAY-04
       totals,
       ...buildPage(rows.slice(getSkip(page), getSkip(page) + PAGE_SIZE), rows.length, page), // GEN-05
     };

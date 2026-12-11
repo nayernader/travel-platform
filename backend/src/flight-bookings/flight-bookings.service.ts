@@ -36,6 +36,7 @@ import {
 import { SeatClaim, SeatClaimDocument } from './schemas/seat-claim.schema';
 import { isValidSeat, normalizeSeat } from './seat-layout.util';
 import { SelectSeatsDto } from './dto/select-seats.dto';
+import { PLATFORM_CURRENCY } from '../common/constants/platform-currency';
 
 const INFANT_FARE_RATE = 0.1;
 const HOLD_MINUTES = 10;
@@ -223,7 +224,7 @@ export class FlightBookingsService {
       extraBagWeightKg: p.extraBagWeightKg ?? 0,
     }));
 
-    return { ...counts, seats, passengers, segments, baggageFee, total, currency: 'USD' };
+    return { ...counts, seats, passengers, segments, baggageFee, total, currency: PLATFORM_CURRENCY }; // PAY-04
   }
 
   private async changeStatus(

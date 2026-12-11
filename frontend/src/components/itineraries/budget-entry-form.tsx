@@ -32,7 +32,7 @@ interface Props {
 export function BudgetEntryForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
   const [category, setCategory] = useState<BudgetCategory>(initial?.category ?? "food");
   const [amount, setAmount] = useState(initial ? String(initial.amount) : "");
-  const [currency, setCurrency] = useState(initial?.currency ?? "USD");
+  const [currency, setCurrency] = useState(initial?.currency ?? "EGP");
   const [note, setNote] = useState(initial?.note ?? "");
   const [fieldErrors, setFieldErrors] = useState<{ amount?: string; note?: string }>({});
   const [errors, setErrors] = useState<string[]>([]);

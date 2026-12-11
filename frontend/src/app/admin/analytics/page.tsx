@@ -52,7 +52,7 @@ export default function AdminAnalyticsPage() {
     setPage(1);
   }
 
-  const currency = data?.currency ?? "USD";
+  const currency = data?.currency ?? "EGP";
 
   return (
     <div>
