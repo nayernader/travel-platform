@@ -6,6 +6,7 @@ import { useState } from "react";
 import { FavouriteButton } from "@/components/favourite-button";
 import { ReportButton } from "@/components/report-button";
 import { FormErrors } from "@/components/form-errors";
+import { CityPhoto } from "@/components/itineraries/city-photo";
 import { useCityNames } from "@/components/itineraries/use-city-names";
 import { useCountryNames } from "@/components/itineraries/use-country-names";
 import { Button, ButtonLink, Card, EmptyState, LoadingState, PageContainer } from "@/components/ui";
@@ -64,16 +65,17 @@ export default function PublicItineraryPage() {
         <ButtonLink href="/explore" variant="ghost" size="sm">← Back to Explore</ButtonLink>
       </div>
 
-      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-6 text-white shadow-lg sm:p-9">
-        <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute right-16 top-9 h-28 w-28 rounded-full bg-white/5 blur-xl" />
+      <header className="relative overflow-hidden rounded-3xl p-6 text-white shadow-lg sm:p-9">
+        <CityPhoto cityId={data.groups[0]?.city} priority />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-800/95 via-brand-700/85 to-brand-600/40" />
+        <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-accent-300/25" />
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/65">Traveller itinerary</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-300">Traveller itinerary</p>
           <h1 className="mt-3 max-w-3xl break-words font-display text-3xl font-semibold leading-tight sm:text-4xl">{data.title}</h1>
           <p className="mt-3 text-sm text-white/75">{namesOf(data.countries)} <span className="mx-1 text-white/40">·</span> Starts {formatDate(data.startDate)}</p>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 font-semibold text-white">
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-accent-300/50 bg-white/10 font-semibold text-accent-300">
                 {data.author.name.trim().charAt(0).toUpperCase() || "T"}
               </span>
               <div className="text-sm">
@@ -82,7 +84,7 @@ export default function PublicItineraryPage() {
               </div>
             </div>
             {!authLoading && (!user || user.role === "user") && (
-              <Button loading={busy} onClick={clone} className="border border-white/60 bg-white !text-slate-900 shadow-sm hover:bg-slate-100">
+              <Button loading={busy} onClick={clone} className="border border-accent-300 !bg-accent-300 !text-night-900 shadow-sm hover:!bg-accent-100">
                 Make this trip yours <span aria-hidden="true">→</span>
               </Button>
             )}

@@ -2121,3 +2121,24 @@ What I did myself:
 - Pasted the code and tested the date of birth, search forms, booking bar, change booking and dashboard calendars.
 
 ================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (ITN-20, ITN-21)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Make the Explore pages match our green and gold theme instead of navy, with city photos on the trips.
+
+What the AI produced:
+- components/itineraries/city-photo.tsx: city photo with a gradient fallback.
+- Explore list: green header over the Explore photo, trip cards with the first city's photo.
+- Explore trip page: header over the city photo, gold "Make this trip yours" button.
+- Airline new flight page: the navy banner recoloured to green and gold.
+- Lint and type checks on a separate copy of the frontend.
+
+What I did myself:
+- Pasted the code and tested the Explore list, a trip page, cloning a trip and the new flight page.
+
+================================================

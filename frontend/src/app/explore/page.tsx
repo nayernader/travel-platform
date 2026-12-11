@@ -7,9 +7,12 @@ import { useCityNames } from "@/components/itineraries/use-city-names";
 import { useCountryNames } from "@/components/itineraries/use-country-names";
 import { CitySelect } from "@/components/reference/city-select";
 import { CountrySelect } from "@/components/reference/country-select";
+import { CityPhoto } from "@/components/itineraries/city-photo";
+import { Photo } from "@/components/photo";
 import { Button, Card, Input, PageContainer, Pagination } from "@/components/ui";
 import type { Page } from "@/lib/types";
 import type { PublicItinerarySummary } from "@/lib/types-itineraries";
+import { MEDIA } from "@/lib/media";
 import { useApi } from "@/lib/use-api";
 
 const EMPTY = { q: "", country: "", city: "", minDays: "", maxDays: "" };
@@ -48,18 +51,21 @@ export default function ExplorePage() {
 
   return (
     <PageContainer>
-      <section className="relative mb-7 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 px-6 py-8 text-white shadow-lg sm:px-9 sm:py-10">
-        <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute -right-1 -top-9 h-44 w-44 rounded-full border border-white/10" />
+      <section className="relative mb-7 overflow-hidden rounded-3xl px-6 py-10 text-cream shadow-lg sm:px-10 sm:py-14">
+        <Photo src={MEDIA.tile("explore")} alt="" gradient="from-brand-600 to-brand-800" priority />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-800/95 via-brand-700/80 to-brand-600/30" />
+        <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full border border-accent-300/25" />
         <div className="relative max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/60">Travel ideas, shared</p>
-          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">Find your next story.</h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-300">Travel ideas, shared</p>
+          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+            Find your next <em className="text-accent-300">story.</em>
+          </h1>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base">
             Explore real itineraries from fellow travellers, discover new places, and make a trip your own.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-white/85">
-            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5">Made by travellers</span>
-            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5">Ready to customize</span>
+          <div className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-cream/90">
+            <span className="rounded-full border border-accent-300/40 bg-white/10 px-3 py-1.5 backdrop-blur">Made by travellers</span>
+            <span className="rounded-full border border-accent-300/40 bg-white/10 px-3 py-1.5 backdrop-blur">Ready to customize</span>
           </div>
         </div>
       </section>
@@ -100,7 +106,7 @@ export default function ExplorePage() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading itineraries">
           {[0, 1, 2, 3, 4, 5].map((item) => (
             <div key={item} className="animate-pulse overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              <div className="h-36 bg-gradient-to-br from-slate-100 to-slate-50" />
+              <div className="h-40 bg-gradient-to-br from-sand to-cream" />
               <div className="space-y-3 p-5">
                 <div className="h-4 w-2/3 rounded bg-slate-100" />
                 <div className="h-3 w-1/2 rounded bg-slate-100" />
@@ -133,13 +139,13 @@ export default function ExplorePage() {
             {data.items.map((it) => (
               <Link key={it._id} href={`/explore/${it._id}`} className="group block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500">
                 <article className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 group-hover:-translate-y-1 group-hover:border-brand-200 group-hover:shadow-lg">
-                  <div className="relative flex h-36 items-end overflow-hidden bg-gradient-to-br from-brand-100 via-sky-50 to-amber-50 p-5">
-                    <div className="absolute -right-5 -top-10 h-40 w-40 rounded-full border-[18px] border-white/40" />
-                    <div className="absolute right-9 top-7 h-16 w-16 rounded-full bg-white/30 blur-sm" />
-                    <span className="relative rounded-full border border-white/70 bg-white/75 px-3 py-1 text-xs font-semibold text-brand-900 shadow-sm backdrop-blur">
+                  <div className="relative flex h-40 items-end overflow-hidden p-5">
+                    <CityPhoto cityId={it.cities[0]} className="transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-night-900/70 via-night-900/10 to-transparent" />
+                    <span className="relative rounded-full border border-accent-300/60 bg-cream/90 px-3 py-1 text-xs font-semibold text-brand-800 shadow-sm backdrop-blur">
                       {namesOf(it.countries)}
                     </span>
-                    <span className="absolute right-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur">
+                    <span className="absolute right-4 top-4 rounded-full bg-brand-600/90 px-3 py-1.5 text-xs font-semibold text-cream shadow-sm backdrop-blur">
                       {it.days} {it.days === 1 ? "day" : "days"}
                     </span>
                   </div>
