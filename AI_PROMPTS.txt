@@ -2202,3 +2202,24 @@ What I did myself:
 - Pasted the code and tested uploading a cover, making a gallery photo the cover, removing photos and the 5-photo limit.
 
 ================================================
+
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (home page)
+Tool: Claude (AI assistant)
+
+What I asked:
+- Keep the globe's look but make it interactive: city labels, details on hover, click a city to select it
+  (in sync with the list), highlight the selected route, drag in any direction and zoom.
+
+What the AI produced:
+- components/globe.tsx: city labels that follow the globe (same maths as cobe), hover card, click to select,
+  selected route and marker in gold, drag to spin and tilt, +/- and pinch zoom, "reduce motion" respected.
+- where-we-fly.tsx: the list and the globe share the selected city.
+- Lint and type checks on a separate copy of the frontend, plus a browser test (hover, click, zoom, drag).
+
+What I did myself:
+- Pasted the code and tested selecting cities on the globe and in the list, dragging and zooming.
+
+================================================

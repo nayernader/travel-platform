@@ -15,7 +15,7 @@ export function WhereWeFly() {
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-accent-300">Where we fly</p>
         <h2 className="mt-4 font-display text-4xl text-white sm:text-6xl">Eight cities, <em className="italic text-accent-300">one journey</em></h2>
-        <p className="mt-5 max-w-md text-stone-300">Choose a city to turn the globe. Every destination connects to flights, hotels and shared itineraries.</p>
+        <p className="mt-5 max-w-md text-stone-300">Choose a city here or on the globe. Drag the globe to explore, and hover a city for details. Every destination connects to flights, hotels and shared itineraries.</p>
 
         <ul className="mt-8 grid grid-cols-2 gap-2">
           {DESTINATIONS.map((d) => (
@@ -46,7 +46,7 @@ export function WhereWeFly() {
 
       <div className="relative mx-auto w-full max-w-[540px]">
         <div aria-hidden className="absolute inset-10 rounded-full bg-accent-500/20 blur-3xl" />
-        <Globe focus={current.location} />
+        <Globe selected={current.cityId} onSelect={setActive} />
       </div>
     </div>
   );
