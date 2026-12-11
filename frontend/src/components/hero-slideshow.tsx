@@ -17,7 +17,7 @@ const GRADIENTS = [
 const COPY: Record<BookingMode, { title: React.ReactNode; text: string }> = {
   stay: {
     title: <>Stays at their <em className="italic text-accent-100">very best.</em></>,
-    text: "Hand-picked hotels in eight cities, with clear cancellation rules and rooms free for your exact dates.",
+    text: "Hand-picked hotels in nine cities, with clear cancellation rules and rooms free for your exact dates.",
   },
   fly: {
     title: <>Every journey, <em className="italic text-accent-100">beautifully planned.</em></>,

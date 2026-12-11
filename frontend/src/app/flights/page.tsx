@@ -69,7 +69,7 @@ function FlightsContent() {
     <PageContainer>
       <SearchHero
         photo={MEDIA.tile("flights")}
-        eyebrow="Flights from 8 cities"
+        eyebrow="Flights from 9 cities"
         title={<>Where are you <em className="text-accent-300">flying</em> next?</>}
         text="Search by airport or city, compare cabins and fares, and hold your seats for 10 minutes while you pay."
       >
