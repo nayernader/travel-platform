@@ -2163,3 +2163,23 @@ What I did myself:
 - Pasted the code and tested a paid flight, a paid hotel, an unpaid and a cancelled booking, and changing seats and flights.
 
 ================================================
+Date: 2026-12-11
+Member: Philopateer George Refaat
+Branch: fixes-philo
+Related Requirement: UI improvements (FLT-28)
+Tool: Claude (AI assistant)
+
+What I asked:
+- A realistic, upright seat map. Only the seats the backend really has for the flight can be clicked,
+  with their real names; the rest of the plane is just for looks.
+
+What the AI produced:
+- components/flights/seat-map.tsx: upright plane (nose, windows, wings, engines, exit row, tail) with seat-shaped buttons;
+  the seat letters follow the backend (A C D F in First and Business, A to F in the others); unsold seats are faded and not clickable.
+- seat-segment.tsx: passes the cabin class to the map.
+- Lint and type checks on a separate copy of the frontend, plus a rendered preview on desktop and phone.
+
+What I did myself:
+- Pasted the code and tested picking, saving and changing seats on Economy and Business flights.
+
+================================================
